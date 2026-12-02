@@ -44,9 +44,21 @@ export default function Home() {
 
   return (
     <>
+      {/* 鍵盤使用者跳過 Navbar 的七個 tab stop。不靠 #hash 原生跳轉——Home 的捲動歸
+          Lenis 管;main 本來就在頁首,要的是「焦點」越過導覽列,不是捲動。 */}
+      <a
+        href="#main-content"
+        className="skip-link"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById('main-content')?.focus({ preventScroll: true })
+        }}
+      >
+        跳到主要內容
+      </a>
       <Navbar />
       <div className="site-frame">
-        <main>
+        <main id="main-content" tabIndex={-1} className="skip-target">
           <Hero />
           <About />
           <BentoGrid />

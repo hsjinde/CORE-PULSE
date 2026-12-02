@@ -91,7 +91,8 @@ export default function Ask() {
             <ArrowLeft size={17} />
           </Link>
           <span className="status-dot" style={{ width: 7, height: 7, flexShrink: 0 }} />
-          <span className="ask-panel-title">hsjinde</span>
+          {/* 頁面唯一的標題:用 h1 讓 heading 導覽有落點,外觀由 .ask-panel-title 決定 */}
+          <h1 className="ask-panel-title">hsjinde</h1>
           <span className="ask-panel-sub ask-page-sub">// ask me anything</span>
         </div>
         {hasMessages && (
@@ -101,6 +102,9 @@ export default function Ask() {
         )}
       </header>
 
+      {/* main landmark 包住對話與輸入。它本身也得是 flex column(.ask-page-main),
+          否則 .ask-page-log 的 flex:1 + min-height:0 斷鏈,輸入列就不會貼底。 */}
+      <main className="ask-page-main">
       {/* ── Messages ────────────────────────────── */}
       <div ref={listRef} className="ask-page-log" role="log" aria-live="polite">
         <div className="ask-page-col">
@@ -161,6 +165,7 @@ export default function Ask() {
           )}
         </div>
       </div>
+      </main>
     </div>
   );
 }

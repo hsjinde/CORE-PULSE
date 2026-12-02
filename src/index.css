@@ -90,6 +90,31 @@
   outline-offset: 2px;
 }
 
+/* ── Skip link:平時移出畫面,鍵盤 focus 時才落在左上角 ──
+   樣式同 .btn-solid 的語彙(mono、直角、signature 填色),z-index 壓過 Navbar(200)
+   與 ScrollProgress(301)。用 transform 而不是 sr-only 的 clip,出現時才不會跳版面。 */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 400;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent-signature-on);
+  background: var(--accent-signature);
+  border: 1px solid var(--accent-signature);
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  transform: translateY(calc(-100% - 24px));
+}
+.skip-link:focus-visible { transform: none; }
+
+/* skip link 的落點是整個 <main>——程式化 focus 會在整片內容外畫一圈焦點環,
+   那不是可操作的控制項,不需要環。下一個 Tab 就落在 Hero 的第一個連結。 */
+.skip-target:focus,
+.skip-target:focus-visible { outline: none; }
+
 /* ─── Design Tokens — Terminal Editorial (灰階 + 訊號色) ───────── */
 /* 色彩即訊號:白色是唯一的品牌強調色。hue 只出現在有語義的地方
    (Telemetry 狀態、圖表、表單回饋)。詳見 PRODUCT.md「設計原則」。 */

@@ -34,7 +34,8 @@ export default function About() {
         >
           <div>
             <motion.p variants={item} className="path-label" style={{ marginBottom: 20 }}>about</motion.p>
-            <motion.p
+            {/* 這句就是本段的標題——用 h2 讓 heading 導覽列得到 about,與其他 section 一致 */}
+            <motion.h2
               variants={item}
               style={{
                 fontSize: 'clamp(1.375rem, 2.6vw, 1.875rem)',
@@ -47,7 +48,7 @@ export default function About() {
             >
               我是 Ethan。白天寫資安軟體，
               下班顧一台<em style={{ fontStyle: 'italic', color: 'var(--text-primary)' }}>自己的 VPS</em>。
-            </motion.p>
+            </motion.h2>
             <motion.p variants={item} className="text-body" style={{ maxWidth: 480, marginBottom: 16 }}>
               本業是資安軟體開發，日常就是 CVE 研究跟防毒引擎。下班的時間大多花在自架服務上：
               郵件系統、LLM 代理、AI 助理、筆記站，全部 Docker 化跑在 VPS 上，用 Cloudflare

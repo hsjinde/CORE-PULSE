@@ -128,7 +128,9 @@ export default function Hero() {
           className="text-display mb-6"
           style={{ textWrap: 'balance' }}
         >
-          I'm Ethan. I build
+          {/* {' '} 不能省:JSX 會吃掉行尾空白,<br> 在手機隱藏時兩字會黏成 "buildsecurity",
+              桌面版的 accessible name 也一樣是黏的。 */}
+          I'm Ethan. I build{' '}
           <br className="hidden md:inline" />
           security software &amp; self-hosted systems.
         </motion.h1>
