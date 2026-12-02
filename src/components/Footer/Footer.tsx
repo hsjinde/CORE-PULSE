@@ -94,6 +94,7 @@ const NAV = [
   { href: '#skills',   label: 'skills'   },
   { href: '#work',     label: 'work'     },
   { href: '#projects', label: 'projects' },
+  { href: '#worklog',  label: 'worklog'  },
 ]
 
 export default function Footer() {

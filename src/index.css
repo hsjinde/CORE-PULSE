@@ -98,7 +98,7 @@
   top: 12px;
   left: 12px;
   z-index: 400;
-  padding: 10px 16px;
+  padding: 11px 16px; /* 量出 44px 高 */
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--accent-signature-on);
@@ -1993,6 +1993,11 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 
   /* security 卡右下的 /telemetry 入口,py-2 + 11px 字只有 35px */
   .bento-scope-link { min-height: 44px; }
+
+  /* 看板圖例(兼篩選鈕)原本 33px。拉到 44px 的同時把列間距收成 0——
+     手機上圖例換成三列,總高只多約 9px,而不是每列多 11px。 */
+  .worklog-legend { row-gap: 0; }
+  .worklog-legend-item { min-height: 44px; }
 }
 
 /* ─── Reduced Motion ──────────────────────────────────────────── */

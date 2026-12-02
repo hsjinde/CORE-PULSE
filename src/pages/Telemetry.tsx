@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { CircleDot, Crosshair, SignalHigh, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ChannelLegend } from "@/components/Telemetry/ChannelLegend";
@@ -19,6 +20,15 @@ import { useSignalClock } from "@/hooks/useSignalClock";
  */
 export default function Telemetry() {
 	const sample = useSignalClock();
+
+	/* 分頁標題 —— 同 /ask 的做法,離開時還原 */
+	useEffect(() => {
+		const prev = document.title;
+		document.title = "telemetry | CORE PULSE";
+		return () => {
+			document.title = prev;
+		};
+	}, []);
 
 	/* data-theme="dark" 把這一頁釘成深色孤島 —— 磷光綠 #30d158 在白底只有 1.9:1,
 	   整個示波器隱喻會垮掉。真的儀器本來就永遠是黑面板。
@@ -68,7 +78,10 @@ export default function Telemetry() {
 			{/* ── Layer 3: the console chrome ────────────────────────────────── */}
 			<div className="pointer-events-none absolute inset-0 z-30 flex flex-col p-4 sm:p-7 justify-between">
 				{/* Masthead */}
-				<header className="flex items-start justify-between gap-4">
+				{/* 手機上直排:h1 約 252px,加上右側控制區會超過 375 的可用寬度,
+				    原本把 "XY · free-run" / "Return Base" 擠成逐字斷行的窄欄。
+				    sm 以上恢復左右並排。 */}
+				<header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
 					<div className="animate-rise">
 						<div className="mb-2 flex items-center gap-2 text-beacon-400">
 							<CircleDot className="h-4 w-4 animate-blink" strokeWidth={1.8} />
@@ -85,7 +98,7 @@ export default function Telemetry() {
 					</div>
 
 					{/* Navigation & Mode Plate */}
-					<div className="flex flex-col sm:flex-row gap-3 items-end sm:items-start animate-rise">
+					<div className="flex flex-row gap-3 items-stretch sm:items-start whitespace-nowrap animate-rise">
 						{/* Mode Plate */}
 						<div className="rounded-md border border-hairline/80 bg-carbon-900/80 px-3 py-2 backdrop-blur-md">
 							<div className="flex items-center gap-2">
@@ -103,7 +116,7 @@ export default function Telemetry() {
 						{/* Return to Base Button */}
 						<Link
 							to="/"
-							className="pointer-events-auto flex items-center gap-1.5 rounded-md border border-hairline/80 bg-carbon-900/80 px-3 py-2 text-[10px] uppercase tracking-wider text-chalk/80 backdrop-blur-md transition-all hover:bg-carbon-800/80 hover:border-beacon-400/40 hover:text-beacon-300"
+							className="pointer-events-auto flex min-h-11 items-center gap-1.5 rounded-md border border-hairline/80 bg-carbon-900/80 px-3 py-2 text-[10px] uppercase tracking-wider text-chalk/80 backdrop-blur-md transition-all hover:bg-carbon-800/80 hover:border-beacon-400/40 hover:text-beacon-300"
 						>
 							<ArrowLeft className="h-3.5 w-3.5" />
 							Return Base

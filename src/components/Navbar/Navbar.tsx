@@ -117,6 +117,7 @@ export default function Navbar() {
             display: 'flex',
             alignItems: 'center',
             gap: 8,
+            minHeight: 44, /* 字只有 24px 高;導覽列本身 64px,撐到 44 不影響版面 */
             textDecoration: 'none',
             color: 'var(--text-primary)',
           }}
@@ -132,6 +133,7 @@ export default function Navbar() {
           >
             core_pulse
             <span
+              aria-hidden="true"
               style={{
                 display: 'inline-block',
                 width: '0.5em',
