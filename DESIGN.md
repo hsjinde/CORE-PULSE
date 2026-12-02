@@ -293,10 +293,17 @@ with a matching negative margin — the hit area grows, the layout does not. Tha
 safe because each one's neighbours sit on the *other* axis (footer nav stacks vertically, hero
 socials run horizontally), so expanding vertically can't overlap the next target.
 
-Still below 44px, deliberately: the dense service/skill readout links inside BentoGrid
-(`mail ↗`, `note-maintain ↗`, …) at 18–21px. Padding out ~10 list rows would add real height to
-a page that is already 12 screens tall on a phone; that trade needs a layout answer, not a
-padding one. Tracked as a follow-up, not silently accepted.
+The dense service/skill readouts inside BentoGrid (`mail ↗`, `note-maintain ↗`, …) used to be
+18–21px links, left below 44px because padding out ~10 rows would have added real height. The
+layout answer (2026-12): each row is now the target — `.bento-row` makes name *and* description
+one `<a>`, separated by `--nav-border` hairlines in the same readout grammar as `.footer-kv`. On a
+phone the description wraps under the name, so a row is 44–58px on its own; the whole `#skills`
+section grew 49px at 375px. With a mouse the rows stay 36px; `pointer: coarse` adds
+`min-height: 44px` (with `align-content: center`) only for wide touch screens where the row fits
+on one line. Rows without a link (`llm-proxy`, `www`) are `div.bento-row` with identical layout.
+The card's remaining bare links (`Train ↗` / `Query ↗` / `skills.sh ↗`) are `.bento-text-link`
+and use the `.hero-social-link` padding/negative-margin trick (13px → 44px); the `/telemetry`
+entry is `.bento-scope-link` with a coarse `min-height`.
 
 ## Back to top
 

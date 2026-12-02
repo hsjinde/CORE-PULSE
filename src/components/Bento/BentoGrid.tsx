@@ -141,44 +141,38 @@ export default function BentoGrid() {
               <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18, maxWidth: 560 }}>
                 八個容器常駐在 VPS 上，前面用 Cloudflare 接邊緣。收信、查筆記、跟 /ask 對話，平常走的都是這幾條。
               </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 18 }}>
-                {SERVICES.map(({ name, desc, href, color }) => (
-                  <div key={name} style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-                    <span
-                      style={{
-                        width: 6,
-                        height: 6,
-                        borderRadius: '50%',
-                        background: color,
-                        boxShadow: `0 0 6px color-mix(in srgb, ${color} 80%, transparent)`,
-                        flexShrink: 0,
-                        alignSelf: 'center',
-                      }}
-                    />
-                    {href ? (
-                      <a
-                        href={href}
-                        target="_blank" rel="noopener noreferrer"
+              {/* 整列就是點擊目標(.bento-row):名稱＋說明一起可點,手機上說明換行後
+                  整列天生超過 44px,不必替 18px 的名稱硬加 padding。沒有連結的列用 div,
+                  排版相同。 */}
+              <div className="bento-rows">
+                {SERVICES.map(({ name, desc, href, color }) => {
+                  const body = (
+                    <>
+                      <span
                         style={{
-                          fontFamily: 'var(--font-mono)',
-                          fontSize: '0.8125rem',
-                          fontWeight: 600,
-                          color,
-                          textDecoration: 'none',
+                          width: 6,
+                          height: 6,
+                          borderRadius: '50%',
+                          background: color,
+                          boxShadow: `0 0 6px color-mix(in srgb, ${color} 80%, transparent)`,
+                          flexShrink: 0,
+                          alignSelf: 'center',
                         }}
-                      >
-                        {name} ↗
-                      </a>
-                    ) : (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8125rem', fontWeight: 600, color }}>
-                        {name}
+                      />
+                      <span className="bento-row-name" style={{ color }}>
+                        {href ? `${name} ↗` : name}
                       </span>
-                    )}
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}>
-                      {desc}
-                    </span>
-                  </div>
-                ))}
+                      <span className="bento-row-desc">{desc}</span>
+                    </>
+                  )
+                  return href ? (
+                    <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="bento-row">
+                      {body}
+                    </a>
+                  ) : (
+                    <div key={name} className="bento-row">{body}</div>
+                  )
+                })}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {['Pages', 'Functions', 'D1', 'R2', 'Tunnel', 'Zero Trust'].map((cf) => (
@@ -245,14 +239,14 @@ export default function BentoGrid() {
                 <a
                   href="https://github.com/hsjinde/Traing-phase-Enhancing-SPARQL-Query-Performance-With-Recurrent-Neural-Networks"
                   target="_blank" rel="noopener noreferrer"
-                  style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', textDecoration: 'none' }}
+                  className="bento-text-link"
                 >
                   Train ↗
                 </a>
                 <a
                   href="https://github.com/hsjinde/Query-phase-Enhancing-SPARQL-Query-Performance-With-Recurrent-Neural-Networks"
                   target="_blank" rel="noopener noreferrer"
-                  style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', textDecoration: 'none' }}
+                  className="bento-text-link"
                 >
                   Query ↗
                 </a>
@@ -323,7 +317,7 @@ export default function BentoGrid() {
                 <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>
                   <Link
                     to="/telemetry"
-                    className="pointer-events-auto flex items-center gap-1.5 rounded-md border border-hairline/80 bg-carbon-900/80 px-3 py-2 text-[11px] font-mono lowercase tracking-tight text-chalk transition-all hover:bg-carbon-800/80 hover:border-white/30 hover:text-white"
+                    className="bento-scope-link pointer-events-auto flex items-center gap-1.5 rounded-md border border-hairline/80 bg-carbon-900/80 px-3 py-2 text-[11px] font-mono lowercase tracking-tight text-chalk transition-all hover:bg-carbon-800/80 hover:border-white/30 hover:text-white"
                     style={{ textDecoration: 'none' }}
                   >
                     telemetry scope →
@@ -388,32 +382,20 @@ export default function BentoGrid() {
               <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18 }}>
                 寫給 AI agent 用的工具，四個都開源、上架 skills.sh。當初都是自己工作流程上卡住才動手寫的，現在每天都還在跑。
               </p>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 18 }}>
+              <div className="bento-rows">
                 {AGENT_SKILLS.map(({ name, desc, href }) => (
-                  <div key={name} style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-                    <a
-                      href={href}
-                      target="_blank" rel="noopener noreferrer"
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.8125rem',
-                        fontWeight: 600,
-                        color: 'var(--accent-purple)',
-                        textDecoration: 'none',
-                      }}
-                    >
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="bento-row">
+                    <span className="bento-row-name" style={{ color: 'var(--accent-purple)' }}>
                       {name} ↗
-                    </a>
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}>
-                      {desc}
                     </span>
-                  </div>
+                    <span className="bento-row-desc">{desc}</span>
+                  </a>
                 ))}
               </div>
               <a
                 href="https://www.skills.sh/hsjinde"
                 target="_blank" rel="noopener noreferrer"
-                style={{ fontSize: '0.75rem', color: 'var(--text-tertiary)', textDecoration: 'none' }}
+                className="bento-text-link"
               >
                 skills.sh/hsjinde ↗
               </a>

@@ -1043,6 +1043,53 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   z-index: 1;
 }
 
+/* ─── Bento 讀數清單:整列即點擊目標 ─────────────────────────────
+   self-hosted 服務與 agent skills 的清單。原本只有 18–20px 的名稱可點;
+   改成整列(名稱＋說明)都是 <a>,手機上說明換行後一列本來就 >44px,
+   觸控目標是靠「版面」長大,不是靠 padding 灌水。列與列之間一條 hairline,
+   跟 .footer-kv 同一套讀數語彙,也讓「一列 = 一個目標」看得出邊界。 */
+.bento-rows {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.bento-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  align-content: center; /* coarse 下 min-height 撐高時,文字垂直置中而不是貼頂 */
+  column-gap: 10px;
+  row-gap: 2px;
+  padding: 8px 0;
+  text-decoration: none;
+}
+.bento-row + .bento-row { border-top: 1px solid var(--nav-border); }
+
+.bento-row-name {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.bento-row-desc {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  transition: color 0.2s var(--ease-out-quint);
+}
+a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
+
+/* 卡片內的次要純文字連結(論文 Train / Query、skills.sh) */
+.bento-text-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out-quint);
+}
+.bento-text-link:hover { color: var(--text-primary); }
+
 /* ─── Project Card Terminal Header ────────────────────────────── */
 .project-term-header {
   display: flex;
@@ -1933,6 +1980,19 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
     padding: 12px 0;
     margin: -12px 0;
   }
+
+  /* 平板等寬螢幕＋觸控時,說明不換行、整列只剩一行高——補到 44px */
+  .bento-row { min-height: 44px; }
+
+  /* Train / Query 水平並排、skills.sh 下方無鄰居(上方是 18px 的清單間距),
+     垂直撐開不會與相鄰目標重疊——同 .hero-social-link 的手法。 */
+  .bento-text-link {
+    padding: 13px 0; /* 18px 行高 + 26 = 44 */
+    margin: -13px 0;
+  }
+
+  /* security 卡右下的 /telemetry 入口,py-2 + 11px 字只有 35px */
+  .bento-scope-link { min-height: 44px; }
 }
 
 /* ─── Reduced Motion ──────────────────────────────────────────── */
