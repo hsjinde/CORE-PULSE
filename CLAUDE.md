@@ -80,6 +80,11 @@ vault's `工作專案/YYYY-MM 工作紀錄.md`. Do not write a sync script for i
 - The raw monthly logs contain VPS addresses, unresolved security TODOs, and disk-usage
   figures. Deciding what may be published is a judgement call, not string processing.
 
+The vault is mirrored to the public repo `hsjinde/my-note`, and a **weekly cloud scheduled task**
+(Mondays 08:49 Asia/Taipei) has Claude read the newest monthly log, curate new entries under the
+same rules, run the full CI set, and open a PR for human review — never merging or pushing `main`.
+That is judgement + review, not a sync script; keep it that way. Manual edits remain fine.
+
 Newest month goes **first** in the array (the component renders in array order).
 `tests/content/worklog.test.ts` enforces that ordering plus a publishability contract
 (no IPs, no local paths, no "still pending" phrasing). See README「怎麼補一個月的專案進度」.
