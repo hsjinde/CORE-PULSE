@@ -88,17 +88,17 @@ export const WORKLOG: WorkLogMonth[] = [
   {
     id: '2026-11',
     period: '11.01 – 11.03',
-    headline: '月初三天的進度在 Bubble-Beam:C1 環境拿到第一份照正常門檻跑的排行榜。',
+    headline: '月初三天的進度在 Bubble-Beam：C1 環境拿到第一份照正常門檻跑的排行榜。',
     items: [
       {
         project: 'bubble-beam',
         summary:
-          '11/2 是 C1 第一份照 100 場門檻跑的排行榜,約 9,500 場,剛好 20 副過門檻,十月底破例的 20 場門檻不用了。隔天再跑一輪,過門檻的變 29 副,第一名也換了一副,前一天的第一掉到第 11。兩輪只隔一天,環境還在劇烈變動,名次先記著,不拿來判斷牌組強弱。',
+          '11/2 是 C1 第一份照 100 場門檻跑的排行榜，約 9,500 場，剛好 20 副過門檻，十月底破例的 20 場門檻不用了。隔天再跑一輪，過門檻的變 29 副，第一名也換了一副，前一天的第一掉到第 11。兩輪只隔一天，環境還在劇烈變動，名次先記著，不拿來判斷牌組強弱。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '上游補上 C1 資料後,217 張新卡都有了牌組編輯器編號,QR 不再卡在編號上。但卡圖庫這時只有 C1 縮圖,全尺寸圖 404,十月才換上的「列 thumbnails 目錄判斷有沒有圖」會整包破圖,改成對每個 set 的第一張圖發 HEAD 探測,沒圖時用 Limitless 卡圖,上游補齊後重跑會自動切回。',
+          '上游補上 C1 資料後，217 張新卡都有了牌組編輯器編號，QR 不再卡在編號上。但卡圖庫這時只有 C1 縮圖，全尺寸圖 404，十月才換上的「列 thumbnails 目錄判斷有沒有圖」會整包破圖，改成對每個 set 的第一張圖發 HEAD 探測，沒圖時用 Limitless 卡圖，上游補齊後重跑會自動切回。',
       },
     ],
   },
@@ -106,42 +106,42 @@ export const WORKLOG: WorkLogMonth[] = [
     id: '2026-10',
     period: '10.01 – 10.31',
     headline:
-      '上游改動弄壞了 /ask 和全站卡圖,筆記站則是讀取撞到 Worker 資源上限;月底碰上 C1 換環境,排行榜、行事曆、卡片資料都動了一輪。',
+      '上游改動弄壞了 /ask 和全站卡圖，筆記站則是讀取撞到 Worker 資源上限；月底碰上 C1 換環境，排行榜、行事曆、卡片資料都動了一輪。',
     items: [
       {
         project: 'core-pulse',
         summary:
-          '/ask 開始回 400,查到是上游代理下架了原本寫死的模型。換掉預設模型,config endpoint 改引用同一個常數,scripts 裡寫死的舊模型名也一起改,免得下次跑修環境腳本又把壞值寫回正式環境。上游回非 2xx 時的 body 現在會進 Workers log,不回給 client。',
+          '/ask 開始回 400，查到是上游代理下架了原本寫死的模型。換掉預設模型，config endpoint 改引用同一個常數，scripts 裡寫死的舊模型名也一起改，免得下次跑修環境腳本又把壞值寫回正式環境。上游回非 2xx 時的 body 現在會進 Workers log，不回給 client。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '全站卡圖 404:上游把圖片目錄改成指向外部資料庫的 symlink,本站引用的 153 張卡全部失效,我這邊什麼都沒改。改走對方的 CDN。依日期推算可能壞了約一週,當時沒有線上紀錄可以對。',
+          '全站卡圖 404：上游把圖片目錄改成指向外部資料庫的 symlink，本站引用的 153 張卡全部失效，我這邊什麼都沒改。改走對方的 CDN。依日期推算可能壞了約一週，當時沒有線上紀錄可以對。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '全月五輪排行榜。胡帕ex Mega阿勃梭魯ex 在 A 和 S 之間換了三次,看 Wilson 下界一直在 S 門檻 52% 上下(51.90% 到 52.10%),所以是貼著門檻來回,不是牌變強或變弱。',
+          '全月五輪排行榜。胡帕ex Mega阿勃梭魯ex 在 A 和 S 之間換了三次，看 Wilson 下界一直在 S 門檻 52% 上下（51.90% 到 52.10%），所以是貼著門檻來回，不是牌變強或變弱。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '10/30 切到 C1 環境:開打才一兩天,全表約 2,100 場,100 場門檻只有 4 副過,那一輪破例降到 20 場跑,腳本本身維持 100。上游還沒有 C1 資料,卡圖卡名改從 Limitless 補;查不到牌組編輯器編號的牌組先不出 QR,不用卡號硬推,推錯玩家會掃到錯的牌。',
+          '10/30 切到 C1 環境：開打才一兩天，全表約 2,100 場，100 場門檻只有 4 副過，那一輪破例降到 20 場跑，腳本本身維持 100。上游還沒有 C1 資料，卡圖卡名改從 Limitless 補；查不到牌組編輯器編號的牌組先不出 QR，不用卡號硬推，推錯玩家會掃到錯的牌。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '行事曆收錄 C1 與十筆活動,B4b 發售後也補進時間軸。這輪發現官方英文稿的活動日期是美國日期,比台灣早一天,照字面寫 +08:00 會整批早一天、畫面卻完全正常,已經寫進 skill。',
+          '行事曆收錄 C1 與十筆活動，B4b 發售後也補進時間軸。這輪發現官方英文稿的活動日期是美國日期，比台灣早一天，照字面寫 +08:00 會整批早一天、畫面卻完全正常，已經寫進 skill。',
       },
       {
         project: 'my-note',
         summary:
-          '線上「個人學習」超過一半的筆記回 503,時好時壞。讀一篇筆記要 parse 整個資料夾的 shard,這包大到撞上 Worker 免費方案的資源上限。新增一篇一個的 key,讀不到才退回 shard 並順手補寫,所以搬遷期間不會有讀不到的筆記;舊資料由每小時排程分批搬,事後抽樣 12 篇都回 200。',
+          '線上「個人學習」超過一半的筆記回 503，時好時壞。讀一篇筆記要 parse 整個資料夾的 shard，這包大到撞上 Worker 免費方案的資源上限。新增一篇一個的 key，讀不到才退回 shard 並順手補寫，所以搬遷期間不會有讀不到的筆記；舊資料由每小時排程分批搬，事後抽樣 12 篇都回 200。',
       },
       {
         project: 'my-note',
         summary:
-          '程式碼區塊加語言標籤與語法上色。highlight.js 只註冊 vault 用到的 15 種語言,沒標語言的區塊走自動偵測,門檻拿站上 40 個真實區塊量過定在 6 分,分數不夠就不上色,說明文字才不會被上成程式碼。',
+          '程式碼區塊加語言標籤與語法上色。highlight.js 只註冊 vault 用到的 15 種語言，沒標語言的區塊走自動偵測，門檻拿站上 40 個真實區塊量過定在 6 分，分數不夠就不上色，說明文字才不會被上成程式碼。',
       },
     ],
   },
@@ -149,37 +149,37 @@ export const WORKLOG: WorkLogMonth[] = [
     id: '2026-09',
     period: '09.01 – 09.30',
     headline:
-      '筆記站的同步管線安靜地壞了三個月,這次把它改成定期對帳;另外趕在出發前把大阪行程逐項對過營業時間與班次。',
+      '筆記站的同步管線安靜地壞了三個月，這次把它改成定期對帳；另外趕在出發前把大阪行程逐項對過營業時間與班次。',
     items: [
       {
         project: 'osaka-web',
         summary:
-          '出發前最後一輪,重點從網站功能轉到行程會不會撲空:逐項查營業時間與班次,修掉五個會實際撲空的排程(關門時間寫錯、入場截止、回程趕不上預定班次),同時段對撞的降為備選。查不到的營業時間一律標記,不自己填。',
+          '出發前最後一輪，重點從網站功能轉到行程會不會撲空：逐項查營業時間與班次，修掉五個會實際撲空的排程（關門時間寫錯、入場截止、回程趕不上預定班次），同時段對撞的降為備選。查不到的營業時間一律標記，不自己填。',
       },
       {
         project: 'osaka-web',
         summary:
-          '每日行程每一列附 Google 地圖連結,用實體名稱加區域搜尋,同名分店才不會搜到另一間。提交失敗原本只看得到 Failed to fetch 或 502,改由 Worker 分類回傳錯誤原因、前端翻成中文;出發前那幾天大部分行程都是從網站編輯回寫 vault 的。',
+          '每日行程每一列附 Google 地圖連結，用實體名稱加區域搜尋，同名分店才不會搜到另一間。提交失敗原本只看得到 Failed to fetch 或 502，改由 Worker 分類回傳錯誤原因、前端翻成中文；出發前那幾天大部分行程都是從網站編輯回寫 vault 的。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '排行榜更新九次。9/2 那次碰上來源網站預設版本從 B4 換到 B4a,收錄場次從約 6 萬掉到不到一萬,所以那輪的名次變動不代表牌組強弱,commit 裡直接註明下一輪才有可比性。',
+          '排行榜更新九次。9/2 那次碰上來源網站預設版本從 B4 換到 B4a，收錄場次從約 6 萬掉到不到一萬，所以那輪的名次變動不代表牌組強弱，commit 裡直接註明下一輪才有可比性。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '攻略內文寫的排名會跟著 tier 過期,兩次遇到都改成只描述牌組機制,不再寫「最強」「使用率最高」這類說法。行事曆收錄 B4b 時官方還沒發稿,照八月定的規則等兩個獨立來源一致才收,9/29 官方稿出來,發售時刻跟收錄的時間一致。',
+          '攻略內文寫的排名會跟著 tier 過期，兩次遇到都改成只描述牌組機制，不再寫「最強」「使用率最高」這類說法。行事曆收錄 B4b 時官方還沒發稿，照八月定的規則等兩個獨立來源一致才收，9/29 官方稿出來，發售時刻跟收錄的時間一致。',
       },
       {
         project: 'my-note',
         summary:
-          '筆記站 284 篇公開筆記只有 112 篇是對的,而且過了三個月才發現。同步只信 webhook 送來的變動,漏送一次就永久漏掉,webhook 失效也沒有任何警訊。改成用 GitHub tree 的完整 sha 清單對帳,只抓有差異的檔;清單被截斷就直接報錯,不拿半套清單去刪筆記。',
+          '筆記站 284 篇公開筆記只有 112 篇是對的，而且過了三個月才發現。同步只信 webhook 送來的變動，漏送一次就永久漏掉，webhook 失效也沒有任何警訊。改成用 GitHub tree 的完整 sha 清單對帳，只抓有差異的檔；清單被截斷就直接報錯，不拿半套清單去刪筆記。',
       },
       {
         project: 'my-note',
         summary:
-          '加一個每小時跑的 Cron 對帳,webhook 變成快速路徑,掛掉時最多落後一小時會自己補回。順手發現「最近編輯」排序根本沒作用:284 篇只有 18 篇有 date 欄位,改成另存真正的編輯時間,舊筆記的時間由排程分批從 commit 紀錄回填。',
+          '加一個每小時跑的 Cron 對帳，webhook 變成快速路徑，掛掉時最多落後一小時會自己補回。順手發現「最近編輯」排序根本沒作用：284 篇只有 18 篇有 date 欄位，改成另存真正的編輯時間，舊筆記的時間由排程分批從 commit 紀錄回填。',
       },
     ],
   },
@@ -187,138 +187,138 @@ export const WORKLOG: WorkLogMonth[] = [
     id: '2026-08',
     period: '08.01 – 08.31',
     headline:
-      '上半月回頭補既有專案的品質面,下半月把月初那次手動排查做成每輪自動跑的工具。',
+      '上半月回頭補既有專案的品質面，下半月把月初那次手動排查做成每輪自動跑的工具。',
     items: [
       {
         project: 'core-pulse',
         summary:
-          '線上淺色模式完全失效:theme bootstrap 是 inline script,被 _headers 的 CSP 無聲擋掉。改為外部檔,並在 e2e 補上 data-theme 斷言防復發。',
+          '線上淺色模式完全失效：theme bootstrap 是 inline script，被 _headers 的 CSP 無聲擋掉。改為外部檔，並在 e2e 補上 data-theme 斷言防復發。',
       },
       {
         project: 'core-pulse',
         summary:
-          'SEO 從零補起 —— 原本 sitemap / robots 都不存在,全站文章共用同一組 meta,等於對爬蟲與社群預覽不存在。改由 edge 注入每頁 meta 與 JSON-LD。',
+          'SEO 從零補起 —— 原本 sitemap / robots 都不存在，全站文章共用同一組 meta，等於對爬蟲與社群預覽不存在。改由 edge 注入每頁 meta 與 JSON-LD。',
       },
       {
         project: 'core-pulse',
         summary:
-          '無障礙契約自動化:修掉四條 WCAG A/AA 違規,並把 axe 掃描與 PRODUCT.md 寫的對比度契約變成 CI 會擋的 e2e 斷言 —— 重點是後者。',
+          '無障礙契約自動化：修掉四條 WCAG A/AA 違規，並把 axe 掃描與 PRODUCT.md 寫的對比度契約變成 CI 會擋的 e2e 斷言 —— 重點是後者。',
       },
       {
         project: 'core-pulse',
         summary:
-          '拆掉自有 blog 系統(D1 posts、發文 CLI、SEO middleware 一併移除),筆記統一交給 my-note-web;首頁改掛這個專案進度看板。',
+          '拆掉自有 blog 系統（D1 posts、發文 CLI、SEO middleware 一併移除），筆記統一交給 my-note-web；首頁改掛這個專案進度看板。',
       },
       {
         project: 'toeic-flow',
-        summary: '跳轉出口機制與跨裝置版型併回主線;章節速查卡從 11 張擴充到 17 張。',
+        summary: '跳轉出口機制與跨裝置版型併回主線；章節速查卡從 11 張擴充到 17 張。',
       },
       {
         project: 'osaka-web',
         summary:
-          '視覺與版面重做:手機版行程與頁首重排、加五個零依賴動效,隔天就把其中會讓頁首晃動的 View Transitions 拆掉。主視覺迭代三次,最後定在拼貼式的微縮地景。',
+          '視覺與版面重做：手機版行程與頁首重排、加五個零依賴動效，隔天就把其中會讓頁首晃動的 View Transitions 拆掉。主視覺迭代三次，最後定在拼貼式的微縮地景。',
       },
       {
         project: 'bubble-beam',
         summary:
-          'B4a 擴充包上市後環境重置,排行榜 tier 校正與活動行事曆全走七月自建的三個專案內 skill,不需要再重講流程。',
+          'B4a 擴充包上市後環境重置，排行榜 tier 校正與活動行事曆全走七月自建的三個專案內 skill，不需要再重講流程。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '全月 14 次 tier 校正、6 次行事曆複查,其中一次複查結果是無異動 —— 照樣記一筆,「查過沒事」跟「沒查」是兩件事。Pokopia 的 DLC 棲息地補到 245 筆並補齊建造材料,另開食譜與供品效果頁。',
+          '全月 14 次 tier 校正、6 次行事曆複查，其中一次複查結果是無異動 —— 照樣記一筆，「查過沒事」跟「沒查」是兩件事。Pokopia 的 DLC 棲息地補到 245 筆並補齊建造材料，另開食譜與供品效果頁。',
       },
       {
         project: 'my-note',
         summary:
-          '把 vault 根目錄的散檔收進作品集資料夾,並寫了五份作品集簡報 —— 每份含架構圖、技術決策 Q&A 與履歷條目。撰寫時順手定下脫敏規範:含具體座標的內容不寫進公開頁。',
+          '把 vault 根目錄的散檔收進作品集資料夾，並寫了五份作品集簡報 —— 每份含架構圖、技術決策 Q&A 與履歷條目。撰寫時順手定下脫敏規範：含具體座標的內容不寫進公開頁。',
       },
       {
         project: 'my-note',
         summary:
-          '兩台機器的 vault 分歧收斂:九個檔案全數衝突,選以遠端為基底(事實較新),只前移本機獨有的那篇,舊 commit 留在分支上備查。',
+          '兩台機器的 vault 分歧收斂：九個檔案全數衝突，選以遠端為基底（事實較新），只前移本機獨有的那篇，舊 commit 留在分支上備查。',
       },
       {
         project: 'vps',
         summary:
-          '例行安全巡檢揪出一個真實漏洞:fail2ban 的 postfix jail regex 只匹配得到 25 埠,submission / smtps 上的認證失敗整批被漏掉。修好 regex 並用 fail2ban-regex 對全日誌驗算。',
+          '例行安全巡檢揪出一個真實漏洞：fail2ban 的 postfix jail regex 只匹配得到 25 埠，submission / smtps 上的認證失敗整批被漏掉。修好 regex 並用 fail2ban-regex 對全日誌驗算。',
       },
       {
         project: 'vps',
         summary:
-          '從上一條學到的:「有在跑」不等於「看得到」。三個 jail 狀態全綠、封鎖數字也在增加,光看儀表板永遠發現不了那個洞 —— 要對照原始日誌的實際筆數。',
+          '從上一條學到的：「有在跑」不等於「看得到」。三個 jail 狀態全綠、封鎖數字也在增加，光看儀表板永遠發現不了那個洞 —— 要對照原始日誌的實際筆數。',
       },
       {
         project: 'watchdesk',
         summary:
-          '把上面那次手動排查做成常設工具並開源(Python + systemd timer,MIT):唯讀、規則先觸發才叫 LLM。核心是同一個時間窗算三個獨立的數 —— 自己用最寬的 matcher 數、把磁碟上的 filter 套回原始日誌數、fail2ban 自己的事件數 —— 三個對不起來就代表有東西沒被看見。',
+          '把上面那次手動排查做成常設工具並開源（Python + systemd timer，MIT）：唯讀、規則先觸發才叫 LLM。核心是同一個時間窗算三個獨立的數 —— 自己用最寬的 matcher 數、把磁碟上的 filter 套回原始日誌數、fail2ban 自己的事件數 —— 三個對不起來就代表有東西沒被看見。',
       },
       {
         project: 'watchdesk',
         summary:
-          '驗收測試直接餵月初那次事故的日誌:212 筆認證失敗有 210 筆落在 jail 看不見的監聽器上,而三個獨立計數在同一個數字上一致。反方向也測 —— 重播平靜的日子,確認不會謊報一場沒發生的攻擊。',
+          '驗收測試直接餵月初那次事故的日誌：212 筆認證失敗有 210 筆落在 jail 看不見的監聽器上，而三個獨立計數在同一個數字上一致。反方向也測 —— 重播平靜的日子，確認不會謊報一場沒發生的攻擊。',
       },
       {
         project: 'watchdesk',
         summary:
-          'LLM 只寫分診敘述,每一句都要過機械檢查:沒引用的丟掉、引用不存在的丟掉、講了沒人量過的數字丟掉;因果敘述一律降級成假設。CI 也抓到一個只在別人機器上會發生的解析 bug,修法是讓工具直接說「這項檢查做不了」而不是硬猜。',
+          'LLM 只寫分診敘述，每一句都要過機械檢查：沒引用的丟掉、引用不存在的丟掉、講了沒人量過的數字丟掉；因果敘述一律降級成假設。CI 也抓到一個只在別人機器上會發生的解析 bug，修法是讓工具直接說「這項檢查做不了」而不是硬猜。',
       },
     ],
   },
   {
     id: '2026-07',
     period: '07.01 – 07.31',
-    headline: '四個 Agent Skill 開源上架,兩個新站從零做到上線。',
+    headline: '四個 Agent Skill 開源上架，兩個新站從零做到上線。',
     items: [
       {
         project: 'agent-skills',
         summary:
-          '開發並開源四個 Claude Code Agent Skills(MIT)並上架 skills.sh:note-maintain、ui-fix-verify、cloudflare-use、server-security-audit —— 都是自己每天在用的。',
+          '開發並開源四個 Claude Code Agent Skills（MIT）並上架 skills.sh：note-maintain、ui-fix-verify、cloudflare-use、server-security-audit —— 都是自己每天在用的。',
       },
       {
         project: 'my-note',
         summary:
-          'vault 多輪 lint 與全面修復:斷鏈、孤立頁、同名衝突、索引失準逐項結清,14 篇待消化一次歸零;note-maintain 裝進本 vault 實跑驗證。',
+          'vault 多輪 lint 與全面修復：斷鏈、孤立頁、同名衝突、索引失準逐項結清，14 篇待消化一次歸零；note-maintain 裝進本 vault 實跑驗證。',
       },
       {
         project: 'toeic-flow',
         summary:
-          '從零起一個 repo,把 29 章多益教材寫解析器編譯成可練習的 Web App;題庫擴充到 1035 題,另做全庫查重工具擋重複題。',
+          '從零起一個 repo，把 29 章多益教材寫解析器編譯成可練習的 Web App；題庫擴充到 1035 題，另做全庫查重工具擋重複題。',
       },
       {
         project: 'toeic-flow',
         summary:
-          'Pages Functions 實作 PBKDF2 + JWT,接 D1 做跨裝置即時同步;移除硬編的 JWT_SECRET fallback 改成 fail closed,並加「內容縮水護欄」擋題庫無聲消失。',
+          'Pages Functions 實作 PBKDF2 + JWT，接 D1 做跨裝置即時同步；移除硬編的 JWT_SECRET fallback 改成 fail closed，並加「內容縮水護欄」擋題庫無聲消失。',
       },
       {
         project: 'osaka-web',
         summary:
-          '以 Obsidian vault 當唯一資料來源,build 時用 Zod 驗證轉成型別安全的資料;收藏與待辦走 Worker + D1 跨裝置同步,前端樂觀更新加離線佇列。',
+          '以 Obsidian vault 當唯一資料來源，build 時用 Zod 驗證轉成型別安全的資料；收藏與待辦走 Worker + D1 跨裝置同步，前端樂觀更新加離線佇列。',
       },
       {
         project: 'osaka-web',
         summary:
-          '每日行程改成可在網站上直接編輯 —— Worker 呼叫 GitHub API commit 回 vault,形成 vault ↔ 網站雙向,旅途中實際用它導航。',
+          '每日行程改成可在網站上直接編輯 —— Worker 呼叫 GitHub API commit 回 vault，形成 vault ↔ 網站雙向，旅途中實際用它導航。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '單一 TanStack Start app 同時承載互動遊樂場與 TCG Pocket 牌組攻略(Wilson score 下界排序);硬編色收斂成語意 token,lint 錯誤自 171,676 降到 0。',
+          '單一 TanStack Start app 同時承載互動遊樂場與 TCG Pocket 牌組攻略（Wilson score 下界排序）；硬編色收斂成語意 token，lint 錯誤自 171,676 降到 0。',
       },
       {
         project: 'core-pulse',
         summary:
-          '移除已無使用的 Admin CMS 頁面與後端;新增淺色模式(純白高反差)並把全站色值 token 化。',
+          '移除已無使用的 Admin CMS 頁面與後端；新增淺色模式（純白高反差）並把全站色值 token 化。',
       },
       {
         project: 'core-pulse',
         summary:
-          '效能:背景動畫只在可見時運行、修正 Lenis rAF 洩漏、路由分包、SignalField 動態模式固定 DPR 1 消除高 DPI 掉幀。',
+          '效能：背景動畫只在可見時運行、修正 Lenis rAF 洩漏、路由分包、SignalField 動態模式固定 DPR 1 消除高 DPI 掉幀。',
       },
       {
         project: 'core-pulse',
         summary:
-          'Telemetry 區導入三個儀器窗格模式,背景 shader 由黑白棋盤扭曲改為磷光示波器波形。',
+          'Telemetry 區導入三個儀器窗格模式，背景 shader 由黑白棋盤扭曲改為磷光示波器波形。',
       },
     ],
   },

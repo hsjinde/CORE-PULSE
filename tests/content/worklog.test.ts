@@ -87,6 +87,20 @@ describe('可公開契約', () => {
   })
 })
 
+/* 站上其他文案都用全形標點,看板內容 2026-12 統一改成全形。月誌是從 vault 手工
+   摘錄的,最容易連原文的半形標點一起貼過來 —— 這條擋「緊鄰中文的半形標點」。
+   兩側都是英數的(9,500、+08:00、Python + systemd)不在此列,那要靠人眼。 */
+describe('標點', () => {
+  it('中文旁邊用全形標點,不用半形 , ; : ( )', () => {
+    const HAN = '[\\u3000-\\u303f\\u4e00-\\u9fff\\uff00-\\uffef]'
+    const HALF = new RegExp(`${HAN} ?[,;:!?(]|[,;:!?)] ?${HAN}`)
+    for (const [where, text] of allText) {
+      const m = text.match(HALF)
+      expect(m, `${where} 有緊鄰中文的半形標點「${m?.[0]}」:${text}`).toBeNull()
+    }
+  })
+})
+
 describe('專案識別色', () => {
   it('每個專案都對應到一個 --project-* 變數,不寫死色碼', () => {
     for (const [key, meta] of Object.entries(PROJECT_META)) {
