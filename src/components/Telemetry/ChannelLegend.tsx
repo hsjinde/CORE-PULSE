@@ -25,7 +25,7 @@ const dot: Record<Channel["tone"], string> = {
 export function ChannelLegend({ sample }: { sample: SignalSample }) {
 	return (
 		<div className="w-[150px] rounded-md border border-hairline/80 bg-carbon-900/80 p-3 backdrop-blur-md">
-			<div className="mb-2.5 text-[10px] uppercase tracking-wider text-chalk/80">
+			<div className="mb-2.5 text-[11px] uppercase tracking-wider text-chalk/80">
 				Channels
 			</div>
 			<div className="space-y-2.5">
@@ -39,7 +39,7 @@ export function ChannelLegend({ sample }: { sample: SignalSample }) {
 							/>
 							<div className="flex-1 leading-none">
 								<div className="font-mono text-[11px] text-chalk">{ch.id}</div>
-								<div className="mt-0.5 text-[9px] uppercase tracking-wider text-dim">
+								<div className="mt-0.5 text-[11px] uppercase tracking-wider text-dim">
 									{ch.label}
 								</div>
 							</div>

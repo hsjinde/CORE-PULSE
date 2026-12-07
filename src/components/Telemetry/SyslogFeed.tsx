@@ -34,11 +34,11 @@ export function SyslogFeed({ className }: { className?: string }) {
 			<div className="mb-2 flex items-center justify-between">
 				<div className="flex items-center gap-1.5">
 					<Terminal className="h-3.5 w-3.5 text-beacon-400" strokeWidth={1.6} />
-					<span className="text-[10px] uppercase tracking-wider text-chalk/80">
+					<span className="text-[11px] uppercase tracking-wider text-chalk/80">
 						syslog · core-pulse
 					</span>
 				</div>
-				<span className="text-[9px] uppercase tracking-wider text-dim">
+				<span className="text-[11px] uppercase tracking-wider text-dim">
 					tail -f
 				</span>
 			</div>
@@ -46,7 +46,7 @@ export function SyslogFeed({ className }: { className?: string }) {
 			<div
 				role="log"
 				aria-live="off"
-				className="space-y-1 font-mono text-[10.5px] leading-relaxed"
+				className="space-y-1 font-mono text-[11px] leading-relaxed"
 			>
 				{lines.map((line) => (
 					<div key={line.id} className="flex gap-2 whitespace-nowrap">

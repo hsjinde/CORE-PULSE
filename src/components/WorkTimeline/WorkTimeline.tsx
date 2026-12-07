@@ -1,6 +1,5 @@
 import { useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
-import SignalField from '../Hero/SignalField'
+import { m, useInView } from 'framer-motion'
 
 const jobs = [
   { year: 'Now',  company: '國防部',                duration: '2023/11 – 現在',  role: '資安軟體工程師 — 軍用軟體開發、CVE 弱點研究、防毒相關開發' },
@@ -15,11 +14,10 @@ export default function WorkTimeline() {
     <section
       id="work"
       className="section-padding"
-      style={{ background: 'var(--bg-primary)', position: 'relative', overflow: 'visible' }}
+      style={{ position: 'relative', overflow: 'visible' }}
     >
-      <SignalField />
       <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -28,11 +26,11 @@ export default function WorkTimeline() {
         >
           <p className="path-label" style={{ marginBottom: 14, justifyContent: 'center' }}>work</p>
           <h2 className="text-headline">Career Timeline</h2>
-        </motion.div>
+        </m.div>
 
         <div className="timeline">
           {jobs.map((job, i) => (
-            <motion.div
+            <m.div
               key={`${job.company}-${i}`}
               initial={{ opacity: 0, x: -12 }}
               animate={inView ? { opacity: 1, x: 0 } : {}}
@@ -45,7 +43,7 @@ export default function WorkTimeline() {
                 <p className="timeline-dur">{job.duration}</p>
                 <p className="timeline-role">{job.role}</p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
           <div className="timeline-total">
             <span className="k">total experience</span>

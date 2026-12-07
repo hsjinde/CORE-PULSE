@@ -118,7 +118,7 @@ for (const theme of ['dark', 'light'] as const) {
 
 /* ── 2. prefers-reduced-motion ───────────────────────────────────── */
 
-/** grain / scanline 疊層在各頁的實際掛法(見 Hero.tsx / FeaturedSlider.tsx /
+/** grain / scanline 疊層在各頁的實際掛法(見 Hero.tsx /
  *  Telemetry.tsx / index.css 的 .noise-overlay::after)。 */
 const OVERLAY_SELECTOR = '.grain, .scanlines, .noise-overlay'
 

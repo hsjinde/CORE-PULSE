@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion'
+import { m, useScroll, useTransform, useSpring } from 'framer-motion'
 import { ArrowDown, Code2, ExternalLink, Terminal } from 'lucide-react'
-import SignalField from './SignalField'
 
 const roles = [
   'Security Software Engineer',
@@ -67,13 +66,8 @@ export default function Hero() {
       ref={containerRef}
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-visible noise-overlay"
-      style={{ background: 'var(--bg-primary)' }}
     >
-      {/* ── Signal Field — drifting hairline signal lines + micro dot field,
-             cursor-parallaxed. Grayscale; the only hue is a few green signal
-             pulses. Colour = signal, never decoration. ─── */}
-      <SignalField />
-
+      {/* Signal Field 不再逐區塊掛載 —— 改由 Home 的單一 fixed 背景層提供(見 pages/Home.tsx) */}
       {/* Vignette above the field — lifts headline contrast, sinks the base */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -94,12 +88,12 @@ export default function Hero() {
       />
 
       {/* ── Main Content ────────── */}
-      <motion.div
+      <m.div
         className="relative z-10 text-center section-container"
         style={{ y, opacity, paddingTop: 80 }}
       >
         {/* Status badge */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20, scale: 0.95 }}
           animate={{ opacity: 1, y: 0,  scale: 1    }}
           transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -118,10 +112,10 @@ export default function Hero() {
           <span style={{ fontSize: '0.8125rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-green)', fontWeight: 500 }}>
             available for opportunities
           </span>
-        </motion.div>
+        </m.div>
 
         {/* Main heading */}
-        <motion.h1
+        <m.h1
           initial={{ opacity: 0, y: 36 }}
           animate={{ opacity: 1, y: 0  }}
           transition={{ delay: 0.25, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -133,10 +127,10 @@ export default function Hero() {
           I'm Ethan. I build{' '}
           <br className="hidden md:inline" />
           security software &amp; self-hosted systems.
-        </motion.h1>
+        </m.h1>
 
         {/* Typewriter */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
@@ -164,10 +158,10 @@ export default function Hero() {
               animation: 'glow-pulse 0.8s ease-in-out infinite alternate',
             }}
           />
-        </motion.div>
+        </m.div>
 
         {/* Description */}
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0  }}
           transition={{ delay: 0.62, duration: 0.6 }}
@@ -176,10 +170,10 @@ export default function Hero() {
         >
           白天在國防部寫資安軟體；下班後把一台 VPS 當實驗室——
           郵件系統、LLM 代理、筆記站全部自己架、自己維運，每一個都是日常真的在用的服務。
-        </motion.p>
+        </m.p>
 
         {/* CTA Buttons */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0  }}
           transition={{ delay: 0.78, duration: 0.6 }}
@@ -207,10 +201,10 @@ export default function Hero() {
             <Code2 size={15} />
             github
           </a>
-        </motion.div>
+        </m.div>
 
         {/* Social row */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.0, duration: 0.5 }}
@@ -231,11 +225,11 @@ export default function Hero() {
               {label}
             </a>
           ))}
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
 
       {/* ── Scroll indicator ── */}
-      <motion.div
+      <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.5 }}
@@ -249,13 +243,13 @@ export default function Hero() {
         }}
       >
         <span style={{ fontSize: '0.75rem', letterSpacing: '-0.01em', fontFamily: 'var(--font-mono)' }}>scroll</span>
-        <motion.div
+        <m.div
           animate={{ y: [0, 9, 0] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
         >
           <ArrowDown size={16} />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </section>
   )
 }

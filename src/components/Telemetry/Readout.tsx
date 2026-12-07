@@ -17,7 +17,7 @@ function stamp(t: number) {
 function Row({ label, value }: { label: string; value: string }) {
 	return (
 		<div className="flex items-baseline justify-between gap-6">
-			<span className="text-[10px] uppercase tracking-wider text-dim">
+			<span className="text-[11px] uppercase tracking-wider text-dim">
 				{label}
 			</span>
 			<span className="font-mono text-[12px] tabular-nums text-beacon-200 glow-beacon">
@@ -45,13 +45,13 @@ export function Readout({
 			<div className="mb-2 flex items-center justify-between">
 				<div className="flex items-center gap-1.5">
 					<Radio className="h-3.5 w-3.5 text-beacon-400" strokeWidth={1.6} />
-					<span className="text-[10px] uppercase tracking-wider text-chalk/80">
+					<span className="text-[11px] uppercase tracking-wider text-chalk/80">
 						Live trace
 					</span>
 				</div>
 				<span
 					className={cn(
-						"flex items-center gap-1 text-[9px] uppercase tracking-wider",
+						"flex items-center gap-1 text-[11px] uppercase tracking-wider",
 						locked ? "text-beacon-400" : "text-amber-400",
 					)}
 				>
@@ -75,7 +75,7 @@ export function Readout({
 
 			<div className="mt-2.5 flex items-center gap-1.5 border-t border-hairline/70 pt-2">
 				<Activity className="h-3 w-3 text-beacon-400/80" strokeWidth={1.6} />
-				<span className="text-[9px] uppercase tracking-wider text-dim">
+				<span className="text-[11px] uppercase tracking-wider text-dim">
 					coswarp interference · gpu
 				</span>
 			</div>
