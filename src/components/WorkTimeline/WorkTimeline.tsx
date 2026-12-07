@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { m, useInView } from 'framer-motion'
+import { formatExperience } from './experience'
 
 const jobs = [
   { year: 'Now',  company: '國防部',                duration: '2023/11 – 現在',  role: '資安軟體工程師 — 軍用軟體開發、CVE 弱點研究、防毒相關開發' },
@@ -47,7 +48,7 @@ export default function WorkTimeline() {
           ))}
           <div className="timeline-total">
             <span className="k">total experience</span>
-            <span className="v">2 yrs 8 mos</span>
+            <span className="v">{formatExperience()}</span>
           </div>
         </div>
       </div>

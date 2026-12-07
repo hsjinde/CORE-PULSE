@@ -131,9 +131,9 @@ export default function BentoGrid() {
                 <Server size={15} style={{ color: 'var(--accent-green)' }} />
                 <span className="path-label">self-hosted</span>
               </div>
-              <p className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
+              <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 一台 VPS＋Cloudflare 邊緣
-              </p>
+              </h3>
               <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18, maxWidth: 560 }}>
                 八個容器常駐在 VPS 上，前面用 Cloudflare 接邊緣。收信、查筆記、跟 /ask 對話，平常走的都是這幾條。
               </p>
@@ -197,9 +197,9 @@ export default function BentoGrid() {
                 <Cpu size={15} style={{ color: 'var(--accent-purple)' }} />
                 <span className="path-label">research</span>
               </div>
-              <p className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
+              <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 IEEE Access 2023 · RNN × SPARQL
-              </p>
+              </h3>
               <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18 }}>
                 碩論解的問題：不會寫 SPARQL 的人也能查知識圖譜。把查詢生成轉化為多標籤分類，再以 Ensemble BR 學習 RDF triple 間的關聯，複雜問句也能精準生成查詢。
               </p>
@@ -264,7 +264,7 @@ export default function BentoGrid() {
                 <div>
                   <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
                     <Shield size={15} style={{ color: 'var(--accent-green)' }} />
-                    <span className="path-label">security</span>
+                    <h3 className="path-label">security</h3>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                     {[
@@ -313,8 +313,7 @@ export default function BentoGrid() {
                 <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>
                   <Link
                     to="/telemetry"
-                    className="bento-scope-link pointer-events-auto flex items-center gap-1.5 rounded-md border border-hairline/80 bg-carbon-900/80 px-3 py-2 text-[11px] font-mono lowercase tracking-tight text-chalk transition-all hover:bg-carbon-800/80 hover:border-white/30 hover:text-white"
-                    style={{ textDecoration: 'none' }}
+                    className="btn-outline bento-scope-link"
                   >
                     telemetry scope →
                   </Link>
@@ -328,7 +327,7 @@ export default function BentoGrid() {
             <BentoCard delay={0.25} className="h-full">
               <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
                 <GitBranch size={15} style={{ color: 'var(--accent-orange)' }} />
-                <span className="path-label">ci-cd</span>
+                <h3 className="path-label">ci-cd</h3>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {[
@@ -372,9 +371,9 @@ export default function BentoGrid() {
                 <Bot size={15} style={{ color: 'var(--accent-purple)' }} />
                 <span className="path-label">agent tools</span>
               </div>
-              <p className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
+              <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 開源 Claude Code Skills × 4
-              </p>
+              </h3>
               <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18 }}>
                 寫給 AI agent 用的工具，四個都開源、上架 skills.sh。當初都是自己工作流程上卡住才動手寫的，現在每天都還在跑。
               </p>
@@ -403,7 +402,7 @@ export default function BentoGrid() {
             <BentoCard delay={0.35} className="h-full">
               <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
                 <Code2 size={15} style={{ color: 'var(--accent-blue)' }} />
-                <span className="path-label">stack</span>
+                <h3 className="path-label">stack</h3>
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 {[
@@ -421,14 +420,11 @@ export default function BentoGrid() {
                 ].map((s) => (
                   <span
                     key={s.label}
-                    className="skill-badge"
+                    className="skill-badge skill-badge--lg"
                     style={{
                       background: `color-mix(in srgb, ${s.color} 12%, transparent)`,
                       border: `1px solid color-mix(in srgb, ${s.color} 30%, transparent)`,
                       color: s.color,
-                      padding: '7px 18px',
-                      fontSize: '0.875rem',
-                      fontFamily: 'var(--font-mono)',
                     }}
                   >
                     {s.label}

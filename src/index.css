@@ -786,11 +786,10 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: filter 0.25s var(--ease-out-quint), transform 0.25s var(--ease-out-quint);
+  transition: filter 0.25s var(--ease-out-quint);
 }
 
-.btn-category:hover { filter: brightness(1.12); transform: translateY(-1px); }
-.btn-category:active { transform: translateY(0); }
+.btn-category:hover { filter: brightness(1.12); }
 
 /* ─── Footer 黃銅細節 / 導覽連結 ─────────────────────────────── */
 
@@ -997,18 +996,20 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: transform 0.2s var(--ease-out-quint), filter 0.2s ease, border-color 0.2s ease;
+  transition: filter 0.2s ease, border-color 0.2s ease;
   cursor: default;
 }
 
-/* 互動微回饋 —— badge hover 細膩上浮 + 提亮(維持既有語意色) */
+/* 互動微回饋 —— badge hover 提亮(維持既有語意色，依 DESIGN.md 不上浮) */
 .skill-badge:hover {
-  transform: translateY(-2px);
   filter: brightness(1.18);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .skill-badge:hover { transform: none; }
+/* Core Stack 卡片用的大尺寸 mono 徽章 */
+.skill-badge--lg {
+  padding: 7px 18px;
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
 }
 
 /* ─── Section Padding ────────────────────────────────────────── */
@@ -1080,6 +1081,13 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   transition: color 0.2s var(--ease-out-quint);
 }
 .bento-text-link:hover { color: var(--text-primary); }
+
+/* security 卡右下的 /telemetry 入口 —— 套用 .btn-outline 雙主題 token 的緊湊尺寸 */
+.bento-scope-link {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  gap: 6px;
+}
 
 /* ─── Project Card Terminal Header ────────────────────────────── */
 .project-term-header {
@@ -1371,11 +1379,11 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   .glass-card        { border-radius: var(--radius-md); }
 
   .bento-grid { grid-template-columns: repeat(6, 1fr); }
-  .bento-col-3  { grid-column: span 3; }
-  .bento-col-4  { grid-column: span 6; }
-  .bento-col-5  { grid-column: span 6; }
-  .bento-col-6  { grid-column: span 6; }
-  .bento-col-8  { grid-column: span 6; }
+  .bento-col-3,
+  .bento-col-4,
+  .bento-col-5,
+  .bento-col-6,
+  .bento-col-8 { grid-column: span 6; }
 
   .project-card-grid {
     grid-template-columns: 1fr;
@@ -1878,6 +1886,21 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
      手機上圖例換成三列,總高只多約 9px,而不是每列多 11px。 */
   .worklog-legend { row-gap: 0; }
   .worklog-legend-item { min-height: 44px; }
+
+  /* 導覽連結在觸控裝置上補齊 44px 觸控高度（Navbar 高度 64px，不會撐破版面） */
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* 篩選狀態列的「顯示全部」按鈕補齊 44px 觸控高度 */
+  .worklog-filter-status { align-items: center; }
+  .worklog-filter-clear {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* ─── Reduced Motion ──────────────────────────────────────────── */

@@ -1,18 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { m, useScroll, useTransform, useSpring } from 'framer-motion'
 import { ArrowDown, Code2, ExternalLink, Terminal } from 'lucide-react'
+import RoleTypewriter from './RoleTypewriter'
 
 const roles = [
   'Security Software Engineer',
   'Self-Hosted Infra Builder',
   'IEEE-Published NLP Researcher',
   'AI Agent Toolsmith',
-]
+] as const
 
 export default function Hero() {
-  const [roleIndex,   setRoleIndex]   = useState(0)
-  const [displayText, setDisplayText] = useState('')
-  const [isDeleting,  setIsDeleting]  = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
   /* ── Scroll parallax ───
@@ -31,8 +29,7 @@ export default function Hero() {
     return () => window.removeEventListener('resize', onResize)
   }, [])
 
-  /* memo 過的區間 —— 打字機效果讓 Hero 每 35–75ms 就 re-render 一次,
-     每次都建新陣列會讓 useTransform 反覆重建。 */
+  /* memo 過的區間 —— 視口未變動時避免 useTransform 反覆重建 */
   const yRange       = useMemo(() => [0, vh * 0.55], [vh])
   const opacityRange = useMemo(() => [vh * 0.15, vh * 0.75], [vh])
 
@@ -40,26 +37,6 @@ export default function Hero() {
   const rawY  = useTransform(scrollY, yRange, [0, -130])
   const y     = useSpring(rawY, { stiffness: 70, damping: 18 })
   const opacity = useTransform(scrollY, opacityRange, [1, 0])
-
-  /* ── Typewriter ─────── */
-  useEffect(() => {
-    const current = roles[roleIndex]
-    const timeout = setTimeout(() => {
-      if (!isDeleting) {
-        setDisplayText(current.slice(0, displayText.length + 1))
-        if (displayText.length + 1 === current.length) {
-          setTimeout(() => setIsDeleting(true), 2200)
-        }
-      } else {
-        setDisplayText(current.slice(0, displayText.length - 1))
-        if (displayText.length - 1 === 0) {
-          setIsDeleting(false)
-          setRoleIndex((i) => (i + 1) % roles.length)
-        }
-      }
-    }, isDeleting ? 35 : 75)
-    return () => clearTimeout(timeout)
-  }, [displayText, isDeleting, roleIndex])
 
   return (
     <section
@@ -144,20 +121,7 @@ export default function Hero() {
             letterSpacing: '-0.01em',
           }}
         >
-          <span className="hidden md:inline" style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono)', fontSize: '0.9em' }}>{'// '}</span>
-          <span style={{ color: 'var(--text-secondary)' }}>{displayText}</span>
-          <span
-            style={{
-              display: 'inline-block',
-              width: 2,
-              height: '1.1em',
-              background: 'var(--accent-signature)',
-              marginLeft: 2,
-              verticalAlign: 'middle',
-              borderRadius: 1,
-              animation: 'glow-pulse 0.8s ease-in-out infinite alternate',
-            }}
-          />
+          <RoleTypewriter roles={roles} />
         </m.div>
 
         {/* Description */}
@@ -191,15 +155,6 @@ export default function Hero() {
           >
             <ArrowDown size={15} />
             download resume
-          </a>
-          <a
-            href="https://github.com/hsjinde"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-ghost"
-          >
-            <Code2 size={15} />
-            github
           </a>
         </m.div>
 
