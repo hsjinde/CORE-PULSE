@@ -59,7 +59,7 @@ export async function* streamOpenAI(
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${env.LLM_API_KEY || env.LLM_API_KEY_TEST || ''}`,
+        'Authorization': `Bearer ${env.LLM_API_KEY}`,
         'User-Agent': 'core-pulse-mascot/1.0',
       },
       body: JSON.stringify({
