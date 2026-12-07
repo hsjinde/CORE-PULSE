@@ -64,18 +64,26 @@ portfolio's `.frame` pattern. Its 1px side hairlines were removed so the full-bl
 background can span the entire viewport width without a visible boundary. Section order:
 
 1. **Hero** — name/role intro, availability badge, CTAs.
-2. **Featured** (`FeaturedSlider`) — auto-advancing cross-fade highlights, 3 placeholder slides.
-3. **About** (`About`) — bio statement + real portrait photo (`about-portrait-img`).
-4. **Skills & Infrastructure** (`BentoGrid`) — the detailed Bento grid; 2026-07 revamp leads
+2. **About** (`About`) — bio statement + real portrait photo (`about-portrait-img`).
+3. **Skills & Infrastructure** (`BentoGrid`) — the detailed Bento grid; 2026-07 revamp leads
    with the self-hosted services card (SERVICES list) and open-source agent tools.
-5. **Career Timeline** (`WorkTimeline`) — vertical job history (real data).
-6. **Projects** — existing project cards, now with a `.project-thumb` placeholder banner
+4. **Career Timeline** (`WorkTimeline`) — vertical job history (real data).
+5. **Projects** — existing project cards, now with a `.project-thumb` placeholder banner
    (mono glyph on a tinted gradient) above the title, echoing the reference's thumbnail-led card
    shape without needing real screenshots yet.
+6. **Project board** (`WorkLog`, `#worklog`).
 7. **Footer**.
 
-`FeaturedSlider` uses CSS-only placeholder art (radial gradients + a large faint mono glyph)
-rather than stock photography or broken `<img>` tags. (`About`'s portrait is now a real photo.)
+The former `FeaturedSlider` (auto-advancing placeholder slides) was never mounted and has been
+deleted along with its CSS and tokens (`--slide-scrim-*`, `--placeholder-glow/-glyph`,
+`--dot-idle/-hover`). `About`'s portrait ships as a pre-graded grayscale WebP
+(`src/assets/portrait.webp`) — the grayscale + `contrast(1.05)` is baked in, not a CSS `filter`.
+
+`SignalField` is mounted **once**, in `Home.tsx`, as a viewport-sized `position: fixed` layer
+(`z-index: 0`, first in tree order) — not per section. The sections it shows through (Hero,
+About, Bento, Timeline, Projects, Footer) carry no background of their own; the body's
+`--bg-primary` is the ground. `WorkLog` keeps its opaque `--bg-secondary` and so still covers
+the field inside the 1150px column; only the gutters beside it show the field.
 
 ## Color
 
@@ -345,7 +353,7 @@ inking a chart on light paper.
 ### Decorative dark textures are dark-only
 
 `--texture-strength` (`1` dark / `0` light) scales every decorative `rgba(0,0,0,…)` overlay —
-`.noise-overlay`, the Hero and BentoGrid `.scanlines`, the FeaturedSlider `.grain`. Consumers
+`.noise-overlay` and the Hero and BentoGrid `.scanlines`. Consumers
 multiply their own base value: `opacity: calc(0.3 * var(--texture-strength))`.
 
 It must stay `0` in light. These overlays *darken*, which on `#050505` is a near no-op (5 → 4.8,
@@ -359,6 +367,11 @@ to lift a headline off its ground, and `#000` on `#fff` is already 21:1.
 
 Telemetry's own scanlines/grain use Tailwind opacity utilities, not this token — that page is a
 forced-dark island and is unaffected either way.
+
+`.grain` and `.noise-overlay` share one pre-baked 128px tiling noise (`src/assets/noise.png`,
+grayscale + alpha, 8-level quantised, ~9 kB) instead of an SVG `feTurbulence` data URI, which
+the browser re-rasterises on every paint/resize. The inner-`rect` opacities the SVGs carried
+(`.55` / `.04`) moved into each consumer's `opacity`.
 
 ### Ambient light layers are full-bleed, never frame-width
 
@@ -378,8 +391,8 @@ This is the same rule the frame's removed side hairlines exist for (see *Page Co
 the 1150px column is a **content** boundary; nothing in the background layer may reveal it.
 
 `--footer-glow` (dark `rgba(255,255,255,.06)` / light `transparent`) owns that wash. It used to
-borrow `--placeholder-glow`, which belongs to `FeaturedSlider`'s placeholder art — different
-purpose, and they should not move together. Light is `transparent` for the reason above: it is a
+borrow `--placeholder-glow`, the (since deleted) `FeaturedSlider`'s placeholder-art token —
+different purpose, and they should not move together. Light is `transparent` for the reason above: it is a
 `rgba(0,0,0,…)` layer, and the Footer is already separated by its `border-top` hairline.
 
 ## Known gaps / follow-ups

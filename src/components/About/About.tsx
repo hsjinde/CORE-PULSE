@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { m, useInView, type Variants } from 'framer-motion'
-import portraitImg from '../../assets/portrait.jpg'
+import portraitImg from '../../assets/portrait.webp'
 
 /* 捲動進場編排 —— 子元素依序淡入(cascade),而非整塊一次出現 */
 const group: Variants = {
@@ -59,7 +59,18 @@ export default function About() {
           </div>
 
           <m.div variants={item} className="about-portrait">
-            <img src={portraitImg} alt="Ethan" className="about-portrait-img" />
+            {/* 灰階 + contrast 已烘進 WebP(原本是 CSS filter,每次合成都要重算);
+                width/height 是原圖像素,只用來給瀏覽器長寬比、避免 CLS,
+                實際尺寸仍由 .about-portrait-img 的 100% 決定。 */}
+            <img
+              src={portraitImg}
+              alt="Ethan"
+              width={689}
+              height={689}
+              loading="lazy"
+              decoding="async"
+              className="about-portrait-img"
+            />
           </m.div>
         </m.div>
       </div>

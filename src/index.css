@@ -237,12 +237,6 @@
   --nav-border: rgba(255, 255, 255, 0.06);
 
   --focus-halo: rgba(255, 255, 255, 0.08);  /* 輸入框 focus 外暈 */
-  --dot-idle:   rgba(255, 255, 255, 0.22);  /* slider 圓點 */
-  --dot-hover:  rgba(255, 255, 255, 0.45);
-
-  /* FeaturedSlider 讀字遮罩 —— 從內容側往外淡出 */
-  --slide-scrim-1: rgba(0, 0, 0, 0.88);
-  --slide-scrim-2: rgba(0, 0, 0, 0.55);
 
   --quote-bg:      rgba(255, 255, 255, 0.04);
   --table-head-bg: rgba(255, 255, 255, 0.08);
@@ -270,10 +264,6 @@
 
   /* 各卡片頂緣的柔和掃光(比 --card-sweep 淡,用在 Bento/WorkLog/Projects 區塊分隔) */
   --sweep-soft: rgba(255, 255, 255, 0.09);
-
-  /* FeaturedSlider 的 CSS-only 佔位藝術 */
-  --placeholder-glow:  rgba(255, 255, 255, 0.08);
-  --placeholder-glyph: rgba(255, 255, 255, 0.06);
 
   /* Footer 頂緣的環境光 —— 自己的 token,不再借用 --placeholder-glow。
      那是「佔位藝術」的語意,而這是版面的地面光,兩者不該連動。
@@ -380,11 +370,6 @@
   --nav-border: rgba(0, 0, 0, 0.10);
 
   --focus-halo: rgba(0, 0, 0, 0.10);
-  --dot-idle:   rgba(0, 0, 0, 0.24);
-  --dot-hover:  rgba(0, 0, 0, 0.45);
-
-  --slide-scrim-1: rgba(255, 255, 255, 0.92);
-  --slide-scrim-2: rgba(255, 255, 255, 0.62);
 
   --quote-bg:      rgba(0, 0, 0, 0.035);
   --table-head-bg: rgba(0, 0, 0, 0.055);
@@ -415,9 +400,6 @@
   --texture-strength: 0;
 
   --sweep-soft: rgba(0, 0, 0, 0.08);
-
-  --placeholder-glow:  rgba(0, 0, 0, 0.05);
-  --placeholder-glyph: rgba(0, 0, 0, 0.055);
 
   /* Footer 環境光在淺色歸零 —— 同上,它是變暗層,白紙上是實打實的灰帶。
      Footer 的分隔本來就由 border-top 髮絲線承擔,不需要地面光。 */
@@ -1241,7 +1223,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
+  /* 灰階 + contrast(1.05) 已預先烘進 portrait.webp,不再用 CSS filter */
 }
 
 .about-portrait-caption {
@@ -1252,115 +1234,6 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   font-size: 0.6875rem;
   color: var(--text-tertiary);
   opacity: 0.7;
-}
-
-/* ─── Featured Slider ─────────────────────────────────────────── */
-.slider {
-  position: relative;
-  height: 340px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--glass-2);
-  border: 1px solid var(--border);
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.slide.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.slide-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, var(--slide-scrim-1) 0%, var(--slide-scrim-2) 45%, transparent 82%);
-}
-
-.slide-content {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 0;
-  padding: 44px;
-  max-width: 62%;
-}
-
-.slide-tag {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--text-tertiary);
-  margin-bottom: 12px;
-}
-
-.slide-content h3 {
-  font-family: var(--font-mono);
-  font-size: clamp(1.375rem, 3vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-}
-
-.slide-content p {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  max-width: 32rem;
-  margin-bottom: 20px;
-  line-height: 1.6;
-}
-
-.slider-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-}
-
-.slider-dots {
-  display: flex;
-  gap: 0; /* 圓點按鈕本身已含 8px 空白熱區 */
-}
-
-/* 24×24 觸控目標(WCAG 2.5.8),視覺圓點用 ::before 繪製 */
-.slider-dot {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-}
-
-.slider-dot::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: var(--dot-idle);
-  transition: background 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.slider-dot:hover::before {
-  background: var(--dot-hover);
-}
-
-.slider-dot.active::before {
-  background: var(--text-primary);
-  transform: scale(1.45);
 }
 
 /* ─── Work Timeline ────────────────────────────────────────────── */
@@ -1459,12 +1332,10 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   color: var(--text-primary);
 }
 
-/* ─── Responsive — About / Slider / Timeline ─────────────────── */
+/* ─── Responsive — About / Timeline ──────────────────────────── */
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .about-portrait { width: 60%; margin: 0 auto; }
-  .slide-content { max-width: 100%; padding: 28px; }
-  .slider { height: 340px; }
 }
 
 @media (max-width: 640px) {
