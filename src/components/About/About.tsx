@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { m, useInView, type Variants } from 'framer-motion'
-import SignalField from '../Hero/SignalField'
 import portraitImg from '../../assets/portrait.jpg'
 
 /* 捲動進場編排 —— 子元素依序淡入(cascade),而非整塊一次出現 */
@@ -21,9 +20,8 @@ export default function About() {
     <section
       id="about"
       className="section-padding"
-      style={{ background: 'var(--bg-primary)', position: 'relative', overflow: 'visible' }}
+      style={{ position: 'relative', overflow: 'visible' }}
     >
-      <SignalField />
       <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
         <m.div
           ref={ref}

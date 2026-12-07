@@ -5,7 +5,6 @@ import {
   Server, Shield, Cpu, Activity, Globe, Code2,
   GitBranch, Bot, Flag,
 } from 'lucide-react'
-import SignalField from '../Hero/SignalField'
 import TerminalCard from './TerminalCard'
 import { NOTES_URL } from '@/lib/notes'
 
@@ -73,13 +72,10 @@ export default function BentoGrid() {
       id="skills"
       className="section-padding"
       style={{
-        background: 'var(--bg-primary)',
         position: 'relative',
         overflow: 'visible',
       }}
     >
-      <SignalField />
-
       {/* Section top separator — draws open from centre on scroll-in */}
       <m.div
         aria-hidden="true"

@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { m, useScroll, useTransform, useSpring } from 'framer-motion'
 import { ArrowDown, Code2, ExternalLink, Terminal } from 'lucide-react'
-import SignalField from './SignalField'
 
 const roles = [
   'Security Software Engineer',
@@ -67,13 +66,8 @@ export default function Hero() {
       ref={containerRef}
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-visible noise-overlay"
-      style={{ background: 'var(--bg-primary)' }}
     >
-      {/* ── Signal Field — drifting hairline signal lines + micro dot field,
-             cursor-parallaxed. Grayscale; the only hue is a few green signal
-             pulses. Colour = signal, never decoration. ─── */}
-      <SignalField />
-
+      {/* Signal Field 不再逐區塊掛載 —— 改由 Home 的單一 fixed 背景層提供(見 pages/Home.tsx) */}
       {/* Vignette above the field — lifts headline contrast, sinks the base */}
       <div
         className="absolute inset-0 pointer-events-none"

@@ -1,6 +1,5 @@
 import { useRef } from 'react'
 import { m, useInView } from 'framer-motion'
-import SignalField from '../Hero/SignalField'
 
 const jobs = [
   { year: 'Now',  company: '國防部',                duration: '2023/11 – 現在',  role: '資安軟體工程師 — 軍用軟體開發、CVE 弱點研究、防毒相關開發' },
@@ -15,9 +14,8 @@ export default function WorkTimeline() {
     <section
       id="work"
       className="section-padding"
-      style={{ background: 'var(--bg-primary)', position: 'relative', overflow: 'visible' }}
+      style={{ position: 'relative', overflow: 'visible' }}
     >
-      <SignalField />
       <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
         <m.div
           ref={ref}

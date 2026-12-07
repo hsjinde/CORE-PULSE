@@ -82,7 +82,8 @@ export default function Telemetry() {
 						"radial-gradient(120% 90% at 50% 50%, transparent 48%, rgba(5,6,8,0.65) 85%, rgba(5,6,8,0.95) 100%)",
 				}}
 			/>
-			<div className="grain pointer-events-none fixed inset-0 z-10 opacity-[0.03]" />
+			{/* 0.0165 = 原本的 0.03 × 舊 SVG 內層 rect 的 .55(預烘焙圖不再帶這層) */}
+			<div className="grain pointer-events-none fixed inset-0 z-10 opacity-[0.0165]" />
 			
 			{/* Top & Bottom dark scrims for legibility */}
 			<div

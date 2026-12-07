@@ -9,6 +9,7 @@ import WorkTimeline from '@/components/WorkTimeline/WorkTimeline'
 import Projects from '@/components/Projects/Projects'
 import WorkLog from '@/components/WorkLog/WorkLog'
 import Footer from '@/components/Footer/Footer'
+import SignalField from '@/components/Hero/SignalField'
 
 export default function Home() {
   useEffect(() => {
@@ -56,6 +57,25 @@ export default function Home() {
       >
         跳到主要內容
       </a>
+      {/* 全頁唯一的訊號流場背景 —— 原本 Hero / About / BentoGrid / WorkTimeline /
+          Projects / Footer 各掛一個 SignalField,6 張全寬 canvas 各自 resize、
+          各自 IntersectionObserver,捲動交界處常常兩三張同時在畫。
+          改成一張視口大小的 fixed 層:固定成本就是一個視口的像素。
+          放在 tree order 最前面、z-index 0:後面那幾個區塊已不再鋪不透明底色
+          (body 本來就是同一個 --bg-primary),所以它從區塊底下透出來;
+          WorkLog 的 --bg-secondary 底照樣蓋住它,維持原本「看板區沒有流場」。 */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 0,
+          overflow: 'hidden',
+          pointerEvents: 'none',
+        }}
+      >
+        <SignalField />
+      </div>
       <Navbar />
       <div className="site-frame">
         <main id="main-content" tabIndex={-1} className="skip-target">

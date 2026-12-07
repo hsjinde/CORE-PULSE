@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { m, useInView } from 'framer-motion'
 import { ExternalLink, Code2, ArrowUpRight } from 'lucide-react'
-import SignalField from '../Hero/SignalField'
 
 interface Project {
   id: string
@@ -309,12 +308,10 @@ export default function Projects() {
       id="projects"
       className="section-padding"
       style={{
-        background: 'var(--bg-primary)',
         position: 'relative',
         overflow: 'visible',
       }}
     >
-      <SignalField />
 
       {/* Ambient top separator — draws open from centre on scroll-in */}
       <m.div
