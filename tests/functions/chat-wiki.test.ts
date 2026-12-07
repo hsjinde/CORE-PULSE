@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { assembleWiki, parseFrontmatter, stripFrontmatter, isPublic } from '../../functions/api/chat-wiki';
+import { assembleWiki, parseFrontmatter, stripFrontmatter, isPublic, WIKI_MD } from '../../functions/api/chat-wiki';
+import { WIKI_FILES } from '../../functions/api/_wiki-gen';
 
 const sampleWithFrontmatter = `---
 title: 我的身份
@@ -44,7 +45,9 @@ describe('chat-wiki', () => {
   it('isPublic 只認 public', () => {
     expect(isPublic(parseFrontmatter(sampleWithFrontmatter))).toBe(true);
     expect(isPublic(parseFrontmatter(samplePrivate))).toBe(false);
-    expect(isPublic(null)).toBe(true);
+    // fail-closed:沒有 frontmatter、或沒標 sensitivity 都不算 public
+    expect(isPublic(null)).toBe(false);
+    expect(isPublic({ title: 'x' })).toBe(false);
   });
 
   it('assembleWiki 過濾 sensitivity !== public，並用 === [category] title === 標頭', () => {
@@ -55,8 +58,32 @@ describe('chat-wiki', () => {
     ]);
     expect(result).toContain('=== [identity] 我的身份 ===');
     expect(result).toContain('我是 hsjinde。');
-    expect(result).toContain('我是純 markdown');
+    // 沒有 frontmatter 的文件不收錄(fail-closed)
+    expect(result).not.toContain('我是純 markdown');
     expect(result).not.toContain('不該被 inline 的內容');
     expect(result).not.toContain('sensitivity: private');
+  });
+
+  it('CRLF 換行的 frontmatter 照樣解析,private 文件不會因格式錯誤被當成 public', () => {
+    const crlfPrivate = samplePrivate.replace(/\n/g, '\r\n');
+    const crlfPublic = sampleWithFrontmatter.replace(/\n/g, '\r\n');
+    expect(parseFrontmatter(crlfPrivate)?.sensitivity).toBe('private');
+    expect(stripFrontmatter(crlfPublic).trim()).toBe('我是 hsjinde。');
+    const result = assembleWiki([
+      { name: 'identity', md: crlfPublic },
+      { name: 'secret', md: crlfPrivate },
+    ]);
+    expect(result).toContain('=== [identity] 我的身份 ===');
+    expect(result).not.toContain('不該被 inline 的內容');
+    expect(result).not.toContain('\r');
+  });
+
+  it('真實的 wiki 文件全部標為 public 且都被收錄', () => {
+    expect(WIKI_FILES.length).toBeGreaterThan(0);
+    for (const doc of WIKI_FILES) {
+      expect(isPublic(parseFrontmatter(doc.md)), doc.name).toBe(true);
+    }
+    const headers = WIKI_MD.match(/^=== \[/gm) ?? [];
+    expect(headers.length).toBe(WIKI_FILES.length);
   });
 });

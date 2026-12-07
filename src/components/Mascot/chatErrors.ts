@@ -11,6 +11,9 @@
  *   bad_request               body 驗證失敗(400)
  *   network_error             fetch 本身失敗(斷網、DNS、CORS)
  *   interrupted               上次重整時這則還在串流,沒拿到結尾
+ *   response_too_large        回答超過後端的總長度上限,被中途截斷(SSE error 事件)
+ *   forbidden                 Origin 不在白名單(403)
+ *   unsupported_media_type    Content-Type 不是 application/json(415)
  */
 export interface ChatErrorInfo {
   text: string;
@@ -46,6 +49,12 @@ export function describeChatError(code: string | undefined): ChatErrorInfo {
   }
   if (c === 'upstream_timeout') {
     return { text: '回應等了太久都沒有動靜，再試一次看看。', retryable: true };
+  }
+  if (c === 'response_too_large') {
+    return { text: '這則回答太長，被截斷了。換個比較具體的問法再試一次。', retryable: true };
+  }
+  if (c === 'forbidden' || c === 'unsupported_media_type') {
+    return { text: '這個請求沒有通過檢查，重新整理頁面後再試一次。', retryable: false };
   }
   if (c === 'interrupted') {
     return { text: '這則回答在載入途中中斷了。', retryable: true };

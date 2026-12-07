@@ -26,6 +26,18 @@ const MD_COMPONENTS: Components = {
       <table {...withoutNode(props)} />
     </div>
   ),
+  /* 不渲染 <img>:LLM 的輸出可能被 prompt injection 塞進外部圖片,
+     一載入就會把訪客的 IP / Referer 送到第三方(CSP img-src 也已收緊成 'self' data:)。
+     改成顯示連結文字,要看圖的人自己點。 */
+  img: ({ src, alt }) => {
+    const href = typeof src === 'string' ? src : '';
+    const label = alt || href || '圖片';
+    return href ? (
+      <a href={href} target="_blank" rel="noopener noreferrer nofollow">[圖片] {label}</a>
+    ) : (
+      <span>[圖片] {label}</span>
+    );
+  },
 };
 
 interface Props {

@@ -2,103 +2,134 @@ import type { EventContext, ChatMessage } from './chat-shared';
 import {
   MAX_BODY_BYTES,
   MAX_HISTORY_TURNS,
+  MAX_RESPONSE_BYTES,
   DEFAULT_WIKI_TOKEN_BUDGET,
-  DEFAULT_LLM_MODEL,
+  BodyTooLargeError,
   corsHeaders,
+  isAllowedOrigin,
+  isJsonContentType,
   jsonResponse,
   estimateTokens,
+  readBodyLimited,
 } from './chat-shared';
 import { validateMessages } from './chat-sanitizer';
 import { enforceRateLimit } from './chat-rate-limit';
 import { assembleSystemPrompt } from './chat-prompts';
 import { streamOpenAI } from './chat-llm-openai';
 
-// ── GET /api/chat?action=config ──────────────────────────────
+// GET /api/chat?action=config 已移除:它不需驗證就回傳上游 base URL、模型名稱與 key 是否存在,
+// 前端從來沒有用到。GET 一律回 405 —— 不寫這個 handler 的話,Pages 會把 GET 落到 SPA fallback,
+// 回一份 200 的 index.html。
+export const onRequestGet = async (): Promise<Response> =>
+  jsonResponse({ error: 'method_not_allowed' }, 405, { 'Allow': 'POST, OPTIONS' });
 
-export const onRequestGet = async (context: EventContext): Promise<Response> => {
-  const { request, env } = context;
-  const origin = request.headers.get('Origin');
-  const url = new URL(request.url);
+/** 可以原樣回給 client 的錯誤碼;其餘一律收斂成 upstream_error,細節只進 log。 */
+const CLIENT_SAFE_STREAM_ERROR = /^upstream_(error:\d{3}|timeout)$/;
 
-  if (url.searchParams.get('action') === 'config') {
-    return jsonResponse({
-      baseUrl: env.LLM_BASE_URL || 'https://api.openai.com/v1/chat/completions',
-      hasKey: !!(env.LLM_API_KEY || env.LLM_API_KEY_TEST),
-      model: env.LLM_MODEL || DEFAULT_LLM_MODEL,
-    }, 200, corsHeaders(origin));
-  }
-
-  return new Response('Not found', { status: 404 });
-};
+export function toClientStreamError(err: unknown): string {
+  const raw = err instanceof Error ? err.message : '';
+  return CLIENT_SAFE_STREAM_ERROR.test(raw) ? raw : 'upstream_error';
+}
 
 // ── CORS preflight ──────────────────────────────────────────
 
 export const onRequestOptions = async (context: EventContext): Promise<Response> => {
-  const origin = context.request.headers.get('Origin');
-  return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  const { request } = context;
+  const origin = request.headers.get('Origin');
+  if (!isAllowedOrigin(origin, request.url)) {
+    return new Response(null, { status: 403, headers: { 'Vary': 'Origin' } });
+  }
+  return new Response(null, { status: 204, headers: corsHeaders(origin, request.url) });
 };
 
 // ── POST /api/chat ──────────────────────────────────────────
 
 export const onRequestPost = async (context: EventContext): Promise<Response> => {
+  const { request } = context;
+  const origin = request.headers.get('Origin');
+  const cors = corsHeaders(origin, request.url);
+  try {
+    return await handlePost(context, cors);
+  } catch (err) {
+    // 最後一道防線:任何沒預期到的例外都只回通用錯誤碼
+    console.error(`[chat] unhandled: ${err instanceof Error ? err.stack ?? err.message : String(err)}`);
+    return jsonResponse({ error: 'service_unavailable' }, 500, cors);
+  }
+};
+
+async function handlePost(context: EventContext, cors: HeadersInit): Promise<Response> {
   const { request, env } = context;
   const origin = request.headers.get('Origin');
 
-  // 1. Body size
-  const contentLength = parseInt(request.headers.get('Content-Length') ?? '0', 10);
-  if (contentLength > MAX_BODY_BYTES) {
-    return jsonResponse(
-      { error: 'payload_too_large' },
-      413,
-      corsHeaders(origin)
-    );
+  // 1. Origin 白名單。瀏覽器的跨站 POST 一定帶 Origin,這裡擋掉別的網站借訪客的瀏覽器打額度。
+  if (!isAllowedOrigin(origin, request.url)) {
+    return jsonResponse({ error: 'forbidden' }, 403, cors);
   }
 
-  // 2. Parse + validate body
+  // 2. 強制 application/json:text/plain / form 屬於「simple request」不會觸發 preflight,
+  //    不擋的話跨站表單或 fetch(no-cors) 就能繞過 CORS 直接送進來。
+  if (!isJsonContentType(request.headers.get('Content-Type'))) {
+    return jsonResponse({ error: 'unsupported_media_type' }, 415, cors);
+  }
+
+  // 3. Body 大小:邊讀邊計,不只看 Content-Length(chunked 傳輸沒有這個標頭)
+  let rawBody: string;
+  try {
+    rawBody = await readBodyLimited(request, MAX_BODY_BYTES);
+  } catch (err) {
+    if (err instanceof BodyTooLargeError) {
+      return jsonResponse({ error: 'payload_too_large' }, 413, cors);
+    }
+    return jsonResponse({ error: 'bad_request' }, 400, cors);
+  }
+
+  // 4. Parse + validate body
   let body: { messages?: unknown };
   try {
-    body = await request.json() as { messages?: unknown };
+    body = JSON.parse(rawBody) as { messages?: unknown };
   } catch {
-    return jsonResponse({ error: 'bad_request' }, 400, corsHeaders(origin));
+    return jsonResponse({ error: 'bad_request' }, 400, cors);
+  }
+  if (!body || typeof body !== 'object') {
+    return jsonResponse({ error: 'bad_request' }, 400, cors);
   }
 
   const validated = validateMessages(body.messages);
   if (!Array.isArray(validated)) {
-    return jsonResponse({ error: validated.error }, 400, corsHeaders(origin));
+    return jsonResponse({ error: validated.error }, 400, cors);
   }
   const messages = validated as ChatMessage[];
 
   // 只保留最後 MAX_HISTORY_TURNS * 2 條（6 輪 = 12 條）
   const trimmed = messages.slice(-MAX_HISTORY_TURNS * 2);
 
-  // 3. Rate limit
+  // 5. Rate limit
   if (!env.RATE_LIMIT_SALT) {
     console.error('[chat] RATE_LIMIT_SALT not configured');
-    return jsonResponse({ error: 'service_unavailable' }, 503, corsHeaders(origin));
+    return jsonResponse({ error: 'service_unavailable' }, 503, cors);
   }
   const rl = await enforceRateLimit(env, request);
   if (!rl.ok) {
-    return jsonResponse(
-      { error: 'rate_limited', retry_after: rl.retryAfter },
-      429,
-      corsHeaders(origin)
-    );
+    if (rl.reason === 'unavailable') {
+      return jsonResponse({ error: 'service_unavailable' }, 503, cors);
+    }
+    return jsonResponse({ error: 'rate_limited', retry_after: rl.retryAfter }, 429, cors);
   }
 
-  // 4. Check LLM_API_KEY
+  // 6. Check LLM_API_KEY
   if (!env.LLM_API_KEY) {
     console.error('[chat] LLM_API_KEY not configured');
-    return jsonResponse({ error: 'service_unavailable' }, 503, corsHeaders(origin));
+    return jsonResponse({ error: 'service_unavailable' }, 503, cors);
   }
 
-  // 5. Assemble system prompt + token budget check
+  // 7. Assemble system prompt + token budget check
   const systemPrompt = assembleSystemPrompt();
   const budget = parseInt(env.WIKI_TOKEN_BUDGET ?? '', 10) || DEFAULT_WIKI_TOKEN_BUDGET;
   const estimatedInput = estimateTokens(systemPrompt) + trimmed.reduce(
     (s, m) => s + estimateTokens(m.content), 0
   );
   if (estimatedInput > budget) {
-    return jsonResponse({ error: 'payload_too_large' }, 413, corsHeaders(origin));
+    return jsonResponse({ error: 'payload_too_large' }, 413, cors);
   }
 
   const llmMessages: ChatMessage[] = [
@@ -106,7 +137,7 @@ export const onRequestPost = async (context: EventContext): Promise<Response> =>
     ...trimmed,
   ];
 
-  // 6. Stream LLM → SSE
+  // 8. Stream LLM → SSE
   const { readable, writable } = new TransformStream();
   const writer = writable.getWriter();
   const encoder = new TextEncoder();
@@ -121,24 +152,34 @@ export const onRequestPost = async (context: EventContext): Promise<Response> =>
     const gen = streamOpenAI(env, llmMessages, fetch, request.signal);
     try {
       let usage = null;
+      let sentBytes = 0;
+      let truncated = false;
       while (true) {
         const r = await gen.next();
         if (r.done) { usage = r.value; break; }
+        // 回應總量上限:上游不聽 max_tokens 或被誘導無限輸出時,不讓一次請求無限吐
+        sentBytes += encoder.encode(r.value.token).byteLength;
+        if (sentBytes > MAX_RESPONSE_BYTES) { truncated = true; break; }
         await send(`event: delta\ndata: ${JSON.stringify({ token: r.value.token })}\n\n`);
       }
-      await send(`event: done\ndata: ${JSON.stringify({ usage })}\n\n`);
+      if (truncated) {
+        console.error(`[chat] response exceeded ${MAX_RESPONSE_BYTES} bytes, aborted`);
+        await send(`event: error\ndata: ${JSON.stringify({ msg: 'response_too_large' })}\n\n`);
+      } else {
+        await send(`event: done\ndata: ${JSON.stringify({ usage })}\n\n`);
+      }
     } catch (err) {
-      const raw = err instanceof Error ? err.message : '';
-      // 只把穩定的錯誤碼回給 client;其他訊息(可能帶內部細節)只進 log
-      const msg = /^upstream_(error:\d{3}|timeout)$/.test(raw) ? raw : 'upstream_error';
-      if (msg !== raw) console.error(`[chat] stream failed: ${raw || String(err)}`);
+      const msg = toClientStreamError(err);
+      if (msg !== (err instanceof Error ? err.message : '')) {
+        console.error(`[chat] stream failed: ${err instanceof Error ? err.message : String(err)}`);
+      }
       try {
         await send(`event: error\ndata: ${JSON.stringify({ msg })}\n\n`);
       } catch {
         /* 寫不進去代表 client 已經斷線,沒有人收得到錯誤事件 */
       }
     } finally {
-      // client 斷線時迴圈停在 send,generator 還掛著:return() 會跑它的 finally,中止上游請求
+      // client 斷線或超量時迴圈提早離開,generator 還掛著:return() 會跑它的 finally,中止上游請求
       try { await gen.return({ prompt_tokens: 0, completion_tokens: 0 }); } catch { /* ignore */ }
       try { await writer.close(); } catch { /* stream 已被取消 */ }
     }
@@ -148,9 +189,9 @@ export const onRequestPost = async (context: EventContext): Promise<Response> =>
     status: 200,
     headers: {
       'Content-Type': 'text/event-stream',
-      'Cache-Control': 'no-cache, no-transform',
+      'Cache-Control': 'no-store, no-transform',
       'Connection': 'keep-alive',
-      ...corsHeaders(origin),
+      ...cors,
     },
   });
-};
+}

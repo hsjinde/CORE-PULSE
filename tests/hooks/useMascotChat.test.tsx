@@ -159,4 +159,32 @@ describe('useMascotChat', () => {
     expect(result.current.messages[1].status).toBe('error');
     expect(result.current.messages[1].errorCode).toBe('interrupted');
   });
+
+  it('reset() 會中止正在跑的串流,之後遲到的 token 不會讓訊息回來', async () => {
+    let captured: { onDelta: (s: string) => void; onDone: (u: { prompt_tokens: number; completion_tokens: number }) => void } | null = null;
+    const abort = vi.fn();
+    let resolve!: () => void;
+    (streamChat as ReturnType<typeof vi.fn>).mockImplementation((opts: typeof captured) => {
+      captured = opts;
+      return { abort, promise: new Promise<void>(r => { resolve = r; }) };
+    });
+    const { result } = renderHook(() => useMascotChat());
+    let pending!: Promise<void>;
+    act(() => { pending = result.current.send('hi'); });
+    expect(result.current.status).toBe('thinking');
+
+    act(() => result.current.reset());
+    expect(abort).toHaveBeenCalledTimes(1);
+    expect(result.current.messages).toEqual([]);
+    expect(result.current.status).toBe('idle');
+
+    act(() => {
+      captured!.onDelta('遲到');
+      captured!.onDone({ prompt_tokens: 0, completion_tokens: 1 });
+    });
+    resolve();
+    await act(async () => { await pending; });
+    expect(result.current.messages).toEqual([]);
+    expect(sessionStorage.getItem('mascot:history')).toBeNull();
+  });
 });

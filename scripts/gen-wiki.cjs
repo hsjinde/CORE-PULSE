@@ -30,7 +30,8 @@ code += 'export const WIKI_FILES: WikiDoc[] = [\n';
 
 for (const file of files) {
   const name = file.replace(/\.md$/, '');
-  const content = fs.readFileSync(path.join(wikiDir, file), 'utf8');
+  // CRLF → LF：Windows checkout 的 md 是 CRLF，chat-wiki.ts 的 frontmatter regex 只認 \n
+  const content = fs.readFileSync(path.join(wikiDir, file), 'utf8').replace(/\r\n?/g, '\n');
   // Escape backticks and ${ for template literal safety
   const escaped = content.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
   code += `  { name: '${name}', md: \`${escaped}\` },\n`;

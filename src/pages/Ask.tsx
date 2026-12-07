@@ -115,6 +115,9 @@ export default function Ask() {
   };
 
   const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    // 中文 / 日文輸入法選字時按的 Enter 是「確認選字」,不是送出。
+    // Safari 在確認選字那一下 isComposing 已經是 false,但 keyCode 仍是 229,所以兩個都要看。
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       submit(text);

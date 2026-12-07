@@ -39,4 +39,10 @@ describe('describeChatError', () => {
       expect(describeChatError(code).text).not.toMatch(/[a-z]+_[a-z]+/);
     }
   });
+
+  it('新的後端錯誤碼有對應的繁中提示', () => {
+    expect(describeChatError('response_too_large')).toEqual({ text: expect.stringContaining('太長'), retryable: true });
+    expect(describeChatError('forbidden').retryable).toBe(false);
+    expect(describeChatError('unsupported_media_type').retryable).toBe(false);
+  });
 });

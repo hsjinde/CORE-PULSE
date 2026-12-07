@@ -44,4 +44,14 @@ describe('MessageBubble', () => {
     );
     expect(screen.queryByRole('button', { name: '重試' })).toBeNull();
   });
+
+  it('Markdown 圖片不渲染成 <img>,改成連結文字', () => {
+    const { container } = render(
+      <MessageBubble message={assistant('看這張 ![追蹤像素](https://evil.example/p.png?ip=1)')} />
+    );
+    expect(container.querySelector('img')).toBeNull();
+    const link = container.querySelector('a[href="https://evil.example/p.png?ip=1"]');
+    expect(link?.textContent).toContain('追蹤像素');
+    expect(link?.getAttribute('rel')).toContain('noopener');
+  });
 });

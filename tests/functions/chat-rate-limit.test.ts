@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { enforceRateLimit, getIPHash, __setMockD1 } from '../../functions/api/chat-rate-limit';
 import type { Env } from '../../functions/api/chat-shared';
 
@@ -65,7 +65,8 @@ describe('chat-rate-limit', () => {
     expect((await enforceRateLimit(env, req)).ok).toBe(true);
     const r = await enforceRateLimit(env, req);
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.retryAfter).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(!r.ok && r.reason).toBe('limited');
+    if (!r.ok && r.reason === 'limited') expect(r.retryAfter).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
   it('不同 IP 各自計算', async () => {
@@ -106,5 +107,43 @@ describe('chat-rate-limit', () => {
     const req = makeRequest('5.5.5.5');
     const results = await Promise.all(Array.from({ length: 10 }, () => enforceRateLimit(env, req)));
     expect(results.filter(r => r.ok)).toHaveLength(3);
+  });
+
+  it('不信任 X-Forwarded-For:只換 XFF 不會拿到新的額度桶', async () => {
+    const env = makeEnv(makeMockD1());
+    const withXff = (xff: string) => new Request('https://example.com/api/chat', {
+      headers: { 'X-Forwarded-For': xff },
+    });
+    expect(await getIPHash(env, withXff('9.9.9.1'))).toBe(await getIPHash(env, withXff('9.9.9.2')));
+    expect(await getIPHash(env, withXff('9.9.9.1')))
+      .toBe(await getIPHash(env, new Request('https://example.com/api/chat')));
+    for (let i = 0; i < 3; i++) await enforceRateLimit(env, withXff(`10.0.0.${i}`));
+    const r = await enforceRateLimit(env, withXff('10.0.0.99'));
+    expect(r.ok).toBe(false);
+  });
+
+  it('CF-Connecting-IP 存在時以它為準,XFF 被忽略', async () => {
+    const env = makeEnv(makeMockD1());
+    const a = new Request('https://example.com/api/chat', {
+      headers: { 'CF-Connecting-IP': '1.2.3.4', 'X-Forwarded-For': '6.6.6.6' },
+    });
+    expect(await getIPHash(env, a)).toBe(await getIPHash(env, makeRequest('1.2.3.4')));
+  });
+
+  it('D1 丟錯時 fail-closed 回 unavailable,不放行', async () => {
+    const throwing = {
+      prepare: () => ({
+        bind: () => ({
+          first: async () => { throw new Error('D1_ERROR: internal detail'); },
+          run: async () => undefined,
+        }),
+      }),
+    };
+    __setMockD1(throwing as unknown as Parameters<typeof __setMockD1>[0]);
+    const errSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const r = await enforceRateLimit(makeEnv(makeMockD1()), makeRequest('1.2.3.4'));
+    expect(r).toEqual({ ok: false, reason: 'unavailable' });
+    errSpy.mockRestore();
+    __setMockD1(null);
   });
 });
