@@ -232,7 +232,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     style={{
                       padding: '9px 20px',
                       fontSize: '0.875rem',
-                      borderColor: `color-mix(in srgb, ${project.accentColor} 20%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${project.accentColor} 35%, transparent)`,
                       color: project.accentColor,
                       cursor: 'pointer',
                     }}
@@ -251,7 +251,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     style={{
                       padding: '9px 20px',
                       fontSize: '0.875rem',
-                      borderColor: `color-mix(in srgb, ${project.accentColor} 20%, transparent)`,
+                      borderColor: `color-mix(in srgb, ${project.accentColor} 35%, transparent)`,
                       color: project.accentColor,
                       cursor: 'pointer',
                     }}
