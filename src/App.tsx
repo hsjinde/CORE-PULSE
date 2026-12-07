@@ -5,7 +5,7 @@ import Home from '@/pages/Home'
 import ScrollProgress from '@/components/ScrollProgress/ScrollProgress'
 
 /* Home 維持靜態 import —— 它是主要入口,lazy 只會多一次 chunk 往返。
-   其餘頁面切成獨立 chunk:Telemetry 帶 three.js、Ask 帶 react-markdown +
+   其餘頁面切成獨立 chunk:Telemetry 帶 WebGL 示波器、Ask 帶 react-markdown +
    rehype-highlight(highlight.js),兩者合計是 bundle 的大宗,
    原本全部擠在首屏的同一支 JS 裡,首頁根本用不到卻得先下載、先解析。 */
 const Telemetry = lazy(() => import('@/pages/Telemetry'))
