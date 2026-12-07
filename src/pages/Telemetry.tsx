@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { CircleDot, Crosshair, SignalHigh, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { ChannelLegend } from "@/components/Telemetry/ChannelLegend";
@@ -21,8 +21,10 @@ import { useSignalClock } from "@/hooks/useSignalClock";
 /* 讀數區塊 —— useSignalClock 以 ~12fps commit,只讓真正吃 sample 的
    Readout / ChannelLegend / ScopeDeck 跟著重 render。原本掛在頁面根部,
    每 80ms 連 header、Typewriter、WebGL 容器整頁一起重跑。
-   三個讀數共用同一個時鐘(一條 rAF),所以包在同一個子元件裡,不各自呼叫。 */
-function Instruments() {
+   三個讀數共用同一個時鐘(一條 rAF),所以包在同一個子元件裡,不各自呼叫。
+   SyslogFeed 不吃 sample,由父層建好 element 以 prop 傳入 —— element 參照不變,
+   React 重 render Instruments 時會整棵跳過它。 */
+function Instruments({ syslog }: { syslog: ReactNode }) {
 	const sample = useSignalClock();
 
 	return (
@@ -33,7 +35,7 @@ function Instruments() {
 			<div className="my-4 flex flex-1 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
 				<div className="pointer-events-auto flex animate-fade-in flex-col gap-3">
 					<Readout sample={sample} />
-					<SyslogFeed className="w-full max-w-[340px]" />
+					{syslog}
 				</div>
 				<div className="pointer-events-auto animate-fade-in">
 					<ChannelLegend sample={sample} />
@@ -157,7 +159,9 @@ export default function Telemetry() {
 					</div>
 				</header>
 
-				<Instruments />
+				<Instruments
+					syslog={<SyslogFeed className="w-full max-w-[340px]" />}
+				/>
 			</div>
 		</main>
 	);

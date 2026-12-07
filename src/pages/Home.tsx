@@ -68,7 +68,12 @@ export default function Home() {
         aria-hidden="true"
         style={{
           position: 'fixed',
-          inset: 0,
+          /* 100lvh 而不是 inset:0 —— 手機網址列收合時視口高度會變,
+             跟著變就會觸發 SignalField 重新排線陣、整片跳一下 */
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '100lvh',
           zIndex: 0,
           overflow: 'hidden',
           pointerEvents: 'none',
