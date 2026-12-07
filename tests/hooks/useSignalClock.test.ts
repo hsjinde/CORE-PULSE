@@ -44,4 +44,30 @@ describe("useSignalClock hook", () => {
 		expect(result.current.phase).toBeGreaterThanOrEqual(0);
 		expect(result.current.freq).toBeGreaterThanOrEqual(0);
 	});
+
+	it("reduced-motion 下不跑 rAF,改成每秒更新一次", async () => {
+		/* 前一個測試的 rAF stub 是 setTimeout,卸載前 cancel stub 已被還原,
+		   殘留的 timer 會在這裡觸發舊 loop —— 先清掉,只量這個 hook 本身。 */
+		vi.clearAllTimers();
+		const raf = vi.fn(() => 0);
+		vi.stubGlobal("requestAnimationFrame", raf);
+		vi.stubGlobal("matchMedia", (query: string) => ({
+			matches: query.includes("prefers-reduced-motion"),
+			media: query,
+			addEventListener: () => {},
+			removeEventListener: () => {},
+		}));
+		const { result } = renderHook(() => useSignalClock());
+
+		await act(async () => {
+			vi.advanceTimersByTime(500);
+		});
+		expect(result.current.t).toBe(0);
+
+		await act(async () => {
+			vi.advanceTimersByTime(600);
+		});
+		expect(result.current.t).toBeGreaterThan(0);
+		expect(raf).not.toHaveBeenCalled();
+	});
 });

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export interface SignalSample {
 	/** Seconds since mount, on the rAF clock. */
@@ -13,7 +14,11 @@ export interface SignalSample {
 	frames: number;
 }
 
+/** reduced-motion 下的讀數節奏:每秒一次,數字仍會走,但不再每 80ms 跳動。 */
+const REDUCED_INTERVAL = 1000;
+
 export function useSignalClock(): SignalSample {
+	const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 	const [sample, setSample] = useState<SignalSample>({
 		t: 0,
 		fps: 60,
@@ -30,6 +35,25 @@ export function useSignalClock(): SignalSample {
 	const lastCommit = useRef(0);
 
 	useEffect(() => {
+		/* reduced-motion:不跑 rAF(沒有逐幀成本),改成 1Hz 計時器推進 t。
+		   fps 沿用平滑值 —— 這個模式下沒有逐幀可量。 */
+		if (reduced) {
+			const t0 = performance.now();
+			const tick = () => {
+				if (document.hidden) return;
+				const t = (performance.now() - t0) / 1000;
+				setSample({
+					t,
+					fps: fpsSmooth.current,
+					phase: (t / 1.6) % 1,
+					freq: 0.5 + 0.5 * Math.sin(t * 0.21),
+					frames: frames.current,
+				});
+			};
+			const timer = window.setInterval(tick, REDUCED_INTERVAL);
+			return () => window.clearInterval(timer);
+		}
+
 		const loop = (now: number) => {
 			if (!start.current) {
 				start.current = now;
@@ -65,9 +89,11 @@ export function useSignalClock(): SignalSample {
 			raf.current = requestAnimationFrame(loop);
 		};
 
+		/* 從 reduced 切回來時重新起算,不要沿用舊的起點 */
+		start.current = 0;
 		raf.current = requestAnimationFrame(loop);
 		return () => cancelAnimationFrame(raf.current);
-	}, []);
+	}, [reduced]);
 
 	return sample;
 }

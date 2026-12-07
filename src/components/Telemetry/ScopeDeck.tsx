@@ -18,12 +18,12 @@ function Cell({
 		<div className="flex items-center gap-2.5">
 			<span className="text-beacon-400/80">{icon}</span>
 			<div className="leading-none">
-				<div className="text-[9px] uppercase tracking-wider text-dim">
+				<div className="text-[11px] uppercase tracking-wider text-dim">
 					{label}
 				</div>
 				<div className="mt-1 font-mono text-[13px] tabular-nums text-chalk">
 					{value}
-					{unit && <span className="ml-1 text-[10px] text-dim">{unit}</span>}
+					{unit && <span className="ml-1 text-[11px] text-dim">{unit}</span>}
 				</div>
 			</div>
 		</div>
@@ -55,7 +55,7 @@ export function ScopeDeck({ sample }: { sample: SignalSample }) {
 
 				<div className="flex min-w-[180px] flex-col justify-center gap-1.5">
 					<div className="flex items-center justify-between">
-						<span className="text-[9px] uppercase tracking-wider text-dim">
+						<span className="text-[11px] uppercase tracking-wider text-dim">
 							phase lock
 						</span>
 						<span className="font-mono text-[11px] tabular-nums text-beacon-300">

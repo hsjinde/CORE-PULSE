@@ -154,9 +154,9 @@ export const ShaderComponent = () => {
 		const uTime = gl.getUniformLocation(program, "u_time");
 		const uResolution = gl.getUniformLocation(program, "u_resolution");
 
-		const reduced = window.matchMedia(
-			"(prefers-reduced-motion: reduce)",
-		).matches;
+		const reduced =
+			typeof window.matchMedia === "function" &&
+			window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 		let rafId = 0;
 		let lost = false;
