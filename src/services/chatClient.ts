@@ -25,7 +25,11 @@ export function streamChat(opts: StreamChatOpts): StreamChatHandle {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           messages: opts.messages
-            .filter(m => (m.role === 'user' || m.role === 'assistant') && m.content.trim() !== '')
+            // 出錯的回答(含中途斷掉的半截內容)不送回 LLM,避免模型把錯誤字串當成自己說過的話
+            .filter(m =>
+              (m.role === 'user' || m.role === 'assistant')
+              && m.status !== 'error'
+              && m.content.trim() !== '')
             .slice(-12)
             .map(m => ({ role: m.role, content: m.content })),
         }),
@@ -89,7 +93,9 @@ export function streamChat(opts: StreamChatOpts): StreamChatHandle {
       }
     } catch (err) {
       if ((err as Error).name === 'AbortError') return;
-      opts.onError((err as Error).message || 'network_error');
+      // fetch 斷線時各家瀏覽器的訊息都不同(Failed to fetch / Load failed / NetworkError…),
+      // 但一律是 TypeError —— 統一成 network_error,前端才對得到友善提示。
+      opts.onError(err instanceof TypeError ? 'network_error' : ((err as Error).message || 'network_error'));
     }
   })();
 
