@@ -44,32 +44,26 @@ export async function enforceRateLimit(env: Env, request: Request): Promise<Rate
   const d1 = getD1(env);
   const ipHash = await getIPHash(env, request);
   const date = todayUTC();
-
-  // 先查當前 count
-  const row = await d1
-    .prepare('SELECT count FROM chat_rate_limits WHERE ip_hash = ?1 AND date = ?2')
-    .bind(ipHash, date)
-    .first();
-
-  const currentCount = (row as { count?: number } | null)?.count ?? 0;
   const limit = getDailyLimit(env);
 
-  if (currentCount >= limit) {
-    return { ok: false, retryAfter: tomorrowUTC() };
-  }
-
-  // upsert
-  const now = Date.now();
-  await d1
+  // 單一原子語句:新的一天插入 count=1;已存在且未達上限才 +1,並 RETURNING 新值。
+  // 已達上限時 DO UPDATE 的 WHERE 不成立 → 不寫入、不回傳列 → first() 為 null → 拒絕。
+  // 原本是「先 SELECT 再 upsert」兩次往返,同一 IP 併發時兩邊都讀到上限前的值,會一起放行。
+  const row = await d1
     .prepare(`
       INSERT INTO chat_rate_limits (ip_hash, date, count, last_ts)
-      VALUES (?1, ?2, ?3, ?4)
+      VALUES (?1, ?2, 1, ?3)
       ON CONFLICT(ip_hash, date) DO UPDATE SET
         count = chat_rate_limits.count + 1,
         last_ts = excluded.last_ts
+      WHERE chat_rate_limits.count < ?4
+      RETURNING count
     `)
-    .bind(ipHash, date, 1, now)
-    .run();
+    .bind(ipHash, date, Date.now(), limit)
+    .first();
 
+  if (!row || typeof row.count !== 'number') {
+    return { ok: false, retryAfter: tomorrowUTC() };
+  }
   return { ok: true };
 }
