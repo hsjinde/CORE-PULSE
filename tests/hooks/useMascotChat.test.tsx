@@ -117,6 +117,22 @@ describe('useMascotChat', () => {
     expect(lastCall.messages.map((m: { content: string }) => m.content)).toEqual(['hi']);
   });
 
+  it('較早的錯誤不能重試:不會截掉它之後的對話,也不會送出請求', async () => {
+    const history = [
+      { id: 'u1', role: 'user', content: 'q1', ts: 0, status: 'done' },
+      { id: 'a1', role: 'assistant', content: '', ts: 0, status: 'error', errorCode: 'network_error' },
+      { id: 'u2', role: 'user', content: 'q2', ts: 0, status: 'done' },
+      { id: 'a2', role: 'assistant', content: 'ok', ts: 0, status: 'done' },
+    ];
+    sessionStorage.setItem('mascot:history', JSON.stringify(history));
+    const { result } = renderHook(() => useMascotChat());
+    await act(async () => {
+      await result.current.retry('a1');
+    });
+    expect(result.current.messages.map(m => m.id)).toEqual(['u1', 'a1', 'u2', 'a2']);
+    expect(streamChat).not.toHaveBeenCalled();
+  });
+
   it('串流途中不寫 sessionStorage,done 時才寫', async () => {
     let captured: { onDelta: (s: string) => void; onDone: (u: unknown) => void } | null = null;
     (streamChat as ReturnType<typeof vi.fn>).mockImplementation((opts: typeof captured) => {

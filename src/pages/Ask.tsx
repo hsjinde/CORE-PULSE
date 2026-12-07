@@ -154,7 +154,14 @@ export default function Ask() {
       <div ref={listRef} className="ask-page-log" role="log" aria-live="polite">
         <div className="ask-page-col">
           {hasMessages ? (
-            chat.messages.map((m) => <MessageBubble key={m.id} message={m} onRetry={chat.retry} />)
+            chat.messages.map((m, i) => (
+              <MessageBubble
+                key={m.id}
+                message={m}
+                // 只有最後一則能重試:重試會換掉該則回答,較早的錯誤若也能重試,後面的對話會被一起截掉
+                onRetry={i === chat.messages.length - 1 ? chat.retry : undefined}
+              />
+            ))
           ) : (
             <div className="ask-empty">
               <p className="ask-empty-lead">

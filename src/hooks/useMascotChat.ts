@@ -170,8 +170,9 @@ export function useMascotChat(): UseMascotChat {
     if (activeIdRef.current) return;
     const current = messagesRef.current;
     const idx = current.findIndex(m => m.id === assistantId);
-    // 出錯的回答前面必須緊接著它要回答的那則提問
-    if (idx < 1 || current[idx].status !== 'error' || current[idx - 1].role !== 'user') return;
+    // 只重試最後一則(否則 slice 會把它之後的對話一起丟掉),且前面必須緊接著它要回答的那則提問
+    if (idx < 1 || idx !== current.length - 1) return;
+    if (current[idx].status !== 'error' || current[idx - 1].role !== 'user') return;
     await startStream(current.slice(0, idx), assistantId);
   }, [startStream]);
 
