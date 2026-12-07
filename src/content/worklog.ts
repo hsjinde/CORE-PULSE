@@ -86,9 +86,31 @@ export interface WorkLogMonth {
 
 export const WORKLOG: WorkLogMonth[] = [
   {
+    id: '2026-12',
+    period: '11.30 – 12.06',
+    headline: '月初在 CORE PULSE 做了一輪 UI 修正，補齊無障礙結構與手機觸控目標。',
+    items: [
+      {
+        project: 'core-pulse',
+        summary:
+          '首頁 Hero 標題在換行被隱藏時會黏成一個字，補上空白。首頁加上「跳到主要內容」連結，/ask 補上 main landmark 與 h1，About 的引言改成 h2，各區塊的標題導覽一致了。',
+      },
+      {
+        project: 'core-pulse',
+        summary:
+          'Bento 讀數清單改成整列可點，telemetry 的手機標頭改成直排，全站觸控目標補到 44px。看板內容統一改用全形標點，並加了一條測試擋住緊鄰中文的半形標點。',
+      },
+      {
+        project: 'bubble-beam',
+        summary: '排行榜照每週節奏例行更新四輪（11/30、12/02、12/03、12/05）。',
+      },
+    ],
+  },
+  {
     id: '2026-11',
-    period: '11.01 – 11.03',
-    headline: '月初三天的進度在 Bubble-Beam：C1 環境拿到第一份照正常門檻跑的排行榜。',
+    period: '11.01 – 11.29',
+    headline:
+      '整個月的進度都在 Bubble-Beam：C1 環境一路劇烈變動，排行榜跑了九輪；中間修掉採用率混進錯誤牌表的問題，也救回被 YouTube 改版弄壞的影片腳本。',
     items: [
       {
         project: 'bubble-beam',
@@ -99,6 +121,21 @@ export const WORKLOG: WorkLogMonth[] = [
         project: 'bubble-beam',
         summary:
           '上游補上 C1 資料後，217 張新卡都有了牌組編輯器編號，QR 不再卡在編號上。但卡圖庫這時只有 C1 縮圖，全尺寸圖 404，十月才換上的「列 thumbnails 目錄判斷有沒有圖」會整包破圖，改成對每個 set 的第一張圖發 HEAD 探測，沒圖時用 Limitless 卡圖，上游補齊後重跑會自動切回。',
+      },
+      {
+        project: 'bubble-beam',
+        summary:
+          '11/5 到 11/9 再跑三輪，C1 還是沒穩：自爆磁怪 密勒頓ex 五天內 tier 在 C、A、B、S 之間換了三次，名次從第 11 衝到第一，連三輪第一的胡帕ex Mega阿勃梭魯ex 掉到第 4。之後改成每週例行更新，到月底共九輪；行事曆也補上 Vee Vee! Eevee 活動，時間軸收錄 C1、PROMO-C、SP1。',
+      },
+      {
+        project: 'bubble-beam',
+        summary:
+          '採用率表格混進了玩家選錯分類的牌表：抽查一副，20 份裡有 4 份根本沒有招牌卡，表格顯示 80%，排除後其實是全帶。11/9 改成牌組名要能用牌表實際卡名完整拼出來才採用，那輪 400 份濾掉 72 份；名次是另外算的，比較基準不受影響。濾掉超過一半時腳本會印警告，代表比對本身可能壞了。',
+      },
+      {
+        project: 'bubble-beam',
+        summary:
+          'YouTube 頻道頁十一月改版後，抓影片的腳本會安靜地把每支影片判成 0 觀看、9999 天，完全不報錯。改讀新欄位、認得 thousand／million／billion，實跑 6 個頻道 179 支，176 支跟原始頁面對得上，剩下 3 支是會員限定影片，本來就拿不到觀看數。Pokopia 建築靈感影片月初也重新整理成 32 支。',
       },
     ],
   },
