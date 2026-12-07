@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowUp } from 'lucide-react'
 import {
-  motion,
+  m,
   useMotionValue,
   useSpring,
   useTransform,
@@ -61,7 +61,7 @@ export default function ScrollProgress() {
   return (
     <>
       {/* 進度線 */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{
           position: 'fixed',
@@ -80,7 +80,7 @@ export default function ScrollProgress() {
       />
 
       {/* 前緣游標節點 */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         style={{
           position: 'fixed',
@@ -105,7 +105,7 @@ export default function ScrollProgress() {
           與其另外疊一顆 back-to-top,不如讓這個既有的儀表真的可按——
           讀數是誠實的,操作也是。捲到頂時它淡出,同時退出 tab 序列
           與無障礙樹,不會留下看不見卻聚焦得到的按鈕。 */}
-      <motion.button
+      <m.button
         type="button"
         aria-hidden={!active}
         tabIndex={active ? 0 : -1}
@@ -132,7 +132,7 @@ export default function ScrollProgress() {
         </span>
         <span>read</span>
         <ArrowUp size={11} aria-hidden="true" strokeWidth={2.4} />
-      </motion.button>
+      </m.button>
     </>
   )
 }

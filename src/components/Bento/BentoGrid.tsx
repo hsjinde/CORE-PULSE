@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import {
   Server, Shield, Cpu, Activity, Globe, Code2,
   GitBranch, Bot, Flag,
@@ -23,7 +23,7 @@ function BentoCard({ children, className = '', style, delay = 0 }: BentoCardProp
   const inView = useInView(ref, { once: true, margin: '-50px' })
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={{ opacity: 0, y: 32 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -37,7 +37,7 @@ function BentoCard({ children, className = '', style, delay = 0 }: BentoCardProp
       }}
     >
       {children}
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -81,7 +81,7 @@ export default function BentoGrid() {
       <SignalField />
 
       {/* Section top separator — draws open from centre on scroll-in */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         initial={{ scaleX: 0, opacity: 0 }}
         whileInView={{ scaleX: 1, opacity: 1 }}
@@ -102,7 +102,7 @@ export default function BentoGrid() {
 
       <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
         {/* Section Header */}
-        <motion.div
+        <m.div
           ref={titleRef}
           initial={{ opacity: 0, y: 28 }}
           animate={titleInView ? { opacity: 1, y: 0 } : {}}
@@ -111,13 +111,13 @@ export default function BentoGrid() {
         >
           <p className="path-label" style={{ marginBottom: 14, justifyContent: 'center' }}>skills</p>
           <h2 className="text-headline">Skills &amp; Infrastructure</h2>
-          <motion.span
+          <m.span
             className="headline-accent"
             initial={{ scaleX: 0 }}
             animate={titleInView ? { scaleX: 1 } : {}}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           />
-        </motion.div>
+        </m.div>
 
         {/* Bento Grid */}
         <div className="bento-grid">

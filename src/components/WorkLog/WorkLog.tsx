@@ -1,5 +1,5 @@
 import { useState, type CSSProperties } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ScrollText } from 'lucide-react'
 import { WORKLOG, PROJECT_META, PROJECT_ORDER, type WorkLogMonth } from '@/content/worklog'
 import MonthColumn from './MonthColumn'
@@ -81,7 +81,7 @@ export default function WorkLog() {
       <div className="section-container">
         {/* ── 區塊標頭 ─────────────────────────────── */}
         <div style={{ marginBottom: 40, maxWidth: 620 }}>
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -95,9 +95,9 @@ export default function WorkLog() {
           >
             <ScrollText size={18} aria-hidden="true" />
             <span className="path-label">worklog</span>
-          </motion.div>
+          </m.div>
 
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -106,9 +106,9 @@ export default function WorkLog() {
             style={{ color: 'var(--text-primary)', marginBottom: 16 }}
           >
             專案進度看板
-          </motion.h2>
+          </m.h2>
 
-          <motion.span
+          <m.span
             aria-hidden="true"
             className="headline-accent align-left"
             initial={{ scaleX: 0 }}
@@ -118,7 +118,7 @@ export default function WorkLog() {
             style={{ marginBottom: 16 }}
           />
 
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -128,12 +128,12 @@ export default function WorkLog() {
             {/* 寫成一個字串:JSX 跨行會在兩行之間插一個半形空白,「專案。」後面就多一格 */}
             {'一張卡片是一件實際做完並且上線的事，按月份分欄，左緣的顏色對應是哪個專案。' +
               '點下面的專案名就只看那一個。內容摘自我自己的 Obsidian 月誌，只留已經收斂的結果。'}
-          </motion.p>
+          </m.p>
         </div>
 
         {/* ── 專案圖例,同時是篩選器 ───────────────────
             圖例本來就是「色 ↔ 專案」的對照表,讓它可點就不用再多一排篩選鈕。 */}
-        <motion.ul
+        <m.ul
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -158,7 +158,7 @@ export default function WorkLog() {
               </button>
             </li>
           ))}
-        </motion.ul>
+        </m.ul>
 
         {/* 篩選中的狀態列。aria-live 讓螢幕閱讀器聽得到看板換內容了 ——
             按鈕的 aria-pressed 只講「這個鈕被按下」,講不到「畫面剩幾個月」。 */}

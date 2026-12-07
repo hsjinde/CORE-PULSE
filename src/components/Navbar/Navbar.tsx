@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { Terminal, Code2, X, AlignRight, Sun, Moon } from 'lucide-react'
 import { useTheme } from '@/hooks/useTheme'
 
@@ -78,7 +78,7 @@ export default function Navbar() {
   }, [])
 
   return (
-    <motion.header
+    <m.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0,   opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -234,7 +234,7 @@ export default function Navbar() {
       {/* ── Mobile Drawer ─────────────────────────── */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{    opacity: 0, y: -8 }}
@@ -295,9 +295,9 @@ export default function Navbar() {
                 )
               })}
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
-    </motion.header>
+    </m.header>
   )
 }

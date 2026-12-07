@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { motion } from 'framer-motion'
+import { m } from 'framer-motion'
 import { PROJECT_META, orderItems, type WorkLogItem, type WorkLogMonth } from '@/content/worklog'
 
 /* 進場動線統一走 DESIGN.md 的標準值。framer 的 reducedMotion="user"(掛在 App.tsx)
@@ -18,7 +18,7 @@ const EASE = [0.22, 1, 0.36, 1] as const
 export function EntryCard({ item, index = 0 }: { item: WorkLogItem; index?: number }) {
   const meta = PROJECT_META[item.project]
   return (
-    <motion.li
+    <m.li
       className="worklog-card"
       style={{ '--project-color': meta.color } as CSSProperties}
       initial={{ opacity: 0, y: 16 }}
@@ -31,7 +31,7 @@ export function EntryCard({ item, index = 0 }: { item: WorkLogItem; index?: numb
         <span className="worklog-card-project">{item.project}</span>
       </div>
       <p className="worklog-card-summary">{item.summary}</p>
-    </motion.li>
+    </m.li>
   )
 }
 

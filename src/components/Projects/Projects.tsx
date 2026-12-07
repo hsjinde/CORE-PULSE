@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { ExternalLink, Code2, ArrowUpRight } from 'lucide-react'
 import SignalField from '../Hero/SignalField'
 
@@ -143,7 +143,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
   const [psrOpen, setPsrOpen] = useState(false)
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={{ opacity: 0, y: 44 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -296,7 +296,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -317,7 +317,7 @@ export default function Projects() {
       <SignalField />
 
       {/* Ambient top separator — draws open from centre on scroll-in */}
-      <motion.div
+      <m.div
         aria-hidden="true"
         initial={{ scaleX: 0, opacity: 0 }}
         whileInView={{ scaleX: 1, opacity: 1 }}
@@ -337,7 +337,7 @@ export default function Projects() {
       />
 
       <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
-        <motion.div
+        <m.div
           ref={titleRef}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -346,21 +346,21 @@ export default function Projects() {
         >
           <p className="path-label" style={{ marginBottom: 14, justifyContent: 'center' }}>projects</p>
           <h2 className="text-headline">Projects that matter</h2>
-          <motion.span
+          <m.span
             className="headline-accent"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           />
-        </motion.div>
+        </m.div>
 
         {projects.map((project, i) => (
           <ProjectCard key={project.id} project={project} index={i} />
         ))}
 
         {/* View more CTA */}
-        <motion.div
+        <m.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.5 }}
@@ -399,7 +399,7 @@ export default function Projects() {
             view all on github
             <ArrowUpRight size={16} />
           </a>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   )

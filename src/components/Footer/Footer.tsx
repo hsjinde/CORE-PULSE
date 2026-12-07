@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { Mail, Terminal, Clock, Activity } from 'lucide-react'
 import SignalField from '../Hero/SignalField'
 
@@ -133,7 +133,7 @@ export default function Footer() {
       />
 
       <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -219,7 +219,7 @@ export default function Footer() {
             </p>
             <BuildInfo />
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </footer>
   )
