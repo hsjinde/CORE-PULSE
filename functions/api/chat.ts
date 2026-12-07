@@ -111,28 +111,36 @@ export const onRequestPost = async (context: EventContext): Promise<Response> =>
   const writer = writable.getWriter();
   const encoder = new TextEncoder();
 
-  (async () => {
+  // 每次寫入都 await:TransformStream 的 write 在 client 讀走之前不會 resolve(背壓),
+  // client 斷線時則會 reject —— 這是 Pages Functions 裡最可靠的斷線訊號。
+  // (request.signal 要開 enable_request_signal 相容旗標才會在斷線時觸發,本專案沒開;
+  //  仍照樣傳下去,旗標日後打開就自動生效。)
+  const send = (frame: string) => writer.write(encoder.encode(frame));
+
+  void (async () => {
+    const gen = streamOpenAI(env, llmMessages, fetch, request.signal);
     try {
-      const gen = streamOpenAI(env, llmMessages);
       let usage = null;
       while (true) {
         const r = await gen.next();
         if (r.done) { usage = r.value; break; }
-        const token = r.value.token;
-        writer.write(encoder.encode(
-          `event: delta\ndata: ${JSON.stringify({ token })}\n\n`
-        ));
+        await send(`event: delta\ndata: ${JSON.stringify({ token: r.value.token })}\n\n`);
       }
-      writer.write(encoder.encode(
-        `event: done\ndata: ${JSON.stringify({ usage })}\n\n`
-      ));
+      await send(`event: done\ndata: ${JSON.stringify({ usage })}\n\n`);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'unknown_error';
-      writer.write(encoder.encode(
-        `event: error\ndata: ${JSON.stringify({ msg })}\n\n`
-      ));
+      const raw = err instanceof Error ? err.message : '';
+      // 只把穩定的錯誤碼回給 client;其他訊息(可能帶內部細節)只進 log
+      const msg = /^upstream_(error:\d{3}|timeout)$/.test(raw) ? raw : 'upstream_error';
+      if (msg !== raw) console.error(`[chat] stream failed: ${raw || String(err)}`);
+      try {
+        await send(`event: error\ndata: ${JSON.stringify({ msg })}\n\n`);
+      } catch {
+        /* 寫不進去代表 client 已經斷線,沒有人收得到錯誤事件 */
+      }
     } finally {
-      writer.close();
+      // client 斷線時迴圈停在 send,generator 還掛著:return() 會跑它的 finally,中止上游請求
+      try { await gen.return({ prompt_tokens: 0, completion_tokens: 0 }); } catch { /* ignore */ }
+      try { await writer.close(); } catch { /* stream 已被取消 */ }
     }
   })();
 

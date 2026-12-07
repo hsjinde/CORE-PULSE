@@ -120,6 +120,10 @@
   border-color: var(--border-hover);
 }
 .ask-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+/* 建議提問原本只有 33px 高——手指操作時補到 44px(WCAG 2.5.5),同 .ask-icon-btn 以 pointer: coarse 判斷 */
+@media (pointer: coarse) {
+  .ask-chip { min-height: 44px; }
+}
 
 /* ─── 輸入列 ───────────────────────────────────── */
 .ask-page-input-wrap {
@@ -138,8 +142,10 @@
 }
 .ask-textarea {
   flex: 1;
+  display: block;
   resize: none;
-  max-height: 100px;
+  /* 高度由 Ask.tsx 依內容在 1–4 行之間計算;這裡只給單行時不出捲軸的預設 */
+  overflow-y: hidden;
   padding: 10px 12px;
   background: var(--glass-1);
   border: 1px solid var(--border);
@@ -159,8 +165,12 @@
 }
 .ask-send {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
+  /* 44×44 觸控目標;單行輸入框約 45px 高,兩者剛好齊平 */
+  min-width: 44px;
+  min-height: 44px;
   padding: 10px 12px;
   background: var(--accent-blue);
   /* 與 MessageBubble 同理:白字在深色主題的藍底上只有 3.02:1 */
@@ -180,12 +190,221 @@
 /* ─── focus-visible 白色焦點環（全站一致） ──────── */
 .ask-chip:focus-visible,
 .ask-icon-btn:focus-visible,
+.ask-retry:focus-visible,
+.ask-prose pre:focus-visible,
+.ask-prose .ask-table-scroll:focus-visible,
 .ask-send:focus-visible,
 .ask-textarea:focus-visible {
   outline: 2px solid var(--accent-signature);
   outline-offset: 2px;
 }
 
+/* ─── 清除紀錄:兩段式確認 ─────────────────────── */
+/* 上膛後鈕寬撐開、顯示文字,改用紅色提示這一下會清掉東西 */
+.ask-clear.is-armed {
+  width: auto;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--accent-red);
+  background: color-mix(in srgb, var(--accent-red) 10%, transparent);
+}
+.ask-clear.is-armed:hover { color: var(--accent-red); }
+.ask-clear-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+/* ─── 錯誤提示與重試 ───────────────────────────── */
+.ask-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  color: var(--text-primary);
+}
+.ask-error--after {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--accent-red) 30%, transparent);
+}
+.ask-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 10px;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.ask-retry:hover { background: var(--glass-2); border-color: var(--text-tertiary); }
+@media (pointer: coarse) {
+  .ask-retry { min-height: 44px; }
+}
+
+/* ─── 回答內文(Markdown)──────────────────────────
+   index.css 的 @layer base 把所有元素的 margin / padding 歸零,Tailwind preflight
+   又拿掉了清單符號、標題字級與連結底線。這裡是 unlayered,自然蓋過 base layer,
+   不必拚選擇器權重。字級跟著泡泡的 0.9rem 走,間距用 em 讓它隨字級縮放。 */
+.ask-prose > :first-child { margin-top: 0; }
+.ask-prose > :last-child,
+.ask-prose blockquote > :last-child,
+.ask-prose li > :last-child { margin-bottom: 0; }
+.ask-prose p,
+.ask-prose ul,
+.ask-prose ol,
+.ask-prose blockquote,
+.ask-prose pre,
+.ask-prose .ask-table-scroll { margin: 0 0 0.75em; }
+
+.ask-prose h1, .ask-prose h2, .ask-prose h3, .ask-prose h4 {
+  margin: 1em 0 0.5em;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+.ask-prose h1 { font-size: 1.15em; }
+.ask-prose h2 { font-size: 1.08em; }
+.ask-prose h3, .ask-prose h4 { font-size: 1em; }
+
+.ask-prose ul, .ask-prose ol { padding-left: 1.4em; }
+.ask-prose ul { list-style: disc; }
+.ask-prose ol { list-style: decimal; }
+.ask-prose li { margin: 0.25em 0; }
+.ask-prose li > ul, .ask-prose li > ol { margin: 0.25em 0 0; }
+.ask-prose li::marker { color: var(--text-tertiary); }
+
+.ask-prose strong { font-weight: 600; color: var(--text-primary); }
+.ask-prose em { font-style: italic; }
+
+/* 連結必須有底線:顏色不是唯一的區辨線索(同 PRODUCT.md 的規則) */
+.ask-prose a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--text-tertiary);
+}
+.ask-prose a:hover { text-decoration-color: var(--accent-signature); }
+
+.ask-prose blockquote {
+  padding: 0.5em 0.9em;
+  color: var(--text-secondary);
+  background: var(--quote-bg);
+  border-left: 2px solid var(--border-hover);
+}
+
+.ask-prose hr {
+  margin: 1em 0;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+/* 表格:泡泡只有 85% 寬,欄位多時由外層容器橫向捲動,而不是撐破泡泡。
+   捲動放在外層 div(MessageBubble 的 MD_COMPONENTS),table 本身維持表格語意。 */
+.ask-prose .ask-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ask-prose table {
+  border-collapse: collapse;
+  font-size: 0.92em;
+}
+.ask-prose th, .ask-prose td {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+.ask-prose th {
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--table-head-bg);
+}
+.ask-prose tr:nth-child(even) td { background: var(--table-zebra); }
+
+/* 行內程式碼:DESIGN.md 指定 --accent-teal(兩個主題都 ≥6.8:1) */
+.ask-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  color: var(--accent-teal);
+  background: var(--code-inline-bg);
+  border: 1px solid var(--code-inline-border);
+  border-radius: var(--radius-xs);
+}
+
+/* 程式碼區塊:永遠深色的孤島(DESIGN.md「Forced-dark islands」)。
+   淺色主題也不翻色 —— 沒有載 hljs 淺色主題,翻色會讓語法色失控。
+   因此底下所有前景色都寫死亮色,不能用 --text-* token(--text-primary 在淺色是 #000)。
+   不加陰影:Terminal Editorial 只用 hairline。 */
+.ask-prose pre {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px 12px;
+  color: #e9e9ec;
+  background: #0c0c10;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-sm);
+  font-size: 0.86em;
+  line-height: 1.6;
+}
+.ask-prose pre code {
+  display: block;
+  padding: 0;
+  font-size: 1em;
+  white-space: pre;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+/* hljs token 色:github-dark-dimmed 系,在 #0c0c10 上全部 ≥6.3:1 */
+.ask-prose .hljs-comment,
+.ask-prose .hljs-quote { color: #8b949e; font-style: italic; }
+.ask-prose .hljs-keyword,
+.ask-prose .hljs-selector-tag,
+.ask-prose .hljs-doctag,
+.ask-prose .hljs-template-tag,
+.ask-prose .hljs-type,
+.ask-prose .hljs-variable.language_ { color: #f47067; }
+.ask-prose .hljs-string,
+.ask-prose .hljs-regexp,
+.ask-prose .hljs-meta .hljs-string { color: #96d0ff; }
+.ask-prose .hljs-title,
+.ask-prose .hljs-title.class_,
+.ask-prose .hljs-title.function_,
+.ask-prose .hljs-section { color: #dcbdfb; }
+.ask-prose .hljs-number,
+.ask-prose .hljs-literal,
+.ask-prose .hljs-attr,
+.ask-prose .hljs-attribute,
+.ask-prose .hljs-variable,
+.ask-prose .hljs-template-variable,
+.ask-prose .hljs-property,
+.ask-prose .hljs-selector-attr,
+.ask-prose .hljs-selector-class,
+.ask-prose .hljs-selector-id { color: #6cb6ff; }
+.ask-prose .hljs-built_in,
+.ask-prose .hljs-symbol,
+.ask-prose .hljs-params { color: #f69d50; }
+.ask-prose .hljs-meta,
+.ask-prose .hljs-name,
+.ask-prose .hljs-tag,
+.ask-prose .hljs-bullet,
+.ask-prose .hljs-addition { color: #8ddb8c; }
+.ask-prose .hljs-deletion { color: #ffd8d3; }
+.ask-prose .hljs-emphasis { font-style: italic; }
+.ask-prose .hljs-strong { font-weight: 600; }
+
 @media (prefers-reduced-motion: reduce) {
-  .ask-chip, .ask-icon-btn { transition: none; }
+  .ask-chip, .ask-icon-btn, .ask-retry { transition: none; }
 }
