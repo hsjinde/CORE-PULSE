@@ -14,8 +14,15 @@ export interface Frontmatter {
   sensitivity?: string;
 }
 
-export function parseFrontmatter(md: string): Frontmatter | null {
-  const match = md.match(/^---\n([\s\S]*?)\n---\n/);
+/** CRLF / CR → LF。Windows 上 checkout（core.autocrlf=true）的 md 是 CRLF，
+    不先正規化的話 frontmatter 的 regex 對不上，sensitivity 就整個被忽略。 */
+export function normalizeNewlines(md: string): string {
+  return md.replace(/\r\n?/g, '\n');
+}
+
+export function parseFrontmatter(raw: string): Frontmatter | null {
+  const md = normalizeNewlines(raw);
+  const match = md.match(/^---\n([\s\S]*?)\n---(?:\n|$)/);
   if (!match) return null;
   const body = match[1];
   const fm: Frontmatter = {};
@@ -32,13 +39,16 @@ export function parseFrontmatter(md: string): Frontmatter | null {
   return fm;
 }
 
-export function stripFrontmatter(md: string): string {
-  return md.replace(/^---\n[\s\S]*?\n---\n/, '');
+export function stripFrontmatter(raw: string): string {
+  return normalizeNewlines(raw).replace(/^---\n[\s\S]*?\n---(?:\n|$)/, '');
 }
 
+/* fail-closed：沒有 frontmatter（或解析失敗）、或沒寫 sensitivity 的文件一律不收錄。
+   會進 system prompt 的內容必須明確標 `sensitivity: public`，
+   不能因為格式出錯（例如 CRLF）就被當成公開。 */
 export function isPublic(fm: Frontmatter | null): boolean {
-  if (!fm) return true; // 無 frontmatter 預設 public
-  return (fm.sensitivity ?? 'public') === 'public';
+  if (!fm) return false;
+  return fm.sensitivity === 'public';
 }
 
 export function assembleWiki(docs: WikiDoc[] = WIKI_FILES): string {

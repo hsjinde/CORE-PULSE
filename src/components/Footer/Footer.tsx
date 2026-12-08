@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useInView } from 'framer-motion'
+import { m, useInView } from 'framer-motion'
 import { Mail, Terminal, Clock, Activity } from 'lucide-react'
-import SignalField from '../Hero/SignalField'
 
 /* 三個讀數全部是真的(儀器的誠實):
    Built 來自建置時注入的 __BUILD_TIME__;LCP 是當次造訪的實測值;
@@ -105,14 +104,12 @@ export default function Footer() {
     <footer
       id="contact"
       style={{
-        background: 'var(--bg-primary)',
         borderTop: '1px solid var(--nav-border)',
         padding: '80px 0 40px',
         position: 'relative',
         overflow: 'visible',
       }}
     >
-      <SignalField />
 
       {/* Ambient gradient at top —— 滿版 100vw,和 SignalField 同一個出血層。
           原本是 width:100%,也就是被裁在 .site-frame 的 1150px 裡:白 6% 的
@@ -133,7 +130,7 @@ export default function Footer() {
       />
 
       <div className="section-container" style={{ position: 'relative', zIndex: 10 }}>
-        <motion.div
+        <m.div
           ref={ref}
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -219,7 +216,7 @@ export default function Footer() {
             </p>
             <BuildInfo />
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </footer>
   )

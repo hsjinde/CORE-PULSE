@@ -101,4 +101,39 @@ describe('chatClient', () => {
     await promise;
     expect(onDelta).not.toHaveBeenCalled();
   });
+
+  it('送出前排除 status === "error" 的訊息,錯誤提示不會被送回 LLM', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(makeSSEResponse([]));
+    const { promise } = streamChat({
+      messages: [
+        { id: '1', role: 'user', content: '第一題', ts: 0, status: 'done' },
+        { id: '2', role: 'assistant', content: '半截回答', ts: 0, status: 'error', errorCode: 'network_error' },
+        { id: '3', role: 'user', content: '第二題', ts: 0, status: 'done' },
+      ],
+      onDelta: () => {},
+      onDone: () => {},
+      onError: () => {},
+      fetchImpl: fetchMock as unknown as typeof fetch,
+    });
+    await promise;
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body as string);
+    expect(body.messages).toEqual([
+      { role: 'user', content: '第一題' },
+      { role: 'user', content: '第二題' },
+    ]);
+  });
+
+  it('fetch 本身失敗(TypeError)→ onError("network_error"),不管瀏覽器訊息怎麼寫', async () => {
+    const fetchMock = vi.fn().mockRejectedValue(new TypeError('Failed to fetch'));
+    const onError = vi.fn();
+    const { promise } = streamChat({
+      messages: [],
+      onDelta: () => {},
+      onDone: () => {},
+      onError,
+      fetchImpl: fetchMock as unknown as typeof fetch,
+    });
+    await promise;
+    expect(onError).toHaveBeenCalledWith('network_error');
+  });
 });

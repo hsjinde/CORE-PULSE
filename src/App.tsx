@@ -1,11 +1,11 @@
 import { lazy, Suspense } from 'react'
-import { MotionConfig } from 'framer-motion'
+import { LazyMotion, MotionConfig, domAnimation } from 'framer-motion'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Home from '@/pages/Home'
 import ScrollProgress from '@/components/ScrollProgress/ScrollProgress'
 
 /* Home 維持靜態 import —— 它是主要入口,lazy 只會多一次 chunk 往返。
-   其餘頁面切成獨立 chunk:Telemetry 帶 three.js、Ask 帶 react-markdown +
+   其餘頁面切成獨立 chunk:Telemetry 帶 WebGL 示波器、Ask 帶 react-markdown +
    rehype-highlight(highlight.js),兩者合計是 bundle 的大宗,
    原本全部擠在首屏的同一支 JS 裡,首頁根本用不到卻得先下載、先解析。 */
 const Telemetry = lazy(() => import('@/pages/Telemetry'))
@@ -32,20 +32,27 @@ function RouteFallback() {
 
    掛在 App 而不是 main.tsx:這是應用程式的一部分,main.tsx 維持純掛載點。
    已經自己呼叫 useReducedMotion() 的元件(SignalField / TerminalCard /
-   ScrollProgress)不受影響,那是它們各自更強的處理。 */
+   ScrollProgress)不受影響,那是它們各自更強的處理。
+
+   LazyMotion + domAnimation:元件一律用 m.*(不是 motion.*),motion 元件只帶
+   最小的 render 殼,動畫功能由這裡一次注入 —— 全站只用到 animate / variants /
+   exit / whileInView 這類 DOM 動畫,沒有 layout / drag,不需要 domMax。
+   strict 讓任何殘留的 motion.* 直接報錯,而不是默默把完整功能包回 bundle。 */
 export default function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ScrollProgress />
-        <Suspense fallback={<RouteFallback />}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/telemetry" element={<Telemetry />} />
-            <Route path="/ask" element={<Ask />} />
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </MotionConfig>
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <BrowserRouter>
+          <ScrollProgress />
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/telemetry" element={<Telemetry />} />
+              <Route path="/ask" element={<Ask />} />
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </MotionConfig>
+    </LazyMotion>
   )
 }

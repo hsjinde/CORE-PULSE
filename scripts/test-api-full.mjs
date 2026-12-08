@@ -1,7 +1,7 @@
 // Test with full response capture
 const resp = await fetch('http://localhost:8788/api/chat', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
+  headers: { 'Content-Type': 'application/json', 'Origin': 'http://localhost:8788' },
   body: JSON.stringify({ messages: [{ role: 'user', content: '你是誰？做過什麼專案？' }] }),
 });
 

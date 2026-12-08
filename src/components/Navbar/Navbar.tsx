@@ -1,11 +1,15 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { m, AnimatePresence } from 'framer-motion'
 import { Terminal, Code2, X, AlignRight, Sun, Moon } from 'lucide-react'
 import { useTheme } from '@/hooks/useTheme'
 
+const MOBILE_DRAWER_ID = 'mobile-nav-drawer'
+
 const navLinks: { href: string; label: string; external?: boolean; route?: boolean }[] = [
+  { href: '#about',    label: 'About'    },
   { href: '#skills',   label: 'Skills'   },
+  { href: '#work',     label: 'Work'     },
   { href: '#projects', label: 'Projects' },
   { href: '#worklog',  label: 'Worklog'  },
   { href: '#contact',  label: 'Contact'  },
@@ -56,12 +60,30 @@ export default function Navbar() {
   const [scrolled,    setScrolled]    = useState(false)
   const [mobileOpen,  setMobileOpen]  = useState(false)
   const [activeHash,  setActiveHash]  = useState('')
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+
+  const closeMobileAndFocusMenu = useCallback(() => {
+    setMobileOpen(false)
+    menuButtonRef.current?.focus()
+  }, [])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', onScroll)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        closeMobileAndFocusMenu()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen, closeMobileAndFocusMenu])
 
   /* Track active section */
   useEffect(() => {
@@ -78,7 +100,8 @@ export default function Navbar() {
   }, [])
 
   return (
-    <motion.header
+    <>
+      <m.header
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0,   opacity: 1 }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
@@ -148,10 +171,11 @@ export default function Navbar() {
 
         {/* ── Desktop Nav ───────────────────────────── */}
         <nav
+          aria-label="主導覽"
           className="hidden md:flex"
           style={{
             alignItems: 'center',
-            gap: 28,
+            gap: 'clamp(14px, 2.2vw, 28px)',
           }}
         >
           {navLinks.map(({ href, label, external, route }) => {
@@ -163,6 +187,7 @@ export default function Navbar() {
               fontFamily: 'var(--font-mono)',
               fontWeight: 500,
               letterSpacing: '-0.01em',
+              whiteSpace: 'nowrap',
               color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
               textDecoration: 'none',
               borderBottom: isActive ? '1px solid var(--text-primary)' : '1px solid transparent',
@@ -208,9 +233,12 @@ export default function Navbar() {
         <div className="flex md:hidden" style={{ alignItems: 'center', gap: 8 }}>
           <ThemeToggle />
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            ref={menuButtonRef}
+            type="button"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? '關閉導覽選單' : '開啟導覽選單'}
             aria-expanded={mobileOpen}
+            aria-controls={MOBILE_DRAWER_ID}
             style={{
               display: 'inline-flex',
               background: 'transparent',
@@ -230,17 +258,46 @@ export default function Navbar() {
           </button>
         </div>
       </div>
+      </m.header>
 
-      {/* ── Mobile Drawer ─────────────────────────── */}
+      {/* ── Mobile Drawer + Backdrop ──────────────────
+          刻意放在 <m.header> 之外：header 捲動時帶 backdrop-filter，
+          會為內層 position: fixed 建立新 containing block，導致遮罩被裁在 64px 導覽列內。 */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
+          <m.div
+            key="mobile-drawer-backdrop"
+            aria-hidden="true"
+            className="md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={closeMobileAndFocusMenu}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              zIndex: 190,
+              background: 'rgba(0, 0, 0, 0.45)',
+            }}
+          />
+        )}
+        {mobileOpen && (
+          <m.nav
+            key="mobile-drawer-nav"
+            id={MOBILE_DRAWER_ID}
+            aria-label="行動導覽"
+            className="md:hidden"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{    opacity: 0, y: -8 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             style={{
-              margin: '8px 16px',
+              position: 'fixed',
+              top: 72,
+              left: 16,
+              right: 16,
+              zIndex: 195,
               borderRadius: 'var(--radius-md)',
               background: 'var(--bg-secondary)',
               border: '1px solid var(--border)',
@@ -295,9 +352,9 @@ export default function Navbar() {
                 )
               })}
             </div>
-          </motion.div>
+          </m.nav>
         )}
       </AnimatePresence>
-    </motion.header>
+    </>
   )
 }

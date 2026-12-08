@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 export type LogKind = "ok" | "run" | "warn" | "err";
 
@@ -42,6 +43,7 @@ export function useLogFeed({
 	max = 8,
 }: { interval?: number; max?: number } = {}) {
 	const [lines, setLines] = useState<FeedEntry[]>([]);
+	const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 	const idRef = useRef(0);
 	const cursorRef = useRef(-1);
 
@@ -62,12 +64,16 @@ export function useLogFeed({
 			);
 		};
 
-		for (let i = 0; i < 4; i += 1) push();
+		// 只在第一次掛載時種入;reduced 切換重跑 effect 時不要重複種
+		if (idRef.current === 0) for (let i = 0; i < 4; i += 1) push();
+		/* reduced-motion:窗格維持種入的那幾行,不再自走捲動 ——
+		   每 2.2 秒整窗上推一行就是持續的位移動畫。 */
+		if (reduced) return;
 		const timer = window.setInterval(() => {
 			if (!document.hidden) push();
 		}, interval);
 		return () => window.clearInterval(timer);
-	}, [interval, max]);
+	}, [interval, max, reduced]);
 
 	return lines;
 }

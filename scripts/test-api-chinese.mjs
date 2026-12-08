@@ -7,7 +7,7 @@ console.log('Body length:', body.length);
 
 const resp = await fetch('http://localhost:8788/api/chat', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
+  headers: { 'Content-Type': 'application/json', 'Origin': 'http://localhost:8788' },
   body,
 });
 

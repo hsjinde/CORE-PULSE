@@ -25,15 +25,56 @@
   #                                 只是把這些字當語法高亮的關鍵字字串),故移除。
   # - style-src 'self' 'unsafe-inline' https://fonts.googleapis.com : allow Google Fonts CSS
   # - font-src 'self' https://fonts.gstatic.com : allow Google Fonts files
-  # - img-src 'self' https: data: : allow HTTPS images (blog cover images)
+  # - img-src 'self' data:        : 站內圖片全部是自家資產(portrait、noise、favicon);
+  #                                 /ask 的 markdown 也不渲染 <img>,不需要外部圖片來源
   # - connect-src 'self'          : fetch() calls only to same origin
   # - frame-ancestors 'none'      : double-blocks clickjacking (with X-Frame-Options)
   # - base-uri 'self'             : prevents base tag hijacking
   # - form-action 'self'          : form submissions only to self
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';
+
+  # ── Default cache policy: HTML / SPA routes must revalidate ──
+  Cache-Control: public, max-age=0, must-revalidate
+
+/assets/*
+  # Content-hashed Vite build artifacts: long-term immutable cache
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+/theme-init.js
+  # Unhashed static assets: short cache so updates propagate promptly
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/icons.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/og-default.png
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/resume.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+/sitemap.xml
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
 
 /api/*
-  # API routes: allow CORS for credentialed requests but tighten framing
+  # 注意:_headers 不會套用到 Pages Functions 的回應。/api/* 實際的安全標頭與 no-store
+  # 由 functions/api/_middleware.ts 加上;這裡保留只是當作文件與雙重保險。
+  ! Cache-Control
+  Cache-Control: no-store
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

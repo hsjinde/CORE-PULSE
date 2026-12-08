@@ -55,7 +55,12 @@
 }
 
 @utility grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  /* 預先烘焙的 128px 平鋪 noise(灰階 + alpha,8 階量化,~9 KB),取代原本的
+     SVG feTurbulence data URI —— 那是每次繪製 / 尺寸變動都要在主執行緒重算的濾鏡。
+     原 SVG 內層 rect 的 opacity .55 不再烘進圖裡,改由使用處的 opacity 承擔。 */
+  background-image: url('./assets/noise.png');
+  background-repeat: repeat;
+  background-size: 128px 128px;
 }
 
 @utility scanlines {
@@ -232,12 +237,6 @@
   --nav-border: rgba(255, 255, 255, 0.06);
 
   --focus-halo: rgba(255, 255, 255, 0.08);  /* 輸入框 focus 外暈 */
-  --dot-idle:   rgba(255, 255, 255, 0.22);  /* slider 圓點 */
-  --dot-hover:  rgba(255, 255, 255, 0.45);
-
-  /* FeaturedSlider 讀字遮罩 —— 從內容側往外淡出 */
-  --slide-scrim-1: rgba(0, 0, 0, 0.88);
-  --slide-scrim-2: rgba(0, 0, 0, 0.55);
 
   --quote-bg:      rgba(255, 255, 255, 0.04);
   --table-head-bg: rgba(255, 255, 255, 0.08);
@@ -265,10 +264,6 @@
 
   /* 各卡片頂緣的柔和掃光(比 --card-sweep 淡,用在 Bento/WorkLog/Projects 區塊分隔) */
   --sweep-soft: rgba(255, 255, 255, 0.09);
-
-  /* FeaturedSlider 的 CSS-only 佔位藝術 */
-  --placeholder-glow:  rgba(255, 255, 255, 0.08);
-  --placeholder-glyph: rgba(255, 255, 255, 0.06);
 
   /* Footer 頂緣的環境光 —— 自己的 token,不再借用 --placeholder-glow。
      那是「佔位藝術」的語意,而這是版面的地面光,兩者不該連動。
@@ -375,11 +370,6 @@
   --nav-border: rgba(0, 0, 0, 0.10);
 
   --focus-halo: rgba(0, 0, 0, 0.10);
-  --dot-idle:   rgba(0, 0, 0, 0.24);
-  --dot-hover:  rgba(0, 0, 0, 0.45);
-
-  --slide-scrim-1: rgba(255, 255, 255, 0.92);
-  --slide-scrim-2: rgba(255, 255, 255, 0.62);
 
   --quote-bg:      rgba(0, 0, 0, 0.035);
   --table-head-bg: rgba(0, 0, 0, 0.055);
@@ -410,9 +400,6 @@
   --texture-strength: 0;
 
   --sweep-soft: rgba(0, 0, 0, 0.08);
-
-  --placeholder-glow:  rgba(0, 0, 0, 0.05);
-  --placeholder-glyph: rgba(0, 0, 0, 0.055);
 
   /* Footer 環境光在淺色歸零 —— 同上,它是變暗層,白紙上是實打實的灰帶。
      Footer 的分隔本來就由 border-top 髮絲線承擔,不需要地面光。 */
@@ -799,11 +786,10 @@
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: filter 0.25s var(--ease-out-quint), transform 0.25s var(--ease-out-quint);
+  transition: filter 0.25s var(--ease-out-quint);
 }
 
-.btn-category:hover { filter: brightness(1.12); transform: translateY(-1px); }
-.btn-category:active { transform: translateY(0); }
+.btn-category:hover { filter: brightness(1.12); }
 
 /* ─── Footer 黃銅細節 / 導覽連結 ─────────────────────────────── */
 
@@ -989,9 +975,13 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  /* 同一張預烘焙平鋪 noise(見 @utility grain);原 SVG 的 rect opacity .04
+     併進下面的 opacity:0.04 × 0.35 = 0.014。 */
+  background-image: url('./assets/noise.png');
+  background-repeat: repeat;
+  background-size: 128px 128px;
   pointer-events: none;
-  opacity: calc(0.35 * var(--texture-strength, 1));
+  opacity: calc(0.014 * var(--texture-strength, 1));
   z-index: 0;
 }
 
@@ -1006,18 +996,20 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: transform 0.2s var(--ease-out-quint), filter 0.2s ease, border-color 0.2s ease;
+  transition: filter 0.2s ease, border-color 0.2s ease;
   cursor: default;
 }
 
-/* 互動微回饋 —— badge hover 細膩上浮 + 提亮(維持既有語意色) */
+/* 互動微回饋 —— badge hover 提亮(維持既有語意色，依 DESIGN.md 不上浮) */
 .skill-badge:hover {
-  transform: translateY(-2px);
   filter: brightness(1.18);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .skill-badge:hover { transform: none; }
+/* Core Stack 卡片用的大尺寸 mono 徽章 */
+.skill-badge--lg {
+  padding: 7px 18px;
+  font-size: 0.875rem;
+  font-family: var(--font-mono);
 }
 
 /* ─── Section Padding ────────────────────────────────────────── */
@@ -1089,6 +1081,13 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   transition: color 0.2s var(--ease-out-quint);
 }
 .bento-text-link:hover { color: var(--text-primary); }
+
+/* security 卡右下的 /telemetry 入口 —— 套用 .btn-outline 雙主題 token 的緊湊尺寸 */
+.bento-scope-link {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  gap: 6px;
+}
 
 /* ─── Project Card Terminal Header ────────────────────────────── */
 .project-term-header {
@@ -1232,7 +1231,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
+  /* 灰階 + contrast(1.05) 已預先烘進 portrait.webp,不再用 CSS filter */
 }
 
 .about-portrait-caption {
@@ -1243,115 +1242,6 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   font-size: 0.6875rem;
   color: var(--text-tertiary);
   opacity: 0.7;
-}
-
-/* ─── Featured Slider ─────────────────────────────────────────── */
-.slider {
-  position: relative;
-  height: 340px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  background: var(--glass-2);
-  border: 1px solid var(--border);
-}
-
-.slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.slide.active {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.slide-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to right, var(--slide-scrim-1) 0%, var(--slide-scrim-2) 45%, transparent 82%);
-}
-
-.slide-content {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  left: 0;
-  padding: 44px;
-  max-width: 62%;
-}
-
-.slide-tag {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  color: var(--text-tertiary);
-  margin-bottom: 12px;
-}
-
-.slide-content h3 {
-  font-family: var(--font-mono);
-  font-size: clamp(1.375rem, 3vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-  margin-bottom: 12px;
-}
-
-.slide-content p {
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-  max-width: 32rem;
-  margin-bottom: 20px;
-  line-height: 1.6;
-}
-
-.slider-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 20px;
-}
-
-.slider-dots {
-  display: flex;
-  gap: 0; /* 圓點按鈕本身已含 8px 空白熱區 */
-}
-
-/* 24×24 觸控目標(WCAG 2.5.8),視覺圓點用 ::before 繪製 */
-.slider-dot {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-}
-
-.slider-dot::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: var(--dot-idle);
-  transition: background 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.slider-dot:hover::before {
-  background: var(--dot-hover);
-}
-
-.slider-dot.active::before {
-  background: var(--text-primary);
-  transform: scale(1.45);
 }
 
 /* ─── Work Timeline ────────────────────────────────────────────── */
@@ -1450,12 +1340,10 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   color: var(--text-primary);
 }
 
-/* ─── Responsive — About / Slider / Timeline ─────────────────── */
+/* ─── Responsive — About / Timeline ──────────────────────────── */
 @media (max-width: 900px) {
   .about-grid { grid-template-columns: 1fr; gap: 36px; }
   .about-portrait { width: 60%; margin: 0 auto; }
-  .slide-content { max-width: 100%; padding: 28px; }
-  .slider { height: 340px; }
 }
 
 @media (max-width: 640px) {
@@ -1491,11 +1379,11 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   .glass-card        { border-radius: var(--radius-md); }
 
   .bento-grid { grid-template-columns: repeat(6, 1fr); }
-  .bento-col-3  { grid-column: span 3; }
-  .bento-col-4  { grid-column: span 6; }
-  .bento-col-5  { grid-column: span 6; }
-  .bento-col-6  { grid-column: span 6; }
-  .bento-col-8  { grid-column: span 6; }
+  .bento-col-3,
+  .bento-col-4,
+  .bento-col-5,
+  .bento-col-6,
+  .bento-col-8 { grid-column: span 6; }
 
   .project-card-grid {
     grid-template-columns: 1fr;
@@ -1998,6 +1886,21 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
      手機上圖例換成三列,總高只多約 9px,而不是每列多 11px。 */
   .worklog-legend { row-gap: 0; }
   .worklog-legend-item { min-height: 44px; }
+
+  /* 導覽連結在觸控裝置上補齊 44px 觸控高度（Navbar 高度 64px，不會撐破版面） */
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  /* 篩選狀態列的「顯示全部」按鈕補齊 44px 觸控高度 */
+  .worklog-filter-status { align-items: center; }
+  .worklog-filter-clear {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* ─── Reduced Motion ──────────────────────────────────────────── */

@@ -1,7 +1,7 @@
 // Quick API test script
 fetch('http://localhost:8788/api/chat', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
+  headers: { 'Content-Type': 'application/json', 'Origin': 'http://localhost:8788' },
   body: JSON.stringify({ messages: [{ role: 'user', content: 'hi' }] }),
 }).then(async resp => {
   console.log('HTTP Status:', resp.status);

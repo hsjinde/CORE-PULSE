@@ -71,7 +71,6 @@
 | react-router-dom | 7 | SPA 路由 |
 | framer-motion | 12 | 進場與捲動動畫 |
 | lenis | 1.3 | 首頁平滑捲動（由 `lib/lenisController.ts` 統一持有實例） |
-| three | 0.185 | `/telemetry` 的 WebGL coswarp 干涉場 shader |
 | react-markdown + remark-gfm + rehype-highlight | — | `/ask` 聊天訊息渲染、程式碼高亮 |
 | lucide-react | 1.9 | 圖示 |
 | clsx + tailwind-merge | — | `lib/utils.ts` 的 `cn()` |

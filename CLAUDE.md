@@ -124,9 +124,13 @@ OpenAI-compatible endpoint (`chat-llm-openai.ts`) as `event: delta/done/error` S
 Wiki docs with frontmatter `sensitivity` other than `public` are filtered out of the prompt.
 
 ### CORS
-All API functions gate CORS against a hardcoded `ALLOWED_ORIGINS` allowlist
-(prod domains + `http://localhost:5173`). If adding a new origin, update it in **each**
-function file that defines `corsHeaders`.
+`/api/chat` gates on `isAllowedOrigin()` in `functions/api/chat-shared.ts`: the prod domains in
+`ALLOWED_ORIGINS`, or same-origin with the request (covers preview deploys and local
+`wrangler pages dev`). POST without an allowed `Origin` → 403; non-`application/json` → 415
+(blocks the `text/plain` simple-request preflight bypass). No `Allow-Credentials`.
+Security headers + `Cache-Control: no-store` for `/api/*` come from `functions/api/_middleware.ts`
+— `public/_headers` does not apply to Functions responses. Keep that middleware under
+`functions/api/`, never at `functions/` root (see "SEO / social cards").
 
 ## Environment / secrets
 

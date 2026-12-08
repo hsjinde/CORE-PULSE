@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Send, Square, RotateCcw } from 'lucide-react';
 import { useMascotChat } from '@/hooks/useMascotChat';
@@ -13,6 +13,11 @@ const askSuggestions = [
   { label: '自架了哪些服務', query: '你的 VPS 上自架了哪些服務？' },
   { label: '怎麼聯絡你', query: '要怎麼跟你聯絡？' },
 ];
+
+/** 輸入框最多長到幾行,超過就在框內捲動 */
+const INPUT_MAX_LINES = 4;
+/** 清除紀錄按第一下後,等第二下確認的時間 */
+const CLEAR_CONFIRM_MS = 3000;
 
 /**
  * /ask — 完整頁面的 AI 對話（LLM chat bot），由導覽列的 ask 連結進入。
@@ -67,6 +72,40 @@ export default function Ask() {
     if (!isMobile) inputRef.current?.focus();
   }, [isMobile]);
 
+  /* ── 輸入框 1–4 行自動長高 ──────────────────────
+        全域是 border-box,所以高度 = scrollHeight(含 padding)+ 上下 border;
+        少了 border 那 2px,單行時就會冒出捲軸。手機/桌機字級不同,isMobile 變了也要重算。 */
+  useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    const cs = getComputedStyle(el);
+    const border = parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    const padding = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+    const lineHeight = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.5;
+    const max = lineHeight * INPUT_MAX_LINES + padding + border;
+    el.style.height = 'auto';
+    const needed = el.scrollHeight + border;
+    el.style.height = `${Math.min(needed, max)}px`;
+    el.style.overflowY = needed > max ? 'auto' : 'hidden';
+  }, [text, isMobile]);
+
+  /* ── 清除紀錄:按第一下先「上膛」,3 秒內再按一次才真的清 ── */
+  const [confirmClear, setConfirmClear] = useState(false);
+  useEffect(() => {
+    if (!confirmClear) return;
+    const t = setTimeout(() => setConfirmClear(false), CLEAR_CONFIRM_MS);
+    return () => clearTimeout(t);
+  }, [confirmClear]);
+  const onClear = () => {
+    if (!confirmClear) {
+      setConfirmClear(true);
+      return;
+    }
+    setConfirmClear(false);
+    chat.reset();
+    if (!isMobile) inputRef.current?.focus();
+  };
+
   const submit = (raw: string) => {
     const t = raw.trim();
     if (!t || isBusy) return;
@@ -76,6 +115,9 @@ export default function Ask() {
   };
 
   const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    // 中文 / 日文輸入法選字時按的 Enter 是「確認選字」,不是送出。
+    // Safari 在確認選字那一下 isComposing 已經是 false,但 keyCode 仍是 229,所以兩個都要看。
+    if (e.nativeEvent.isComposing || e.keyCode === 229) return;
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       submit(text);
@@ -96,8 +138,14 @@ export default function Ask() {
           <span className="ask-panel-sub ask-page-sub">// ask me anything</span>
         </div>
         {hasMessages && (
-          <button className="ask-icon-btn" onClick={chat.reset} aria-label="清除對話紀錄">
-            <RotateCcw size={15} />
+          <button
+            type="button"
+            className={confirmClear ? 'ask-icon-btn ask-clear is-armed' : 'ask-icon-btn ask-clear'}
+            onClick={onClear}
+            aria-label={confirmClear ? '再按一次確認清除對話紀錄' : '清除對話紀錄'}
+          >
+            <RotateCcw size={15} aria-hidden="true" />
+            {confirmClear && <span className="ask-clear-label" aria-hidden="true">再按一次清除</span>}
           </button>
         )}
       </header>
@@ -109,7 +157,14 @@ export default function Ask() {
       <div ref={listRef} className="ask-page-log" role="log" aria-live="polite">
         <div className="ask-page-col">
           {hasMessages ? (
-            chat.messages.map((m) => <MessageBubble key={m.id} message={m} />)
+            chat.messages.map((m, i) => (
+              <MessageBubble
+                key={m.id}
+                message={m}
+                // 只有最後一則能重試:重試會換掉該則回答,較早的錯誤若也能重試,後面的對話會被一起截掉
+                onRetry={i === chat.messages.length - 1 ? chat.retry : undefined}
+              />
+            ))
           ) : (
             <div className="ask-empty">
               <p className="ask-empty-lead">
@@ -143,11 +198,10 @@ export default function Ask() {
             onChange={(e) => setText(e.target.value)}
             onKeyDown={onKey}
             placeholder={
-              isBusy ? '思考中…' : isMobile ? '輸入問題…' : '輸入問題（Enter 送出 / Shift+Enter 換行）'
+              isMobile ? '輸入問題…' : '輸入問題（Enter 送出 / Shift+Enter 換行）'
             }
             rows={1}
             aria-label="輸入問題"
-            disabled={isBusy}
           />
           {isBusy ? (
             <button className="ask-send stop" onClick={chat.stop} aria-label="停止生成">
