@@ -22,7 +22,9 @@ function BentoCard({ children, className = '', style, delay = 0 }: BentoCardProp
   const inView = useInView(ref, { once: true, margin: '-50px' })
 
   return (
-    /* 捲動進場只淡入、不位移 —— 整頁唯一帶位移的進場留給 Hero */
+    /* 卡片捲動進場只淡入、不位移 —— 卡片一次好幾張,每張都上浮會變成整片在飄;
+       位移只留給 Hero 與區塊標題這類單一元素。e2e 的 reduced-motion 對照組
+       因此量 About 的 path-label,不量卡片(見 e2e/a11y-contract.spec.ts)。 */
     <m.div
       ref={ref}
       initial={{ opacity: 0 }}

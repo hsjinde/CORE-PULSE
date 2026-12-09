@@ -217,19 +217,24 @@ test('reduced-motion: 全站 CSS 動畫與轉場都被壓成 0', async ({ page }
  * reducedMotion="user" 的語意是「跳過 transform / layout,保留 opacity」,
  * 所以 opacity 落在 (0.05, 0.95) 之間的那些幀,正好就是「進場動畫正在跑」的
  * 客觀證據。在那些幀上量 translateY —— reduce 之下必須恆為 0(framer 直接套
- * 目標值),正常模式下則會看到完整的 32px 位移。這樣就不依賴 CI 機器的快慢。
+ * 目標值),正常模式下則會看到完整的 22px 位移。這樣就不依賴 CI 機器的快慢。
+ *
+ * 取樣對象是 About 的 path-label,不是 .glass-card:卡片的捲動進場已改成只淡入
+ * (首頁 unslop 修飾),量卡片在正常模式下恆為 0px,正向對照會失效。
  */
+const FADE_TARGET = '#about .path-label'
+
 async function maxTranslateYDuringFadeIn(page: Page, mode: 'reduce' | null) {
   await page.emulateMedia({ reducedMotion: mode })
   await gotoAndSettle(page, '/', 'h1')
 
-  // BentoCard:initial={{ opacity: 0, y: 32 }},捲進畫面才觸發(見 BentoGrid.tsx)
-  const card = page.locator('.glass-card').first()
-  await expect(card).toBeAttached()
-  await card.scrollIntoViewIfNeeded()
+  // About 的 item variant:hidden { opacity: 0, y: 22 },捲進畫面才觸發(見 About.tsx)
+  const target = page.locator(FADE_TARGET)
+  await expect(target).toBeAttached()
+  await target.scrollIntoViewIfNeeded()
 
-  return page.evaluate(async () => {
-    const el = document.querySelector('.glass-card') as HTMLElement
+  return page.evaluate(async (selector) => {
+    const el = document.querySelector(selector) as HTMLElement
     let maxY = 0
     let frames = 0
     const start = performance.now()
@@ -245,7 +250,7 @@ async function maxTranslateYDuringFadeIn(page: Page, mode: 'reduce' | null) {
       await new Promise((r) => requestAnimationFrame(r))
     }
     return { maxY, frames }
-  })
+  }, FADE_TARGET)
 }
 
 test('reduced-motion: framer-motion 的位移進場在 reduce 之下不執行', async ({ page }) => {
@@ -254,14 +259,14 @@ test('reduced-motion: framer-motion 的位移進場在 reduce 之下不執行', 
   expect(normal.frames, '正常模式下沒取到任何淡入中的幀,取樣點壞了').toBeGreaterThan(0)
   expect(
     normal.maxY,
-    `正常模式下 .glass-card 沒有位移(量到 ${normal.maxY}px),這條測試會失去意義`,
+    `正常模式下 ${FADE_TARGET} 沒有位移(量到 ${normal.maxY}px),這條測試會失去意義`,
   ).toBeGreaterThan(5)
 
   const reduced = await maxTranslateYDuringFadeIn(page, 'reduce')
   expect(reduced.frames, 'reduce 之下沒取到任何淡入中的幀 —— opacity 也被停掉了?').toBeGreaterThan(0)
   expect(
     reduced.maxY,
-    `reduce 之下 .glass-card 仍有 ${reduced.maxY}px 的位移進場;` +
+    `reduce 之下 ${FADE_TARGET} 仍有 ${reduced.maxY}px 的位移進場;` +
       'App.tsx 的 <MotionConfig reducedMotion="user"> 掉了或被覆寫',
   ).toBeLessThan(0.5)
 })

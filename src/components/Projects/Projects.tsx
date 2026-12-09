@@ -142,7 +142,8 @@ function ProjectCard({ project }: { project: Project }) {
   const [psrOpen, setPsrOpen] = useState(false)
 
   return (
-    /* 捲動進場只淡入、不位移;每張卡各自進入視口時觸發,不需要 index 錯開 */
+    /* 卡片捲動進場只淡入、不位移(理由見 BentoGrid.tsx 的 BentoCard);
+       每張卡各自進入視口時觸發,不需要 index 錯開 */
     <m.div
       ref={ref}
       initial={{ opacity: 0 }}
