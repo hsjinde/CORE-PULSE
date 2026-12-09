@@ -22,11 +22,12 @@ function BentoCard({ children, className = '', style, delay = 0 }: BentoCardProp
   const inView = useInView(ref, { once: true, margin: '-50px' })
 
   return (
+    /* 捲動進場只淡入、不位移 —— 整頁唯一帶位移的進場留給 Hero */
     <m.div
       ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      animate={inView ? { opacity: 1 } : {}}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={`glass-card ${className}`}
       style={{
         padding: '24px',
@@ -41,18 +42,22 @@ function BentoCard({ children, className = '', style, delay = 0 }: BentoCardProp
 }
 
 /* ─── Self-hosted services（實際在跑的服務清單）───────────────── */
+/* 原本五個服務各配一色＋光暈,顏色不代表任何事。現在每列只有一顆綠點,
+   意思是 DESIGN.md 的「狀態正常」——這五個服務都在跑。 */
 const SERVICES: {
   name: string
   desc: string
   href?: string
-  color: string
 }[] = [
-  { name: 'mail',      desc: 'Postfix · Dovecot · DKIM，日常實際在用的信箱',      href: 'https://postfix-manager.19980803.xyz/login/', color: 'var(--accent-blue)'   },
-  { name: 'llm-proxy', desc: 'CLIProxyAPI 統一管理各家模型 API，/ask 的大腦',                                                          color: 'var(--accent-purple)' },
-  { name: 'notes',     desc: 'Obsidian 筆記庫上網，兼 AI 知識庫',                 href: NOTES_URL,                                     color: 'var(--accent-green)'  },
-  { name: 'osaka',     desc: '旅遊儀表板，收藏用 D1 跨裝置同步',                  href: 'https://osaka.19980803.xyz/',                 color: 'var(--accent-orange)' },
-  { name: 'www',       desc: '本站：React 19 + Pages Functions + D1 / R2',                                                            color: 'var(--accent-teal)'   },
+  { name: 'mail',      desc: 'Postfix · Dovecot · DKIM，日常實際在用的信箱',      href: 'https://postfix-manager.19980803.xyz/login/' },
+  { name: 'llm-proxy', desc: 'CLIProxyAPI 統一管理各家模型 API，/ask 的大腦' },
+  { name: 'notes',     desc: 'Obsidian 筆記庫上網，兼 AI 知識庫',                 href: NOTES_URL },
+  { name: 'osaka',     desc: '旅遊儀表板，收藏用 D1 跨裝置同步',                  href: 'https://osaka.19980803.xyz/' },
+  { name: 'www',       desc: '本站：React 19 + Pages Functions + D1 / R2' },
 ]
+
+/* 卡片標頭圖示一律跟著文字角色走,不各自上色 */
+const CARD_ICON: React.CSSProperties = { color: 'var(--text-tertiary)' }
 
 /* ─── 開源 Claude Code Skills ────────────────────────────────── */
 const AGENT_SKILLS: { name: string; desc: string; href: string }[] = [
@@ -103,12 +108,12 @@ export default function BentoGrid() {
           initial={{ opacity: 0, y: 28 }}
           animate={titleInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: 64 }}
+          style={{ marginBottom: 64 }}
         >
-          <p className="path-label" style={{ marginBottom: 14, justifyContent: 'center' }}>skills</p>
+          <p className="path-label" style={{ marginBottom: 16 }}>skills</p>
           <h2 className="text-headline">Skills &amp; Infrastructure</h2>
           <m.span
-            className="headline-accent"
+            className="headline-accent align-left"
             initial={{ scaleX: 0 }}
             animate={titleInView ? { scaleX: 1 } : {}}
             transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
@@ -127,21 +132,21 @@ export default function BentoGrid() {
           {/* ── Card 2: Self-Hosted Infrastructure — 主角 (8 cols) ── */}
           <div className="bento-col-8">
             <BentoCard delay={0.1} className="h-full">
-              <div className="flex items-center gap-2" style={{ marginBottom: 14 }}>
-                <Server size={15} style={{ color: 'var(--accent-green)' }} />
+              <div className="flex items-center gap-2" style={{ marginBottom: 16 }}>
+                <Server size={16} style={CARD_ICON} />
                 <span className="path-label">self-hosted</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 一台 VPS＋Cloudflare 邊緣
               </h3>
-              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18, maxWidth: 560 }}>
+              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 16, maxWidth: 560 }}>
                 八個容器常駐在 VPS 上，前面用 Cloudflare 接邊緣。收信、查筆記、跟 /ask 對話，平常走的都是這幾條。
               </p>
               {/* 整列就是點擊目標(.bento-row):名稱＋說明一起可點,手機上說明換行後
                   整列天生超過 44px,不必替 18px 的名稱硬加 padding。沒有連結的列用 div,
                   排版相同。 */}
               <div className="bento-rows">
-                {SERVICES.map(({ name, desc, href, color }) => {
+                {SERVICES.map(({ name, desc, href }) => {
                   const body = (
                     <>
                       <span
@@ -149,13 +154,12 @@ export default function BentoGrid() {
                           width: 6,
                           height: 6,
                           borderRadius: '50%',
-                          background: color,
-                          boxShadow: `0 0 6px color-mix(in srgb, ${color} 80%, transparent)`,
+                          background: 'var(--accent-green)',
                           flexShrink: 0,
                           alignSelf: 'center',
                         }}
                       />
-                      <span className="bento-row-name" style={{ color }}>
+                      <span className="bento-row-name" style={{ color: 'var(--text-primary)' }}>
                         {href ? `${name} ↗` : name}
                       </span>
                       <span className="bento-row-desc">{desc}</span>
@@ -180,7 +184,7 @@ export default function BentoGrid() {
                       color: 'var(--text-tertiary)',
                       border: '1px solid var(--chip-border)',
                       borderRadius: 'var(--radius-xs)',
-                      padding: '3px 10px',
+                      padding: '4px 8px',
                     }}
                   >
                     CF {cf}
@@ -193,26 +197,38 @@ export default function BentoGrid() {
           {/* ── Card 3: Research — IEEE Access (5 cols) ── */}
           <div className="bento-col-5">
             <BentoCard delay={0.15} className="h-full" style={{ minHeight: 210 }}>
-              <div className="flex items-center gap-2" style={{ marginBottom: 14 }}>
-                <Cpu size={15} style={{ color: 'var(--accent-purple)' }} />
+              <div className="flex items-center gap-2" style={{ marginBottom: 16 }}>
+                <Cpu size={16} style={CARD_ICON} />
                 <span className="path-label">research</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 IEEE Access 2023 · RNN × SPARQL
               </h3>
-              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18 }}>
+              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 16 }}>
                 碩論解的問題：不會寫 SPARQL 的人也能查知識圖譜。把查詢生成轉化為多標籤分類，再以 Ensemble BR 學習 RDF triple 間的關聯，複雜問句也能精準生成查詢。
               </p>
-              <div className="bento-metrics-row" style={{ marginBottom: 18 }}>
+              {/* 四個 benchmark 原本四種顏色,像彩虹卻不代表什麼。改成一個重點:
+                  LC-QuAD 是複雜問句占 72% 的那組、提升最多,用主文字色;其餘退一階。 */}
+              <div className="bento-metrics-row" style={{ marginBottom: 16 }}>
                 {[
-                  { metric: 'QALD-7',  value: '+4.34%', color: 'var(--accent-blue)'   },
-                  { metric: 'QALD-8',  value: '+3.03%', color: 'var(--accent-green)'  },
-                  { metric: 'QALD-9',  value: '+4.87%', color: 'var(--accent-orange)' },
-                  { metric: 'LC-QuAD', value: '+12%',   color: 'var(--accent-purple)' },
-                ].map(({ metric, value, color }) => (
+                  { metric: 'QALD-7',  value: '+4.34%', lead: false },
+                  { metric: 'QALD-8',  value: '+3.03%', lead: false },
+                  { metric: 'QALD-9',  value: '+4.87%', lead: false },
+                  { metric: 'LC-QuAD', value: '+12%',   lead: true  },
+                ].map(({ metric, value, lead }) => (
                   <div key={metric}>
                     <p className="text-label" style={{ marginBottom: 4 }}>{metric}</p>
-                    <p style={{ color, fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: 700 }}>{value}</p>
+                    <p
+                      style={{
+                        color: lead ? 'var(--text-primary)' : 'var(--text-secondary)',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '1.25rem',
+                        fontWeight: lead ? 600 : 500,
+                        fontVariantNumeric: 'tabular-nums',
+                      }}
+                    >
+                      {value}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -222,15 +238,13 @@ export default function BentoGrid() {
                   target="_blank" rel="noopener noreferrer"
                   className="btn-ghost"
                   style={{
-                    padding: '8px 18px',
+                    padding: '8px 16px',
                     fontSize: '0.8125rem',
-                    borderColor: 'color-mix(in srgb, var(--accent-purple) 35%, transparent)',
-                    color: 'var(--accent-purple)',
                     cursor: 'pointer',
                     textDecoration: 'none',
                   }}
                 >
-                  讀論文 →
+                  Read Paper ↗
                 </a>
                 <a
                   href="https://github.com/hsjinde/Traing-phase-Enhancing-SPARQL-Query-Performance-With-Recurrent-Neural-Networks"
@@ -263,16 +277,18 @@ export default function BentoGrid() {
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
-                    <Shield size={15} style={{ color: 'var(--accent-green)' }} />
+                    <Shield size={16} style={CARD_ICON} />
                     <h3 className="path-label">security</h3>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+                  {/* 原本四列各配一色的圖示框＋彩色小標(CVE 還用了錯誤紅),這裡沒有任何
+                      一列是狀態,所以全回灰階:圖示 tertiary、數值是安靜的 mono 文字。 */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                     {[
-                      { icon: Shield,   label: 'CVE 復現研究',  status: '6+',   color: 'var(--accent-red)'    },
-                      { icon: Activity, label: '防毒引擎開發',  status: '本業', color: 'var(--accent-purple)' },
-                      { icon: Flag,     label: 'CTF 參賽',      status: '2025', color: 'var(--accent-orange)' },
-                      { icon: Globe,    label: 'Zero Trust 防護', status: '全站', color: 'var(--accent-green)'  },
-                    ].map(({ icon: Icon, label, status, color }) => (
+                      { icon: Shield,   label: 'CVE 復現研究',  status: '6+'   },
+                      { icon: Activity, label: '防毒引擎開發',  status: '本業' },
+                      { icon: Flag,     label: 'CTF 參賽',      status: '2025' },
+                      { icon: Globe,    label: 'Zero Trust 防護', status: '全站' },
+                    ].map(({ icon: Icon, label, status }) => (
                       <div key={label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                           <div
@@ -280,28 +296,24 @@ export default function BentoGrid() {
                               width: 28,
                               height: 28,
                               borderRadius: 'var(--radius-xs)',
-                              background: `color-mix(in srgb, ${color} 12%, transparent)`,
-                              border: `1px solid color-mix(in srgb, ${color} 25%, transparent)`,
+                              border: '1px solid var(--border)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
                               flexShrink: 0,
                             }}
                           >
-                            <Icon size={13} style={{ color }} />
+                            <Icon size={14} style={CARD_ICON} />
                           </div>
                           <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}>{label}</span>
                         </div>
                         <span
                           style={{
                             fontSize: '0.75rem',
-                            color,
-                            fontWeight: 600,
+                            color: 'var(--text-primary)',
+                            fontWeight: 500,
                             fontFamily: 'var(--font-mono)',
-                            background: `color-mix(in srgb, ${color} 12%, transparent)`,
-                            padding: '2px 8px',
-                            borderRadius: 'var(--radius-xs)',
-                            border: `1px solid color-mix(in srgb, ${color} 22%, transparent)`,
+                            fontVariantNumeric: 'tabular-nums',
                           }}
                         >
                           {status}
@@ -326,34 +338,29 @@ export default function BentoGrid() {
           <div className="bento-col-3">
             <BentoCard delay={0.25} className="h-full">
               <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
-                <GitBranch size={15} style={{ color: 'var(--accent-orange)' }} />
+                <GitBranch size={16} style={CARD_ICON} />
                 <h3 className="path-label">ci-cd</h3>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {/* ✓ 是「通過」,綠色有意義所以留著;拿掉的是圓形色塊(50% 圓角已退役)。
+                  manual steps 的 0 是數量不是狀態,用主文字色。 */}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {[
-                  { step: 'git push',         mark: '✓' },
-                  { step: 'type-check',       mark: '✓' },
-                  { step: 'build',            mark: '✓' },
-                  { step: 'deploy · CF Pages', mark: '✓' },
-                  { step: 'manual steps',     mark: '0' },
-                ].map(({ step, mark }) => (
+                  { step: 'git push',          mark: '✓', pass: true  },
+                  { step: 'type-check',        mark: '✓', pass: true  },
+                  { step: 'build',             mark: '✓', pass: true  },
+                  { step: 'deploy · CF Pages', mark: '✓', pass: true  },
+                  { step: 'manual steps',      mark: '0', pass: false },
+                ].map(({ step, mark, pass }) => (
                   <div key={step} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}>{step}</span>
+                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}>{step}</span>
                     <span
                       style={{
-                        width: 20,
-                        height: 20,
-                        borderRadius: '50%',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontSize: '0.625rem',
-                        fontWeight: 700,
-                        background: 'color-mix(in srgb, var(--accent-green) 15%, transparent)',
-                        color: 'var(--accent-green)',
-                        border: '1px solid color-mix(in srgb, var(--accent-green) 25%, transparent)',
+                        fontSize: '0.8125rem',
+                        fontWeight: 500,
+                        color: pass ? 'var(--accent-green)' : 'var(--text-primary)',
                         flexShrink: 0,
                         fontFamily: 'var(--font-mono)',
+                        fontVariantNumeric: 'tabular-nums',
                       }}
                     >
                       {mark}
@@ -367,20 +374,20 @@ export default function BentoGrid() {
           {/* ── Card 6: 開源 Claude Code Skills (6 cols) ── */}
           <div className="bento-col-6">
             <BentoCard delay={0.3} className="h-full">
-              <div className="flex items-center gap-2" style={{ marginBottom: 14 }}>
-                <Bot size={15} style={{ color: 'var(--accent-purple)' }} />
+              <div className="flex items-center gap-2" style={{ marginBottom: 16 }}>
+                <Bot size={16} style={CARD_ICON} />
                 <span className="path-label">agent tools</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 開源 Claude Code Skills × 4
               </h3>
-              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 18 }}>
+              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 16 }}>
                 寫給 AI agent 用的工具，四個都開源、上架 skills.sh。當初都是自己工作流程上卡住才動手寫的，現在每天都還在跑。
               </p>
               <div className="bento-rows">
                 {AGENT_SKILLS.map(({ name, desc, href }) => (
                   <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="bento-row">
-                    <span className="bento-row-name" style={{ color: 'var(--accent-purple)' }}>
+                    <span className="bento-row-name" style={{ color: 'var(--text-primary)' }}>
                       {name} ↗
                     </span>
                     <span className="bento-row-desc">{desc}</span>
@@ -401,33 +408,17 @@ export default function BentoGrid() {
           <div className="bento-col-6">
             <BentoCard delay={0.35} className="h-full">
               <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
-                <Code2 size={15} style={{ color: 'var(--accent-blue)' }} />
+                <Code2 size={16} style={CARD_ICON} />
                 <h3 className="path-label">stack</h3>
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {/* 技術名稱不是類別,不上色(見 .skill-badge 的註解) */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                 {[
-                  { label: 'Python',               color: 'var(--accent-green)'  },
-                  { label: 'TypeScript',           color: 'var(--accent-blue)'   },
-                  { label: 'C / Java',             color: 'var(--accent-teal)'   },
-                  { label: 'React 19',             color: 'var(--accent-blue)'   },
-                  { label: 'Django · SQLite',      color: 'var(--accent-teal)'   },
-                  { label: 'Docker',               color: 'var(--accent-blue)'   },
-                  { label: 'GitHub Actions',       color: 'var(--accent-purple)' },
-                  { label: 'GitLab CI',            color: 'var(--accent-orange)' },
-                  { label: 'Cloudflare',           color: 'var(--accent-orange)' },
-                  { label: 'PyTorch · TensorFlow', color: 'var(--accent-red)'    },
-                  { label: 'LLM · RAG',            color: 'var(--accent-purple)' },
-                ].map((s) => (
-                  <span
-                    key={s.label}
-                    className="skill-badge skill-badge--lg"
-                    style={{
-                      background: `color-mix(in srgb, ${s.color} 12%, transparent)`,
-                      border: `1px solid color-mix(in srgb, ${s.color} 30%, transparent)`,
-                      color: s.color,
-                    }}
-                  >
-                    {s.label}
+                  'Python', 'TypeScript', 'C / Java', 'React 19', 'Django · SQLite', 'Docker',
+                  'GitHub Actions', 'GitLab CI', 'Cloudflare', 'PyTorch · TensorFlow', 'LLM · RAG',
+                ].map((label) => (
+                  <span key={label} className="skill-badge skill-badge--lg">
+                    {label}
                   </span>
                 ))}
               </div>

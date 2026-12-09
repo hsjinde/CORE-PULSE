@@ -489,12 +489,13 @@
   color: var(--text-secondary);
 }
 
+/* 資料點的小型後設標籤。原本是 uppercase + 0.12em 寬字距 —— DESIGN.md 已退役的
+   eyebrow 寫法;改成 mono 原字形,與 path-label 同一套終端文法。 */
 .text-label {
-  font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
   color: var(--text-tertiary);
 }
 
@@ -990,24 +991,27 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 14px;
+  padding: 4px 12px;
   border-radius: var(--radius-xs); /* 儀器直角;pill 已退役(見 DESIGN.md Radius) */
+  border: 1px solid var(--border);
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  transition: filter 0.2s ease, border-color 0.2s ease;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s var(--ease-out-quint), border-color 0.2s var(--ease-out-quint);
   cursor: default;
 }
 
-/* 互動微回饋 —— badge hover 提亮(維持既有語意色，依 DESIGN.md 不上浮) */
+/* 技術標籤不是類別 —— 原本每個標籤各配一個語意色(PyTorch 還是代表錯誤的紅),
+   違反「顏色是訊號」。改成灰階髮絲線,hover 只是往前一階。 */
 .skill-badge:hover {
-  filter: brightness(1.18);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
 }
 
 /* Core Stack 卡片用的大尺寸 mono 徽章 */
 .skill-badge--lg {
-  padding: 7px 18px;
+  padding: 8px 16px;
   font-size: 0.875rem;
   font-family: var(--font-mono);
 }
@@ -1672,8 +1676,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   font-family: var(--font-mono);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--text-tertiary);
 }
 
