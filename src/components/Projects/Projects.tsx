@@ -104,26 +104,26 @@ const projects: Project[] = [
   },
 ]
 
-function PSRBlock({ label, text, accentColor }: { label: string; text: string; accentColor: string }) {
+function PSRBlock({ label, text }: { label: string; text: string }) {
   return (
     <div
       style={{
-        padding: '14px 16px',
+        padding: '16px',
         borderRadius: 'var(--radius-sm)',
         background: 'var(--quote-bg)',
         border: '1px solid var(--border)',
-        marginBottom: 10,
+        marginBottom: 8,
       }}
     >
-      {/* 路徑文法標籤(~/problem),取代已退役的 uppercase eyebrow */}
+      {/* 路徑文法標籤(~/problem),取代已退役的 uppercase eyebrow。
+          不再染專案色 —— 專案色只留在狀態點和 Demo 按鈕。 */}
       <p
         style={{
           fontSize: '0.75rem',
-          fontWeight: 600,
+          fontWeight: 500,
           fontFamily: 'var(--font-mono)',
-          color: accentColor,
-          letterSpacing: '-0.01em',
-          marginBottom: 6,
+          color: 'var(--text-tertiary)',
+          marginBottom: 8,
         }}
       >
         ~/{label}
@@ -135,18 +135,20 @@ function PSRBlock({ label, text, accentColor }: { label: string; text: string; a
   )
 }
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+function ProjectCard({ project }: { project: Project }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
   /* 行動版漸進揭露:預設只露 result,problem/solution 需展開(桌機恆展開) */
   const [psrOpen, setPsrOpen] = useState(false)
 
   return (
+    /* 卡片捲動進場只淡入、不位移(理由見 BentoGrid.tsx 的 BentoCard);
+       每張卡各自進入視口時觸發,不需要 index 錯開 */
     <m.div
       ref={ref}
-      initial={{ opacity: 0, y: 44 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      initial={{ opacity: 0 }}
+      animate={inView ? { opacity: 1 } : {}}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       style={{ marginBottom: 20 }}
     >
       <div
@@ -170,15 +172,14 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {/* ── Left: Main info ── */}
             <div>
               {/* Subtitle pill */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+                {/* 類別色的平面圓點,不加光暈(DESIGN.md:no colored glow) */}
                 <span
                   style={{
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
                     background: project.accentColor,
-                    /* accentColor 現在是 var(),不能再接 hex alpha(…80),改用 color-mix */
-                    boxShadow: `0 0 8px color-mix(in srgb, ${project.accentColor} 50%, transparent)`,
                     flexShrink: 0,
                   }}
                 />
@@ -189,8 +190,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 style={{
                   fontFamily: 'var(--font-heading)',
                   fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
-                  fontWeight: 800,
-                  letterSpacing: '-0.03em',
+                  fontWeight: 700,
+                  letterSpacing: '-0.02em',
                   color: 'var(--text-primary)',
                   marginBottom: 16,
                   lineHeight: 1.1,
@@ -199,28 +200,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 {project.title}
               </h3>
 
-              <p className="text-body" style={{ marginBottom: 28, maxWidth: 520 }}>
+              <p className="text-body" style={{ marginBottom: 24, maxWidth: 520 }}>
                 {project.description}
               </p>
 
-              {/* Tags */}
+              {/* Tags —— 技術名稱不是類別,灰階(見 .skill-badge) */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 32 }}>
                 {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="skill-badge"
-                    style={{
-                      background: `color-mix(in srgb, ${project.accentColor} 7%, transparent)`,
-                      border: `1px solid color-mix(in srgb, ${project.accentColor} 14%, transparent)`,
-                      color: project.accentColor,
-                    }}
-                  >
+                  <span key={tag} className="skill-badge">
                     {tag}
                   </span>
                 ))}
               </div>
 
-              {/* Actions */}
+              {/* Actions —— 次要按鈕灰階;專案色只留給主要的 Demo 按鈕(.btn-category) */}
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
                 {project.sourceUrl && (
                   <a
@@ -228,13 +221,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-ghost"
-                    style={{
-                      padding: '9px 20px',
-                      fontSize: '0.875rem',
-                      borderColor: `color-mix(in srgb, ${project.accentColor} 35%, transparent)`,
-                      color: project.accentColor,
-                      cursor: 'pointer',
-                    }}
+                    style={{ padding: '8px 20px', fontSize: '0.875rem', cursor: 'pointer' }}
                   >
                     <Code2 size={14} />
                     Source
@@ -247,13 +234,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn-ghost"
-                    style={{
-                      padding: '9px 20px',
-                      fontSize: '0.875rem',
-                      borderColor: `color-mix(in srgb, ${project.accentColor} 35%, transparent)`,
-                      color: project.accentColor,
-                      cursor: 'pointer',
-                    }}
+                    style={{ padding: '8px 20px', fontSize: '0.875rem', cursor: 'pointer' }}
                   >
                     <Code2 size={14} />
                     {label}
@@ -277,11 +258,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             {/* ── Right: PSR Panel ── */}
             <div className="psr-panel">
               <div className="psr-collapsible" data-open={psrOpen}>
-                <PSRBlock label="problem"  text={project.problem}  accentColor={project.accentColor} />
-                <PSRBlock label="solution" text={project.solution} accentColor={project.accentColor} />
+                <PSRBlock label="problem"  text={project.problem} />
+                <PSRBlock label="solution" text={project.solution} />
               </div>
               <div className="psr-result">
-                <PSRBlock label="result" text={project.result} accentColor={project.accentColor} />
+                <PSRBlock label="result" text={project.result} />
               </div>
               <button
                 type="button"
@@ -339,12 +320,12 @@ export default function Projects() {
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: 64 }}
+          style={{ marginBottom: 64 }}
         >
-          <p className="path-label" style={{ marginBottom: 14, justifyContent: 'center' }}>projects</p>
-          <h2 className="text-headline">Projects that matter</h2>
+          <p className="path-label" style={{ marginBottom: 16 }}>projects</p>
+          <h2 className="text-headline">Research &amp; Self-Hosted Projects</h2>
           <m.span
-            className="headline-accent"
+            className="headline-accent align-left"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
@@ -352,8 +333,8 @@ export default function Projects() {
           />
         </m.div>
 
-        {projects.map((project, i) => (
-          <ProjectCard key={project.id} project={project} index={i} />
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
 
         {/* View more CTA */}
@@ -361,7 +342,7 @@ export default function Projects() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.5 }}
-          style={{ textAlign: 'center', marginTop: 16 }}
+          style={{ marginTop: 16 }}
         >
           <a
             href="https://github.com/hsjinde"
@@ -381,7 +362,7 @@ export default function Projects() {
               borderRadius: 'var(--radius-xs)',
               background: 'var(--bg-tertiary)',
               border: '1px solid var(--border)',
-              transition: 'all 0.2s ease',
+              transition: 'color 0.2s var(--ease-out-quint), border-color 0.2s var(--ease-out-quint)',
               cursor: 'pointer',
             }}
             onMouseEnter={(e) => {

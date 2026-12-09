@@ -23,9 +23,9 @@ export default function WorkTimeline() {
           initial={{ opacity: 0, y: 28 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          style={{ textAlign: 'center', marginBottom: 56 }}
+          style={{ marginBottom: 56 }}
         >
-          <p className="path-label" style={{ marginBottom: 14, justifyContent: 'center' }}>work</p>
+          <p className="path-label" style={{ marginBottom: 16 }}>work</p>
           <h2 className="text-headline">Career Timeline</h2>
         </m.div>
 

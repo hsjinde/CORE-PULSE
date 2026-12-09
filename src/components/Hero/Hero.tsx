@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { m, useScroll, useTransform, useSpring } from 'framer-motion'
+import { m } from 'framer-motion'
 import { ArrowDown, Code2, ExternalLink, Terminal } from 'lucide-react'
 import RoleTypewriter from './RoleTypewriter'
 
@@ -11,36 +10,11 @@ const roles = [
 ] as const
 
 export default function Hero() {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  /* ── Scroll parallax ───
-     淡出距離跟著視口高走,不寫死 px。原本是固定 450px —— 那個值大概是在矮螢幕上
-     調的,在 1270px 高的螢幕只佔 35% 視口,結果內容在 hero 還佔著 65% 畫面時就
-     整個消失,底下留一大片空白背景。
-     0.15–0.75vh 讓淡出和內容自己捲出畫面的節奏同步:終點時內容底緣剛好只剩
-     數十 px 在畫面上。y 的 0.55vh 在 1270px 螢幕上等於原本的 700,行為不變,
-     只是換成會隨視口縮放。 */
-  const [vh, setVh] = useState(() =>
-    typeof window === 'undefined' ? 800 : window.innerHeight
-  )
-  useEffect(() => {
-    const onResize = () => setVh(window.innerHeight)
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
-  }, [])
-
-  /* memo 過的區間 —— 視口未變動時避免 useTransform 反覆重建 */
-  const yRange       = useMemo(() => [0, vh * 0.55], [vh])
-  const opacityRange = useMemo(() => [vh * 0.15, vh * 0.75], [vh])
-
-  const { scrollY } = useScroll()
-  const rawY  = useTransform(scrollY, yRange, [0, -130])
-  const y     = useSpring(rawY, { stiffness: 70, damping: 18 })
-  const opacity = useTransform(scrollY, opacityRange, [1, 0])
-
+  /* 原本這裡有捲動視差(useScroll + useSpring:內容上移 130px 並淡出)。
+     捲動時元素浮動屬於沒有目的的動態,而且 spring 會讓內容在停止捲動後還在晃;
+     拿掉後 Hero 跟其他區塊一樣隨頁面正常捲走。 */
   return (
     <section
-      ref={containerRef}
       id="hero"
       className="relative min-h-screen flex items-center justify-center overflow-visible noise-overlay"
     >
@@ -65,21 +39,21 @@ export default function Hero() {
       />
 
       {/* ── Main Content ────────── */}
-      <m.div
+      <div
         className="relative z-10 text-center section-container"
-        style={{ y, opacity, paddingTop: 80 }}
+        style={{ paddingTop: 80 }}
       >
         {/* Status badge */}
         <m.div
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0,  scale: 1    }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0  }}
           transition={{ delay: 0.15, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           style={{
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
             marginBottom: 40,
-            padding: '7px 16px',
+            padding: '8px 16px',
             borderRadius: 'var(--radius-xs)',
             background: 'color-mix(in srgb, var(--accent-green) 8%, transparent)',
             border: '1px solid color-mix(in srgb, var(--accent-green) 22%, transparent)',
@@ -181,9 +155,9 @@ export default function Hero() {
             </a>
           ))}
         </m.div>
-      </m.div>
+      </div>
 
-      {/* ── Scroll indicator ── */}
+      {/* ── Scroll indicator ── 靜態箭頭;原本無限上下跳動,是沒在傳達任何狀態的循環動態 */}
       <m.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
@@ -193,17 +167,12 @@ export default function Hero() {
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 6,
+          gap: 8,
           color: 'var(--text-tertiary)',
         }}
       >
-        <span style={{ fontSize: '0.75rem', letterSpacing: '-0.01em', fontFamily: 'var(--font-mono)' }}>scroll</span>
-        <m.div
-          animate={{ y: [0, 9, 0] }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <ArrowDown size={16} />
-        </m.div>
+        <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>scroll</span>
+        <ArrowDown size={16} />
       </m.div>
     </section>
   )

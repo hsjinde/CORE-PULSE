@@ -45,7 +45,7 @@ export default function About() {
               }}
             >
               我是 Ethan。白天寫資安軟體，
-              下班顧一台<em style={{ fontStyle: 'italic', color: 'var(--text-primary)' }}>自己的 VPS</em>。
+              下班顧一台自己的 VPS。
             </m.h2>
             <m.p variants={item} className="text-body" style={{ maxWidth: 480, marginBottom: 16 }}>
               本業是資安軟體開發，日常就是 CVE 研究跟防毒引擎。下班的時間大多花在自架服務上：
