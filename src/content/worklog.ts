@@ -87,8 +87,9 @@ export interface WorkLogMonth {
 export const WORKLOG: WorkLogMonth[] = [
   {
     id: '2026-12',
-    period: '11.30 – 12.06',
-    headline: '月初在 CORE PULSE 做了一輪 UI 修正，補齊無障礙結構與手機觸控目標。',
+    period: '11.30 – 12.13',
+    headline:
+      'CORE PULSE 先做一輪 UI 與無障礙修正，第二週減掉前端的重依賴、/ask 改成 Markdown 排版；TOEIC Flow 的每日文法複習上線，Bubble-Beam 攻略站換了新的深色色板。',
     items: [
       {
         project: 'core-pulse',
@@ -101,8 +102,32 @@ export const WORKLOG: WorkLogMonth[] = [
           'Bento 讀數清單改成整列可點，telemetry 的手機標頭改成直排，全站觸控目標補到 44px。看板內容統一改用全形標點，並加了一條測試擋住緊鄰中文的半形標點。',
       },
       {
+        project: 'core-pulse',
+        summary:
+          'telemetry 的波紋 shader 拿掉 three 改用原生 WebGL，framer-motion 改成 LazyMotion 按需載入，首頁的流場合併成單一背景層，頭像轉成灰階 WebP，順手清掉死碼。12/09 首頁再依 DESIGN.md 收斂裝飾色與動態。',
+      },
+      {
+        project: 'core-pulse',
+        summary:
+          '/ask 的回答改用 Markdown 排版，出錯時會顯示原因並可直接重試；後端限流改成單一原子 upsert，SSE 串流補上逾時。',
+      },
+      {
+        project: 'toeic-flow',
+        summary:
+          '每日 5 題文法 SRS 排程化，12/07 合併進主線；單字回合改成高頻字優先出題，部署流程也加上先套用 D1 migrations 的步驟。',
+      },
+      {
         project: 'bubble-beam',
-        summary: '排行榜照每週節奏例行更新四輪（11/30、12/02、12/03、12/05）。',
+        summary: '排行榜照每週節奏例行更新六輪（11/30、12/02、12/03、12/05、12/08、12/10）。',
+      },
+      {
+        project: 'bubble-beam',
+        summary:
+          '12/08 更新 Pokopia 影片頁；12/09 攻略站三頁做了一輪 polish，深色模式換上「夜潛」色板。',
+      },
+      {
+        project: 'my-note',
+        summary: '12/10 跑完每月 wiki lint 並合併，健康檢查回到每月一次的節奏。',
       },
     ],
   },
