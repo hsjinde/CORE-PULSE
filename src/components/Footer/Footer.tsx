@@ -183,20 +183,22 @@ export default function Footer() {
 
             {/* Col 3: Connect */}
             <div>
-              <p className="path-label" style={{ marginBottom: 12 }}>connect</p>
-              {CONTACTS.map(({ k, v, href, external }) => (
-                <a
-                  key={k}
-                  href={href}
-                  className="footer-kv"
-                  aria-label={k}
-                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                >
-                  <span className="k">{k}</span>
-                  {/* user-select: all —— 不用郵件客戶端的人可以整串選起來複製 */}
-                  <span className="v" style={k === 'email' ? { userSelect: 'all' } : undefined}>{v}</span>
-                </a>
-              ))}
+              <p className="path-label" style={{ marginBottom: 14 }}>connect</p>
+              <div className="footer-kv-list">
+                {CONTACTS.map(({ k, v, href, external }) => (
+                  <a
+                    key={k}
+                    href={href}
+                    className="footer-kv"
+                    aria-label={k}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <span className="k">{k}</span>
+                    {/* user-select: all —— 不用郵件客戶端的人可以整串選起來複製 */}
+                    <span className="v" style={k === 'email' ? { userSelect: 'all' } : undefined}>{v}</span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
 

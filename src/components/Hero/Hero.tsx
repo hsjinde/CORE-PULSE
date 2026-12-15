@@ -43,7 +43,7 @@ export default function Hero() {
         className="relative z-10 text-center section-container"
         style={{ paddingTop: 80 }}
       >
-        {/* Status badge */}
+        {/* Status badge — Stitch 儀器規格微徽章：不透明底＋1px 髮絲線＋綠訊號點 */}
         <m.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0  }}
@@ -52,15 +52,15 @@ export default function Hero() {
             display: 'inline-flex',
             alignItems: 'center',
             gap: 8,
-            marginBottom: 40,
-            padding: '8px 16px',
+            marginBottom: 32,
+            padding: '6px 14px',
             borderRadius: 'var(--radius-xs)',
-            background: 'color-mix(in srgb, var(--accent-green) 8%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--accent-green) 22%, transparent)',
+            background: 'var(--bg-tertiary)',
+            border: '1px solid var(--border)',
           }}
         >
           <span className="status-dot" />
-          <span style={{ fontSize: '0.8125rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-green)', fontWeight: 500 }}>
+          <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)', fontWeight: 500 }}>
             available for opportunities
           </span>
         </m.div>
@@ -80,21 +80,26 @@ export default function Hero() {
           security software &amp; self-hosted systems.
         </m.h1>
 
-        {/* Typewriter */}
+        {/* Typewriter — 加上 ~/role > 終端前綴，與全站路徑文法一致 */}
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 0.5 }}
-          className="text-title"
           style={{
-            color: 'var(--text-tertiary)',
-            minHeight: '2.4rem',
-            marginBottom: 32,
-            fontFamily: 'var(--font-body)',
+            display: 'inline-flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 8,
+            color: 'var(--text-secondary)',
+            minHeight: '2rem',
+            marginBottom: 28,
+            fontFamily: 'var(--font-mono)',
+            fontSize: 'clamp(0.875rem, 1.8vw, 1.0625rem)',
             fontWeight: 400,
             letterSpacing: '-0.01em',
           }}
         >
+          <span aria-hidden="true" style={{ color: 'var(--text-tertiary)' }}>~/role &gt;</span>
           <RoleTypewriter roles={roles} />
         </m.div>
 
@@ -132,7 +137,7 @@ export default function Hero() {
           </a>
         </m.div>
 
-        {/* Social row */}
+        {/* Social row — Stitch 終端斜線分隔風格 */}
         <m.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -140,19 +145,25 @@ export default function Hero() {
           className="hero-social-row"
         >
           {[
-            { icon: Code2,        label: 'GitHub',   href: 'https://github.com/hsjinde' },
-            { icon: ExternalLink, label: 'LinkedIn', href: 'https://www.linkedin.com/in/%E6%99%89%E5%BE%B7-%E6%9E%97-99421a237/' },
-          ].map(({ icon: Icon, label, href }) => (
-            <a
-              key={label}
-              href={href}
-              target={href.startsWith('http') ? '_blank' : undefined}
-              rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              className="hero-social-link"
-            >
-              <Icon size={14} />
-              {label}
-            </a>
+            { icon: Code2,        label: 'github ↗',   href: 'https://github.com/hsjinde' },
+            { icon: ExternalLink, label: 'linkedin ↗', href: 'https://www.linkedin.com/in/%E6%99%89%E5%BE%B7-%E6%9E%97-99421a237/' },
+          ].map(({ icon: Icon, label, href }, idx) => (
+            <div key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 20 }}>
+              {idx > 0 && (
+                <span aria-hidden="true" style={{ color: 'var(--border-hover)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
+                  /
+                </span>
+              )}
+              <a
+                href={href}
+                target={href.startsWith('http') ? '_blank' : undefined}
+                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                className="hero-social-link"
+              >
+                <Icon size={13} />
+                {label}
+              </a>
+            </div>
           ))}
         </m.div>
       </div>
@@ -162,17 +173,18 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.6, duration: 0.5 }}
-        className="hero-scroll-hint absolute bottom-10 left-1/2 -translate-x-1/2"
+        className="hero-scroll-hint absolute bottom-8 left-1/2 -translate-x-1/2"
         style={{
           display: 'flex',
-          flexDirection: 'column',
           alignItems: 'center',
-          gap: 8,
+          gap: 6,
           color: 'var(--text-tertiary)',
+          fontSize: '0.75rem',
+          fontFamily: 'var(--font-mono)',
         }}
       >
-        <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)' }}>scroll</span>
-        <ArrowDown size={16} />
+        <span>scroll</span>
+        <ArrowDown size={13} />
       </m.div>
     </section>
   )
