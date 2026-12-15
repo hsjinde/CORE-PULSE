@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* 設計稿快照不是網站原始碼 —— 不排除的話 Tailwind 會掃到裡面的 HTML,
+   把用不到的 utility 打包進正式 CSS。 */
+@source not "../.stitch";
 
 /* ─── Tailwind v4 Custom Theme & Utilities for Telemetry ───────
    底盤純灰階(chroma 0),只有訊號通道與狀態允許發色。
@@ -833,6 +836,10 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   transform: scale(0.97);
 }
 
+.footer-kv-list {
+  border-top: 1px solid var(--nav-border);
+}
+
 /* 聯絡方式的 key-value 列 —— 取代原本 38px 的圓鈕。
    圓鈕是 border-radius: 50%,直接牴觸 DESIGN.md 的「No pill shapes anywhere」
    與 14px 圓角上限;而且純圖示看不到帳號,這裡把 handle 直接攤開。
@@ -877,13 +884,13 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
 
 /* Hero 社群連結 —— 與 footer 導覽同型的純文字連結 */
 .hero-social-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   color: var(--text-tertiary);
   text-decoration: none;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
@@ -1032,6 +1039,14 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
 .bento-col-6  { grid-column: span 6; }
 .bento-col-8  { grid-column: span 8; }
 
+.bento-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
 .bento-metrics-row {
   display: flex;
   gap: 32px;
@@ -1101,14 +1116,18 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   gap: 16px;
   height: 46px;
   padding: 0 20px;
+  container-type: inline-size;
   background: var(--bg-tertiary);
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono);
 }
 
 .project-term-path {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: var(--text-tertiary);
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -1116,13 +1135,30 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   text-overflow: ellipsis;
 }
 
-.project-term-caret {
-  color: var(--text-primary);
-  margin-right: 5px;
+.project-term-glyph {
+  color: var(--text-secondary);
+  flex-shrink: 0;
 }
 
-.project-term-slug {
+.project-term-sep {
+  color: var(--border-hover);
+  flex-shrink: 0;
+}
+
+.project-term-name {
   color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 以標頭自己的寬度判斷,不看視窗 —— 820px 的雙欄卡比 600px 的單欄卡還窄。
+   先收 ~/projects/ 前綴,再收編號符號,專案名最後才截斷。 */
+@container (max-width: 480px) {
+  .project-term-root { display: none; }
+}
+@container (max-width: 400px) {
+  .project-term-glyph,
+  .project-term-sep { display: none; }
 }
 
 .project-term-status {
@@ -1134,31 +1170,47 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   color: var(--text-secondary);
 }
 
-/* ── PSR 行動版漸進揭露:預設只露 result,problem/solution 摺疊 ── */
-.psr-toggle { display: none; }
+/* ── PSR 漸進揭露:result 恆顯示,點擊 ❯ 展開 ~/problem · ~/solution ── */
+.psr-panel {
+  display: flex;
+  flex-direction: column;
+}
 
-@media (max-width: 768px) {
-  .psr-panel { display: flex; flex-direction: column; }
-  .psr-result { order: 1; }
-  .psr-toggle {
-    order: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    padding: 11px 16px;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-  .psr-toggle:hover { border-color: var(--border-hover); color: var(--text-primary); }
-  .psr-collapsible { order: 3; }
-  .psr-collapsible[data-open='false'] { display: none; }
+.psr-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--nav-border);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s var(--ease-out-quint);
+}
+
+.psr-toggle:hover { color: var(--text-primary); }
+
+.psr-caret {
+  display: inline-block;
+  color: var(--text-primary);
+  transition: transform 0.2s var(--ease-out-quint);
+}
+
+.psr-caret[data-open='true'] {
+  transform: rotate(90deg);
+}
+
+.psr-collapsible {
+  padding-top: 8px;
+}
+
+.psr-collapsible[data-open='false'] {
+  display: none;
 }
 
 /* 行動版隱藏 hero scroll 提示(與 social row 間距不足且資訊冗餘)。
@@ -1174,15 +1226,52 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   flex-shrink: 0;
 }
 
-/* ─── Project Card Grid ──────────────────────────────────────── */
-.project-card-inner {
-  padding: 40px 44px;
-}
-.project-card-grid {
+/* ─── Project Card Grid (Stitch 2+2+1 雙欄儀器卡網格) ────────── */
+.projects-bento-grid {
   display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 40px;
-  align-items: flex-start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* 全部收合時同列等高;有卡片展開就改回各自的高度,否則隔壁卡會被一起撐高、
+   中間空出一大塊。 */
+.projects-bento-grid:has(.psr-collapsible[data-open='true']) {
+  align-items: start;
+}
+
+.project-card-wrap {
+  min-width: 0;
+}
+
+.project-card-wrap--wide {
+  grid-column: 1 / -1;
+}
+
+.project-card-surface {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 22px 24px;
+}
+
+.project-card-body {
+  flex: 1;
+}
+
+.project-card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  margin-top: 8px;
+  border-top: 1px solid var(--nav-border);
 }
 
 /* ─── Hero Layout ────────────────────────────────────────────── */
@@ -1198,163 +1287,170 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 20px;
 }
 
 /* ─── About Split ─────────────────────────────────────────────── */
 .about-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  align-items: center;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 48px;
+  align-items: start;
 }
 
 .about-portrait {
-  aspect-ratio: 1;
-  width: 86%;
+  width: 100%;
+  max-width: 340px;
   margin-left: auto;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
+  padding: 6px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border);
   position: relative;
-  background: var(--glass-2);
+  background: var(--bg-tertiary);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.about-portrait-mark {
-  font-family: var(--font-mono);
-  font-size: clamp(4rem, 10vw, 7rem);
-  font-weight: 700;
-  color: var(--text-tertiary);
-  letter-spacing: -0.02em;
+.about-portrait-frame {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: var(--glass-2);
 }
 
 .about-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   /* 灰階 + contrast(1.05) 已預先烘進 portrait.webp,不再用 CSS filter */
 }
 
-.about-portrait-caption {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
+.about-portrait-meta {
+  padding: 4px 6px 2px;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   color: var(--text-tertiary);
-  opacity: 0.7;
 }
 
-/* ─── Work Timeline ────────────────────────────────────────────── */
+/* ─── Work Timeline (Stitch 全寬髮絲表格時間軸) ─────────────────── */
 .timeline {
   position: relative;
-  max-width: 660px;
-  margin: 0 auto;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 58px;
-  top: 6px;
-  bottom: 56px;
-  width: 1px;
-  background: var(--border);
+  border-top: 1px solid var(--border);
 }
 
 .timeline-job {
-  display: flex;
-  gap: 26px;
-  position: relative;
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.25s var(--ease-out-quint);
+}
+
+.timeline-job:hover {
+  border-bottom-color: var(--border-hover);
 }
 
 .timeline-year {
-  width: 50px;
-  flex-shrink: 0;
-  text-align: right;
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 8px;
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 700;
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--text-primary);
-  padding-top: 4px;
+  padding-top: 3px;
 }
 
-.timeline-year::after {
-  content: '';
-  position: absolute;
-  left: 55px;
-  top: 7px;
-  width: 7px;
-  height: 7px;
+.timeline-dot {
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: var(--bg-primary);
-  border: 1px solid var(--border-active);
+  background: var(--border-hover);
+  flex-shrink: 0;
+}
+
+.timeline-dot[data-current='true'] {
+  background: var(--accent-green);
 }
 
 .timeline-body {
-  flex: 1;
-  padding-bottom: 26px;
-  border-bottom: 1px solid var(--border);
-  transition: border-color 0.3s ease;
+  min-width: 0;
 }
 
-.timeline-job:hover .timeline-body {
-  border-color: var(--border-hover);
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 6px;
 }
 
 .timeline-body h3 {
-  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 4px;
 }
 
 .timeline-dur {
-  font-size: 0.6875rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--text-tertiary);
-  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
 }
 
 .timeline-role {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.65;
   color: var(--text-secondary);
 }
 
 .timeline-total {
-  text-align: right;
-  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
 }
 
 .timeline-total .k {
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  color: var(--text-secondary);
-  display: block;
-  margin-bottom: 4px;
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
 }
 
 .timeline-total .v {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ─── Responsive — About / Timeline ──────────────────────────── */
 @media (max-width: 900px) {
-  .about-grid { grid-template-columns: 1fr; gap: 36px; }
-  .about-portrait { width: 60%; margin: 0 auto; }
+  .about-grid { grid-template-columns: 1fr; gap: 32px; }
+  .about-portrait { max-width: 320px; margin: 0 auto; }
 }
 
 @media (max-width: 640px) {
-  .timeline::before { left: 40px; }
-  .timeline-year { width: 32px; font-size: 0.625rem; }
-  .timeline-year::after { left: 37px; }
-  .timeline-job { gap: 16px; }
+  .timeline-job {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 20px 0;
+  }
 }
 
 /* ─── Footer Grid ────────────────────────────────────────────── */
@@ -1388,11 +1484,6 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   .bento-col-5,
   .bento-col-6,
   .bento-col-8 { grid-column: span 6; }
-
-  .project-card-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -1443,13 +1534,13 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
     font-size: 0.75rem;
   }
 
-  .project-card-grid {
+  .projects-bento-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 14px;
   }
 
   .project-card-inner {
-    padding: 24px 20px;
+    padding: 20px 18px;
   }
 
   .footer-grid {
@@ -1462,41 +1553,46 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 }
 
 /* ─── Work Log — 分欄看板(欄 = 月份)───────────────────────────
-   欄與欄之間靠一條髮絲規線分隔,不是留白。卡片是近黑底 + 髮絲邊框 +
-   左緣 2px 通道色條 —— 色彩只出現在那條與專案名上,其餘全是灰階。 */
+   每欄是一塊獨立的髮絲框線面板(--bg-primary),欄與欄之間靠 gap 分開。
+   卡片是 --glass-2 底 + 髮絲邊框 + 左緣 2px 通道色條 —— 色彩只出現在那條
+   與色點上,其餘全是灰階。 */
 .worklog-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 8px;
   margin-bottom: 0;
   padding: 0;
   list-style: none;
 }
 
-/* 圖例項目同時是篩選鈕 —— 是 <button>,所以要先把瀏覽器的按鈕外觀清掉。
-   選中的狀態不靠顏色(顏色已經被專案識別佔走了),靠文字轉亮 + 下方一條線。 */
+/* 圖例項目同時是篩選鈕 —— Stitch 儀器方框篩選晶片。
+   選中的狀態不靠專案色(顏色已經被專案識別佔走了),靠 signature 邊框與底色對比。 */
 .worklog-legend-item {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  /* 垂直 padding 撐到 30px 高 —— WCAG 2.2 的 2.5.8 最低是 24×24,
-     3px padding 量出來只有 25px,太貼線 */
-  padding: 7px 0;
-  background: none;
-  border: none;
-  border-bottom: 1px solid transparent;
+  padding: 6px 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--text-tertiary);
   cursor: pointer;
-  transition: color 0.2s var(--ease-out-quint), border-color 0.2s var(--ease-out-quint);
+  transition: color 0.2s var(--ease-out-quint),
+              border-color 0.2s var(--ease-out-quint),
+              background 0.2s var(--ease-out-quint);
 }
 
-.worklog-legend-item:hover { color: var(--text-secondary); }
+.worklog-legend-item:hover {
+  color: var(--text-secondary);
+  border-color: var(--border-hover);
+}
 
 .worklog-legend-item[aria-pressed='true'] {
   color: var(--text-primary);
-  border-bottom-color: var(--border-hover);
+  background: var(--bg-tertiary);
+  border-color: var(--accent-signature);
 }
 
 /* 篩選狀態列。沒有篩選時是空的 <p> —— 保留它而不是拿掉,是為了 aria-live
@@ -1552,8 +1648,9 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 .worklog-board {
   display: grid;
   grid-template-columns: repeat(var(--worklog-columns, 3), minmax(0, 1fr));
+  gap: 16px;
   /* 上方留白由這裡給 —— 圖例與篩選狀態列之間要貼著,狀態列與看板才拉開 */
-  margin: 28px 0 0;
+  margin: 24px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1562,16 +1659,10 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 0 20px;
-}
-
-/* 看板外緣切齊上方標題/導言/圖例,內部溝槽維持 padding */
-.worklog-column:first-child { padding-left: 0; }
-.worklog-column:last-child { padding-right: 0; }
-
-/* 第一欄不畫左線,規線只出現在欄與欄「之間」 */
-.worklog-column + .worklog-column {
-  border-left: 1px solid var(--border);
+  padding: 18px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
 .worklog-column-head {
@@ -1594,7 +1685,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 
 .worklog-card {
   padding: 12px 14px;
-  background: var(--bg-primary);
+  background: var(--glass-2);
   border: 1px solid var(--border);
   /* --project-color 由 EntryCard 的 inline style 給;沒給的話退回髮絲線色而不是消失 */
   border-left: 2px solid var(--project-color, var(--border));
@@ -1747,18 +1838,13 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 @media (max-width: 768px) {
   /* 看板上限是三個月,堆疊後的總高度可控 —— 不做橫向捲動,
      省掉鍵盤可及性與捲動提示那一整套。 */
-  .worklog-board { grid-template-columns: minmax(0, 1fr); }
-
-  .worklog-column {
-    padding: 0;
+  .worklog-board {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 
-  /* 欄的分隔線從直線改成橫線 */
-  .worklog-column + .worklog-column {
-    border-left: none;
-    border-top: 1px solid var(--border);
-    padding-top: 28px;
-    margin-top: 28px;
+  .worklog-column {
+    padding: 16px;
   }
 
   .worklog-archive-summary {
@@ -1868,8 +1954,8 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   }
 
   .hero-social-link {
-    padding: 12px 0;
-    margin: -12px 0;
+    padding: 13px 0; /* 18px 行高 + 26 = 44 */
+    margin: -13px 0;
   }
 
   /* 平板等寬螢幕＋觸控時,說明不換行、整列只剩一行高——補到 44px */
@@ -1885,9 +1971,8 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   /* security 卡右下的 /telemetry 入口,py-2 + 11px 字只有 35px */
   .bento-scope-link { min-height: 44px; }
 
-  /* 看板圖例(兼篩選鈕)原本 33px。拉到 44px 的同時把列間距收成 0——
-     手機上圖例換成三列,總高只多約 9px,而不是每列多 11px。 */
-  .worklog-legend { row-gap: 0; }
+  /* 看板圖例篩選晶片在觸控裝置上補齊 44px 高度 */
+  .worklog-legend { gap: 8px; }
   .worklog-legend-item { min-height: 44px; }
 
   /* 導覽連結在觸控裝置上補齊 44px 觸控高度（Navbar 高度 64px，不會撐破版面） */

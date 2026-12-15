@@ -64,12 +64,6 @@ export default function RoleTypewriter({ roles }: RoleTypewriterProps) {
   return (
     <>
       <span aria-hidden="true">
-        <span
-          className="hidden md:inline"
-          style={{ color: 'var(--text-tertiary)', fontFamily: 'var(--font-mono)', fontSize: '0.9em' }}
-        >
-          {'// '}
-        </span>
         <span style={{ color: 'var(--text-secondary)' }}>{visibleText}</span>
         {!reduced && (
           <span

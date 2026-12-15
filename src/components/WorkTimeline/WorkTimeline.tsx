@@ -38,10 +38,19 @@ export default function WorkTimeline() {
               transition={{ duration: 0.5, delay: i * 0.08 }}
               className="timeline-job"
             >
-              <div className="timeline-year">{job.year}</div>
+              <div className="timeline-year">
+                <span
+                  aria-hidden="true"
+                  className="timeline-dot"
+                  data-current={i === 0 ? 'true' : 'false'}
+                />
+                <span>{job.year}</span>
+              </div>
               <div className="timeline-body">
-                <h3>{job.company}</h3>
-                <p className="timeline-dur">{job.duration}</p>
+                <div className="timeline-head">
+                  <h3>{job.company}</h3>
+                  <p className="timeline-dur">{job.duration}</p>
+                </div>
                 <p className="timeline-role">{job.role}</p>
               </div>
             </m.div>

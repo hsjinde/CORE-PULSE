@@ -4,6 +4,8 @@ import { ExternalLink, Code2, ArrowUpRight } from 'lucide-react'
 
 interface Project {
   id: string
+  glyph: string
+  indexLabel: string
   title: string
   subtitle: string
   description: string
@@ -23,6 +25,8 @@ interface Project {
 const projects: Project[] = [
   {
     id: 'rnn-sparql-paper',
+    glyph: '[◇]',
+    indexLabel: '01',
     title: 'RNN × SPARQL 研究',
     subtitle: "Master's Thesis · IEEE Access 2023",
     description: '碩論的題目，跟指導教授一起投上 IEEE Access（Vol. 11, pp. 92209–92224, DOI: 10.1109/ACCESS.2023.3308691）。做的是把一句自然語言問題自動翻成 SPARQL，讓不會寫查詢語法的人也問得動 DBpedia 知識圖譜。訓練跟查詢兩個階段的程式碼都放在 GitHub 上。',
@@ -42,6 +46,8 @@ const projects: Project[] = [
   },
   {
     id: 'mail-server',
+    glyph: '[▣]',
+    indexLabel: '02',
     title: 'Self-Hosted Mail Stack',
     subtitle: 'Postfix · Dovecot · Django',
     description: '在自己的 VPS 上用 Docker 架了一整套郵件系統：Postfix 負責收發、Dovecot 負責收件、OpenDKIM 簽章，外面再包一層 Django 管理介面跟 nginx / certbot 自動憑證。你現在寄一封信到 ethan@19980803.xyz，就會進到這套系統裡，那是我每天在用的信箱。',
@@ -58,6 +64,8 @@ const projects: Project[] = [
   },
   {
     id: 'my-note-web',
+    glyph: '[▤]',
+    indexLabel: '03',
     title: 'my-note-web',
     subtitle: 'Obsidian × Cloudflare Workers',
     description: '把我的 Obsidian 筆記庫變成公開網站：GitHub webhook 增量同步、KV 索引、在網頁上改完自動 commit 回 repo，另外掛了一個拿筆記當知識庫的 AI 問答。整站是單一 Cloudflare Worker（Hono），React SPA 跟 API 都從它出去。',
@@ -74,6 +82,8 @@ const projects: Project[] = [
   },
   {
     id: 'osaka-web',
+    glyph: '[◈]',
+    indexLabel: '04',
     title: 'Osaka-web',
     subtitle: 'Obsidian × Zod × D1',
     description: '和風紙質風格的大阪旅遊儀表板：行程、景點、美食全寫在 Obsidian 筆記裡，build 時經 Zod 驗證轉成型別安全的資料；收藏與待辦放 Cloudflare D1 跨裝置同步。這趟去大阪就是拿它導航的。',
@@ -90,6 +100,8 @@ const projects: Project[] = [
   },
   {
     id: 'core-pulse',
+    glyph: '[◎]',
+    indexLabel: '05',
     title: 'CORE PULSE',
     subtitle: 'Portfolio · Edge Serverless',
     description: '你正在看的這個網站。前端 React 19 + TypeScript，後端是 Cloudflare Pages Functions，/ask 那頁接的是我自己架在 VPS 上的 LLM proxy。從前端、邊緣函式到部署管線都自己蓋，所以壞掉的時候也只能自己修。',
@@ -135,10 +147,10 @@ function PSRBlock({ label, text }: { label: string; text: string }) {
   )
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, flagship = false }: { project: Project; flagship?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  /* 行動版漸進揭露:預設只露 result,problem/solution 需展開(桌機恆展開) */
+  /* 漸進揭露:result 恆顯示(成果不該要多點一下才看得到),problem/solution 點擊 ❯ 才展開 */
   const [psrOpen, setPsrOpen] = useState(false)
 
   return (
@@ -149,17 +161,21 @@ function ProjectCard({ project }: { project: Project }) {
       initial={{ opacity: 0 }}
       animate={inView ? { opacity: 1 } : {}}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      style={{ marginBottom: 20 }}
+      className={flagship ? 'project-card-wrap project-card-wrap--wide' : 'project-card-wrap'}
     >
       <div
-        className="glass-card"
+        className="glass-card project-card-surface"
         style={{ overflow: 'hidden', position: 'relative' }}
       >
-        {/* Terminal command header — grayscale chrome. The category colour appears
-            only as the single status dot (colour = signal, never decoration). */}
+        {/* Terminal command header — Stitch 編號幾何儀器條 + 語意狀態點 */}
         <div className="project-term-header">
           <span className="project-term-path">
-            <span className="project-term-caret">❯</span>~/projects/<span className="project-term-slug">{project.slug}</span>
+            <span className="project-term-glyph">{project.glyph} {project.indexLabel}</span>
+            <span aria-hidden="true" className="project-term-sep">//</span>
+            {/* 前綴與 slug 分開:卡片窄的時候先收前綴,專案名留到最後(見 .project-term-header) */}
+            <span className="project-term-name">
+              <span className="project-term-root">~/projects/</span>{project.slug}
+            </span>
           </span>
           <span className="project-term-status">
             <span className="project-term-dot" style={{ background: project.accentColor }} />
@@ -168,111 +184,106 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
 
         <div className="project-card-inner">
-          <div className="project-card-grid">
-            {/* ── Left: Main info ── */}
-            <div>
-              {/* Subtitle pill */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
-                {/* 類別色的平面圓點,不加光暈(DESIGN.md:no colored glow) */}
-                <span
-                  style={{
-                    width: 8,
-                    height: 8,
-                    borderRadius: '50%',
-                    background: project.accentColor,
-                    flexShrink: 0,
-                  }}
-                />
-                <span className="text-label">{project.subtitle}</span>
-              </div>
-
-              <h3
+          <div className="project-card-body">
+            {/* Subtitle */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 10 }}>
+              <span
                 style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
-                  fontWeight: 700,
-                  letterSpacing: '-0.02em',
-                  color: 'var(--text-primary)',
-                  marginBottom: 16,
-                  lineHeight: 1.1,
+                  width: 6,
+                  height: 6,
+                  borderRadius: '50%',
+                  background: project.accentColor,
+                  flexShrink: 0,
                 }}
-              >
-                {project.title}
-              </h3>
-
-              <p className="text-body" style={{ marginBottom: 24, maxWidth: 520 }}>
-                {project.description}
-              </p>
-
-              {/* Tags —— 技術名稱不是類別,灰階(見 .skill-badge) */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 32 }}>
-                {project.tags.map((tag) => (
-                  <span key={tag} className="skill-badge">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              {/* Actions —— 次要按鈕灰階;專案色只留給主要的 Demo 按鈕(.btn-category) */}
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                {project.sourceUrl && (
-                  <a
-                    href={project.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-ghost"
-                    style={{ padding: '8px 20px', fontSize: '0.875rem', cursor: 'pointer' }}
-                  >
-                    <Code2 size={14} />
-                    Source
-                  </a>
-                )}
-                {project.sourceUrls?.map(({ label, url }) => (
-                  <a
-                    key={url}
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-ghost"
-                    style={{ padding: '8px 20px', fontSize: '0.875rem', cursor: 'pointer' }}
-                  >
-                    <Code2 size={14} />
-                    {label}
-                  </a>
-                ))}
-                {project.demoUrl && (
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-category"
-                    style={{ background: project.accentColor }}
-                  >
-                    <ExternalLink size={14} />
-                    {project.demoLabel || 'Live Demo'}
-                  </a>
-                )}
-              </div>
+              />
+              <span className="text-label">{project.subtitle}</span>
             </div>
 
-            {/* ── Right: PSR Panel ── */}
+            <h3
+              style={{
+                fontFamily: 'var(--font-heading)',
+                fontSize: flagship ? 'clamp(1.5rem, 2.5vw, 1.875rem)' : 'clamp(1.25rem, 2vw, 1.5rem)',
+                fontWeight: 700,
+                letterSpacing: '-0.02em',
+                color: 'var(--text-primary)',
+                marginBottom: 12,
+                lineHeight: 1.2,
+              }}
+            >
+              {project.title}
+            </h3>
+
+            <p className="text-body" style={{ fontSize: '0.875rem', marginBottom: 18, maxWidth: flagship ? 760 : undefined }}>
+              {project.description}
+            </p>
+
+            {/* Tags —— 技術名稱不是類別,灰階(見 .skill-badge) */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 18 }}>
+              {project.tags.map((tag) => (
+                <span key={tag} className="skill-badge">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {/* ── Result + ❯ problem / solution 抽屜 ── */}
             <div className="psr-panel">
-              <div className="psr-collapsible" data-open={psrOpen}>
-                <PSRBlock label="problem"  text={project.problem} />
-                <PSRBlock label="solution" text={project.solution} />
-              </div>
-              <div className="psr-result">
-                <PSRBlock label="result" text={project.result} />
-              </div>
+              <PSRBlock label="result" text={project.result} />
               <button
                 type="button"
                 className="psr-toggle"
                 aria-expanded={psrOpen}
                 onClick={() => setPsrOpen((v) => !v)}
               >
-                ❯ {psrOpen ? 'fold' : 'cat'} problem solution
+                <span aria-hidden="true" className="psr-caret" data-open={psrOpen}>❯</span>
+                <span>{psrOpen ? 'fold' : 'inspect'} ~/problem · ~/solution</span>
               </button>
+              <div className="psr-collapsible" data-open={psrOpen}>
+                <PSRBlock label="problem"  text={project.problem} />
+                <PSRBlock label="solution" text={project.solution} />
+              </div>
             </div>
+          </div>
+
+          {/* Actions —— 次要按鈕灰階;專案色只留給主要的 Demo 按鈕(.btn-category) */}
+          <div className="project-card-actions">
+            {project.sourceUrl && (
+              <a
+                href={project.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+                style={{ padding: '8px 16px', fontSize: '0.8125rem', cursor: 'pointer' }}
+              >
+                <Code2 size={14} />
+                Source
+              </a>
+            )}
+            {project.sourceUrls?.map(({ label, url }) => (
+              <a
+                key={url}
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-ghost"
+                style={{ padding: '8px 16px', fontSize: '0.8125rem', cursor: 'pointer' }}
+              >
+                <Code2 size={14} />
+                {label}
+              </a>
+            ))}
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-category"
+                style={{ background: project.accentColor, padding: '8px 16px', fontSize: '0.8125rem' }}
+              >
+                <ExternalLink size={14} />
+                {project.demoLabel || 'Live Demo'}
+              </a>
+            )}
           </div>
         </div>
       </div>
@@ -333,9 +344,15 @@ export default function Projects() {
           />
         </m.div>
 
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
-        ))}
+        <div className="projects-bento-grid">
+          {projects.map((project, idx) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              flagship={idx === projects.length - 1 && projects.length % 2 === 1}
+            />
+          ))}
+        </div>
 
         {/* View more CTA */}
         <m.div

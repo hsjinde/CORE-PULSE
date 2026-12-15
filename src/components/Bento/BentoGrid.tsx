@@ -69,6 +69,12 @@ const AGENT_SKILLS: { name: string; desc: string; href: string }[] = [
   { name: 'server-security-audit', desc: 'Docker 伺服器可重複執行的唯讀安全巡檢', href: 'https://github.com/hsjinde/server-security-audit-skills' },
 ]
 
+/* ─── Core Stack ─────────────────────────────────────────────── */
+const STACK = [
+  'Python', 'TypeScript', 'C / Java', 'React 19', 'Django · SQLite', 'Docker',
+  'GitHub Actions', 'GitLab CI', 'Cloudflare', 'PyTorch · TensorFlow', 'LLM · RAG',
+]
+
 /* ─── Main Component ─────────────────────────────────────────── */
 export default function BentoGrid() {
   const titleRef = useRef<HTMLDivElement>(null)
@@ -134,9 +140,12 @@ export default function BentoGrid() {
           {/* ── Card 2: Self-Hosted Infrastructure — 主角 (8 cols) ── */}
           <div className="bento-col-8">
             <BentoCard delay={0.1} className="h-full">
-              <div className="flex items-center gap-2" style={{ marginBottom: 16 }}>
-                <Server size={16} style={CARD_ICON} />
-                <span className="path-label">self-hosted</span>
+              <div className="bento-card-head">
+                <div className="flex items-center gap-2">
+                  <Server size={16} style={CARD_ICON} />
+                  <span className="path-label">self-hosted</span>
+                </div>
+                <span className="text-label">{SERVICES.length} services</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 一台 VPS＋Cloudflare 邊緣
@@ -199,9 +208,12 @@ export default function BentoGrid() {
           {/* ── Card 3: Research — IEEE Access (5 cols) ── */}
           <div className="bento-col-5">
             <BentoCard delay={0.15} className="h-full" style={{ minHeight: 210 }}>
-              <div className="flex items-center gap-2" style={{ marginBottom: 16 }}>
-                <Cpu size={16} style={CARD_ICON} />
-                <span className="path-label">research</span>
+              <div className="bento-card-head">
+                <div className="flex items-center gap-2">
+                  <Cpu size={16} style={CARD_ICON} />
+                  <span className="path-label">research</span>
+                </div>
+                <span className="text-label">IEEE Access · 2023</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 IEEE Access 2023 · RNN × SPARQL
@@ -339,9 +351,12 @@ export default function BentoGrid() {
           {/* ── Card 5: CI/CD — 真實 pipeline (3 cols) ── */}
           <div className="bento-col-3">
             <BentoCard delay={0.25} className="h-full">
-              <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
-                <GitBranch size={16} style={CARD_ICON} />
-                <h3 className="path-label">ci-cd</h3>
+              <div className="bento-card-head" style={{ marginBottom: 20 }}>
+                <div className="flex items-center gap-2">
+                  <GitBranch size={16} style={CARD_ICON} />
+                  <h3 className="path-label">ci-cd</h3>
+                </div>
+                <span className="text-label">auto</span>
               </div>
               {/* ✓ 是「通過」,綠色有意義所以留著;拿掉的是圓形色塊(50% 圓角已退役)。
                   manual steps 的 0 是數量不是狀態,用主文字色。 */}
@@ -376,9 +391,12 @@ export default function BentoGrid() {
           {/* ── Card 6: 開源 Claude Code Skills (6 cols) ── */}
           <div className="bento-col-6">
             <BentoCard delay={0.3} className="h-full">
-              <div className="flex items-center gap-2" style={{ marginBottom: 16 }}>
-                <Bot size={16} style={CARD_ICON} />
-                <span className="path-label">agent tools</span>
+              <div className="bento-card-head">
+                <div className="flex items-center gap-2">
+                  <Bot size={16} style={CARD_ICON} />
+                  <span className="path-label">agent tools</span>
+                </div>
+                <span className="text-label">{AGENT_SKILLS.length} modules</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 開源 Claude Code Skills × 4
@@ -409,16 +427,16 @@ export default function BentoGrid() {
           {/* ── Card 7: Core Stack (6 cols) ── */}
           <div className="bento-col-6">
             <BentoCard delay={0.35} className="h-full">
-              <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
-                <Code2 size={16} style={CARD_ICON} />
-                <h3 className="path-label">stack</h3>
+              <div className="bento-card-head" style={{ marginBottom: 20 }}>
+                <div className="flex items-center gap-2">
+                  <Code2 size={16} style={CARD_ICON} />
+                  <h3 className="path-label">stack</h3>
+                </div>
+                <span className="text-label">{STACK.length} entries</span>
               </div>
               {/* 技術名稱不是類別,不上色(見 .skill-badge 的註解) */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {[
-                  'Python', 'TypeScript', 'C / Java', 'React 19', 'Django · SQLite', 'Docker',
-                  'GitHub Actions', 'GitLab CI', 'Cloudflare', 'PyTorch · TensorFlow', 'LLM · RAG',
-                ].map((label) => (
+                {STACK.map((label) => (
                   <span key={label} className="skill-badge skill-badge--lg">
                     {label}
                   </span>

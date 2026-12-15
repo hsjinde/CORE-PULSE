@@ -223,9 +223,10 @@ export default function Navbar() {
         {/* ── GitHub CTA + 主題切換 ─────────────────── */}
         <div className="hidden md:flex" style={{ alignItems: 'center', gap: 12 }}>
           <ThemeToggle />
-          <a href="https://github.com/hsjinde" target="_blank" rel="noopener noreferrer" className="btn-outline">
+          <a href="https://github.com/hsjinde" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ padding: '9px 14px' }}>
             <Code2 size={14} />
             github
+            <span aria-hidden="true" style={{ color: 'var(--text-tertiary)' }}>↗</span>
           </a>
         </div>
 

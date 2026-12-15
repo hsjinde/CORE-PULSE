@@ -1,0 +1,76 @@
+{
+  "projectId": "1923348853068419270",
+  "projectName": "projects/1923348853068419270",
+  "title": "CORE PULSE",
+  "stitchUrl": "https://stitch.withgoogle.com/projects/1923348853068419270",
+  "designSystem": {
+    "assetId": "71721ee60c2e47478faf114a36f3c43f",
+    "name": "assets/71721ee60c2e47478faf114a36f3c43f",
+    "displayName": "Terminal Editorial",
+    "sourceDocumentScreenId": "10881795753128964105",
+    "colorMode": "DARK",
+    "headlineFont": "SPACE_GROTESK",
+    "bodyFont": "INTER",
+    "labelFont": "JETBRAINS_MONO",
+    "roundness": "ROUND_FOUR",
+    "designMdPath": ".stitch/DESIGN.md"
+  },
+  "prompts": {
+    "homeDesktop": ".stitch/prompts/home-desktop.md",
+    "homeMobile": ".stitch/prompts/home-mobile.md"
+  },
+  "screens": [
+    {
+      "id": "780053bd5fd34e6d9015548a227c66d4",
+      "name": "projects/1923348853068419270/screens/780053bd5fd34e6d9015548a227c66d4",
+      "title": "CORE PULSE — Developer Portfolio Homepage",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 9350,
+      "localHtml": ".stitch/designs/home-desktop.html",
+      "localScreenshot": ".stitch/designs/home-desktop.png"
+    },
+    {
+      "id": "a6395eaed64c418890b592f346e9d647",
+      "name": "projects/1923348853068419270/screens/a6395eaed64c418890b592f346e9d647",
+      "title": "CORE PULSE — Mobile Portfolio",
+      "deviceType": "MOBILE",
+      "width": 780,
+      "height": 12312,
+      "localHtml": ".stitch/designs/home-mobile.html",
+      "localScreenshot": ".stitch/designs/home-mobile.png"
+    },
+    {
+      "id": "8ab9857b353449539f9cf2d0528edb6b",
+      "name": "projects/1923348853068419270/screens/8ab9857b353449539f9cf2d0528edb6b",
+      "title": "CORE PULSE — Developer Portfolio Homepage (Variant 2)",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 10904
+    },
+    {
+      "id": "bd61563629d742a5bd5c6b828f6d7cce",
+      "name": "projects/1923348853068419270/screens/bd61563629d742a5bd5c6b828f6d7cce",
+      "title": "CORE PULSE — Developer Portfolio Homepage (Variant 3)",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 9104
+    },
+    {
+      "id": "4a2218e9412b4990a0ea6a622c633baf",
+      "name": "projects/1923348853068419270/screens/4a2218e9412b4990a0ea6a622c633baf",
+      "title": "CORE PULSE — Developer Portfolio Homepage (Variant 4)",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 9582
+    },
+    {
+      "id": "72f5374b79ee4645a6056fe21d0ec49a",
+      "name": "projects/1923348853068419270/screens/72f5374b79ee4645a6056fe21d0ec49a",
+      "title": "CORE PULSE — Developer Portfolio Homepage (Variant 5)",
+      "deviceType": "DESKTOP",
+      "width": 2560,
+      "height": 8268
+    }
+  ]
+}
