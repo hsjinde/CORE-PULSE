@@ -161,7 +161,6 @@ export default function Navbar() {
                 display: 'inline-block',
                 width: '0.5em',
                 marginLeft: 2,
-                color: 'var(--accent-green)',
                 animation: 'cursor-blink 1.1s steps(2) infinite',
               }}
             >

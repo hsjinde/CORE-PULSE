@@ -67,11 +67,15 @@ background can span the entire viewport width without a visible boundary. Sectio
 2. **About** (`About`) — bio statement + real portrait photo (`about-portrait-img`).
 3. **Skills & Infrastructure** (`BentoGrid`) — the detailed Bento grid; 2026-07 revamp leads
    with the self-hosted services card (SERVICES list) and open-source agent tools.
-4. **Career Timeline** (`WorkTimeline`) — vertical job history (real data).
-5. **Projects** — existing project cards, now with a `.project-thumb` placeholder banner
-   (mono glyph on a tinted gradient) above the title, echoing the reference's thumbnail-led card
-   shape without needing real screenshots yet.
-6. **Project board** (`WorkLog`, `#worklog`).
+4. **Career Timeline** (`WorkTimeline`) — full-width hairline table: year on the left, employer
+   and dates on the right, `total experience` readout bar at the bottom (real data).
+5. **Projects** — two-column instrument cards (2+2+1; the last card spans both columns, single
+   column ≤768px). The header strip carries glyph + index, `~/projects/<slug>` and the status;
+   when the card is narrow it drops the `~/projects/` prefix first, then the glyph, so the slug is
+   the last thing to truncate (container queries on `.project-term-header`). `~/result` is always
+   visible; `~/problem` and `~/solution` sit behind the `❯` toggle. Cards in a row are equal height
+   while all are folded; once any card is open the grid switches to `align-items: start`.
+6. **Project board** (`WorkLog`, `#worklog`) — each month is its own hairline panel.
 7. **Footer**.
 
 The former `FeaturedSlider` (auto-advancing placeholder slides) was never mounted and has been
@@ -160,7 +164,8 @@ Three rules make the exception safe:
    `.worklog-card-project` is `--text-primary`.
 3. **Slot order is not cosmetic.** The ramp came from a validated categorical palette and the
    ordering is what clears the colorblind-separation gate (worst adjacent CVD ΔE 8.4, worst
-   adjacent normal-vision ΔE 19.3, all ≥3:1 on the `#050505` card). Reordering or inserting a
+   adjacent normal-vision ΔE 19.3, all ≥3:1 on the dark card — `--glass-2` over `#050505`,
+   worst 3.8:1 for `--project-6`). Reordering or inserting a
    hue invalidates it. There is no slot 9 — ten mutually distinguishable hues at one lightness
    is not achievable, which is why the ramp stops at eight.
 
@@ -219,8 +224,8 @@ headings (Hero) safely use mono directly.
 lowercase English section id rendered as `~/skills`, `~/projects`, `~/notes`, `~/security`,
 `~/ci-cd`, `~/research`, `~/stats`. Replaces the uppercase-tracked eyebrow pattern.
 
-**Caret convention**: `❯` marks *the current position*, and only that — `.project-term-caret`,
-`.psr-toggle`, and the BlogPost TOC's active entry. The TOC previously used a 2px
+**Caret convention**: `❯` marks *the current position*, and only that — `.psr-toggle` (the caret
+rotates 90° when open) and the BlogPost TOC's active entry. The TOC previously used a 2px
 `border-left` accent stripe; side-stripes are banned, and the caret says the same thing in the
 site's own grammar. The caret's slot is reserved at all times (`padding-left: 24px`,
 `::before` at `opacity: 0`) and only its opacity animates, so changing sections never shifts
@@ -297,7 +302,7 @@ misses them. Conversely a mouse user who narrows their window should not get inf
 `.psr-toggle` / `.scroll-readout` get `min-height: 44px`. `.footer-kv` needs no coarse-pointer rule
 at all — its `padding: 12px 0` already measures 44px on every pointer type. Bare text links
 (`.footer-nav-link`, `.hero-social-link`) have no box to grow, so they take `padding: 12px 0`
-with a matching negative margin — the hit area grows, the layout does not. That trick is only
+(`13px 0` for the 12px-type hero links) with a matching negative margin — the hit area grows, the layout does not. That trick is only
 safe because each one's neighbours sit on the *other* axis (footer nav stacks vertically, hero
 socials run horizontally), so expanding vertically can't overlap the next target.
 

@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* 設計稿快照不是網站原始碼 —— 不排除的話 Tailwind 會掃到裡面的 HTML,
+   把用不到的 utility 打包進正式 CSS。 */
+@source not "../.stitch";
 
 /* ─── Tailwind v4 Custom Theme & Utilities for Telemetry ───────
    底盤純灰階(chroma 0),只有訊號通道與狀態允許發色。
@@ -1113,6 +1116,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   gap: 16px;
   height: 46px;
   padding: 0 20px;
+  container-type: inline-size;
   background: var(--bg-tertiary);
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono);
@@ -1141,15 +1145,20 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   flex-shrink: 0;
 }
 
-.project-term-caret {
-  color: var(--text-primary);
-  margin-right: 5px;
-}
-
-.project-term-slug {
+.project-term-name {
   color: var(--text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* 以標頭自己的寬度判斷,不看視窗 —— 820px 的雙欄卡比 600px 的單欄卡還窄。
+   先收 ~/projects/ 前綴,再收編號符號,專案名最後才截斷。 */
+@container (max-width: 480px) {
+  .project-term-root { display: none; }
+}
+@container (max-width: 400px) {
+  .project-term-glyph,
+  .project-term-sep { display: none; }
 }
 
 .project-term-status {
@@ -1161,7 +1170,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   color: var(--text-secondary);
 }
 
-/* ── PSR 漸進揭露:雙欄網格下預設收合,點擊 ❯ 展開 ~/problem · ~/solution · ~/result ── */
+/* ── PSR 漸進揭露:result 恆顯示,點擊 ❯ 展開 ~/problem · ~/solution ── */
 .psr-panel {
   display: flex;
   flex-direction: column;
@@ -1224,6 +1233,12 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   gap: 16px;
 }
 
+/* 全部收合時同列等高;有卡片展開就改回各自的高度,否則隔壁卡會被一起撐高、
+   中間空出一大塊。 */
+.projects-bento-grid:has(.psr-collapsible[data-open='true']) {
+  align-items: start;
+}
+
 .project-card-wrap {
   min-width: 0;
 }
@@ -1272,7 +1287,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 20px;
 }
 
 /* ─── About Split ─────────────────────────────────────────────── */
@@ -1314,27 +1329,10 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 }
 
 .about-portrait-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   padding: 4px 6px 2px;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   color: var(--text-tertiary);
-}
-
-.about-portrait-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--accent-green);
-}
-
-.about-portrait-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-green);
 }
 
 /* ─── Work Timeline (Stitch 全寬髮絲表格時間軸) ─────────────────── */
@@ -1555,8 +1553,9 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 }
 
 /* ─── Work Log — 分欄看板(欄 = 月份)───────────────────────────
-   欄與欄之間靠一條髮絲規線分隔,不是留白。卡片是近黑底 + 髮絲邊框 +
-   左緣 2px 通道色條 —— 色彩只出現在那條與專案名上,其餘全是灰階。 */
+   每欄是一塊獨立的髮絲框線面板(--bg-primary),欄與欄之間靠 gap 分開。
+   卡片是 --glass-2 底 + 髮絲邊框 + 左緣 2px 通道色條 —— 色彩只出現在那條
+   與色點上,其餘全是灰階。 */
 .worklog-legend {
   display: flex;
   flex-wrap: wrap;
@@ -1955,8 +1954,8 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   }
 
   .hero-social-link {
-    padding: 12px 0;
-    margin: -12px 0;
+    padding: 13px 0; /* 18px 行高 + 26 = 44 */
+    margin: -13px 0;
   }
 
   /* 平板等寬螢幕＋觸控時,說明不換行、整列只剩一行高——補到 44px */

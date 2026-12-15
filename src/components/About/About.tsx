@@ -76,10 +76,6 @@ export default function About() {
             </div>
             <div className="about-portrait-meta">
               <span>ethan.lin // tpe</span>
-              <span className="about-portrait-status">
-                <span aria-hidden="true" className="about-portrait-dot" />
-                online
-              </span>
             </div>
           </m.div>
         </m.div>

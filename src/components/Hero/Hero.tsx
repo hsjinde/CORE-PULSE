@@ -1,4 +1,5 @@
 import { m } from 'framer-motion'
+import { Fragment } from 'react'
 import { ArrowDown, Code2, ExternalLink, Terminal } from 'lucide-react'
 import RoleTypewriter from './RoleTypewriter'
 
@@ -148,7 +149,8 @@ export default function Hero() {
             { icon: Code2,        label: 'github ↗',   href: 'https://github.com/hsjinde' },
             { icon: ExternalLink, label: 'linkedin ↗', href: 'https://www.linkedin.com/in/%E6%99%89%E5%BE%B7-%E6%9E%97-99421a237/' },
           ].map(({ icon: Icon, label, href }, idx) => (
-            <div key={label} style={{ display: 'inline-flex', alignItems: 'center', gap: 20 }}>
+            /* 分隔線與連結都是 .hero-social-row 的直接子項,間距統一由那裡的 gap 給 */
+            <Fragment key={label}>
               {idx > 0 && (
                 <span aria-hidden="true" style={{ color: 'var(--border-hover)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem' }}>
                   /
@@ -163,7 +165,7 @@ export default function Hero() {
                 <Icon size={13} />
                 {label}
               </a>
-            </div>
+            </Fragment>
           ))}
         </m.div>
       </div>

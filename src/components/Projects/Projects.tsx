@@ -150,7 +150,7 @@ function PSRBlock({ label, text }: { label: string; text: string }) {
 function ProjectCard({ project, flagship = false }: { project: Project; flagship?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  /* 漸進揭露:雙欄網格下預設收合 problem/solution/result 保持掃描節奏,點擊 ❯ 展開完整紀錄 */
+  /* 漸進揭露:result 恆顯示(成果不該要多點一下才看得到),problem/solution 點擊 ❯ 才展開 */
   const [psrOpen, setPsrOpen] = useState(false)
 
   return (
@@ -172,7 +172,10 @@ function ProjectCard({ project, flagship = false }: { project: Project; flagship
           <span className="project-term-path">
             <span className="project-term-glyph">{project.glyph} {project.indexLabel}</span>
             <span aria-hidden="true" className="project-term-sep">//</span>
-            <span className="project-term-slug">~/projects/{project.slug}</span>
+            {/* 前綴與 slug 分開:卡片窄的時候先收前綴,專案名留到最後(見 .project-term-header) */}
+            <span className="project-term-name">
+              <span className="project-term-root">~/projects/</span>{project.slug}
+            </span>
           </span>
           <span className="project-term-status">
             <span className="project-term-dot" style={{ background: project.accentColor }} />
@@ -223,8 +226,9 @@ function ProjectCard({ project, flagship = false }: { project: Project; flagship
               ))}
             </div>
 
-            {/* ── Interactive ❯ PSR Inspect Drawer ── */}
+            {/* ── Result + ❯ problem / solution 抽屜 ── */}
             <div className="psr-panel">
+              <PSRBlock label="result" text={project.result} />
               <button
                 type="button"
                 className="psr-toggle"
@@ -232,12 +236,11 @@ function ProjectCard({ project, flagship = false }: { project: Project; flagship
                 onClick={() => setPsrOpen((v) => !v)}
               >
                 <span aria-hidden="true" className="psr-caret" data-open={psrOpen}>❯</span>
-                <span>{psrOpen ? 'fold' : 'inspect'} ~/problem · ~/solution · ~/result</span>
+                <span>{psrOpen ? 'fold' : 'inspect'} ~/problem · ~/solution</span>
               </button>
               <div className="psr-collapsible" data-open={psrOpen}>
                 <PSRBlock label="problem"  text={project.problem} />
                 <PSRBlock label="solution" text={project.solution} />
-                <PSRBlock label="result"   text={project.result} />
               </div>
             </div>
           </div>

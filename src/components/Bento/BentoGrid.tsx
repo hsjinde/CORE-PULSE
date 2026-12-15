@@ -69,6 +69,12 @@ const AGENT_SKILLS: { name: string; desc: string; href: string }[] = [
   { name: 'server-security-audit', desc: 'Docker 伺服器可重複執行的唯讀安全巡檢', href: 'https://github.com/hsjinde/server-security-audit-skills' },
 ]
 
+/* ─── Core Stack ─────────────────────────────────────────────── */
+const STACK = [
+  'Python', 'TypeScript', 'C / Java', 'React 19', 'Django · SQLite', 'Docker',
+  'GitHub Actions', 'GitLab CI', 'Cloudflare', 'PyTorch · TensorFlow', 'LLM · RAG',
+]
+
 /* ─── Main Component ─────────────────────────────────────────── */
 export default function BentoGrid() {
   const titleRef = useRef<HTMLDivElement>(null)
@@ -139,7 +145,7 @@ export default function BentoGrid() {
                   <Server size={16} style={CARD_ICON} />
                   <span className="path-label">self-hosted</span>
                 </div>
-                <span className="text-label">vps · 5 services</span>
+                <span className="text-label">{SERVICES.length} services</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 一台 VPS＋Cloudflare 邊緣
@@ -390,7 +396,7 @@ export default function BentoGrid() {
                   <Bot size={16} style={CARD_ICON} />
                   <span className="path-label">agent tools</span>
                 </div>
-                <span className="text-label">4 modules</span>
+                <span className="text-label">{AGENT_SKILLS.length} modules</span>
               </div>
               <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
                 開源 Claude Code Skills × 4
@@ -426,14 +432,11 @@ export default function BentoGrid() {
                   <Code2 size={16} style={CARD_ICON} />
                   <h3 className="path-label">stack</h3>
                 </div>
-                <span className="text-label">11 tools</span>
+                <span className="text-label">{STACK.length} entries</span>
               </div>
               {/* 技術名稱不是類別,不上色(見 .skill-badge 的註解) */}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {[
-                  'Python', 'TypeScript', 'C / Java', 'React 19', 'Django · SQLite', 'Docker',
-                  'GitHub Actions', 'GitLab CI', 'Cloudflare', 'PyTorch · TensorFlow', 'LLM · RAG',
-                ].map((label) => (
+                {STACK.map((label) => (
                   <span key={label} className="skill-badge skill-badge--lg">
                     {label}
                   </span>

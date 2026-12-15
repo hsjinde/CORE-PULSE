@@ -1,5 +1,9 @@
 # Design System: CORE PULSE — Terminal Editorial
 
+> **Not the source of truth.** This is the snapshot that was fed to Stitch to generate the mockups
+> in `.stitch/designs/`. For anything in `src/`, follow the root [DESIGN.md](../DESIGN.md); where the
+> two disagree, the root file wins.
+
 ## 1. Visual Theme & Atmosphere
 A calm, precise, instrument-grade **Terminal Editorial** aesthetic combining monochrome dark-room engineering hardware with editorial typographic discipline. Built on a near-black canvas with crisp 1px hairline borders, flat layered surfaces, and subtle film grain / horizontal scanline textures. Strictly rejects glassmorphism, heavy blur, colorful glowing gradients, and pill shapes. Color functions strictly as a semantic signal system — never arbitrary decoration — so live status indicators and category signals stand out cleanly against an authoritative grayscale chassis.
 
