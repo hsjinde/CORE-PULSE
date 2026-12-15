@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+
+<html class="dark scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CORE PULSE // Ethan — Security Software Engineer &amp; Self-Hosted Infrastructure Builder</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-container": "#636565",
+            "on-primary": "#2f3131",
+            "obsidian-canvas": "#050505",
+            "signal-amber": "#FF9F0A",
+            "steel-text": "#B0B0B4",
+            "outline-variant": "#444748",
+            "surface-dim": "#141313",
+            "secondary-fixed": "#e5e2e1",
+            "on-secondary-fixed": "#1c1b1b",
+            "signal-green": "#30D158",
+            "on-tertiary-fixed": "#1a1c1c",
+            "surface-container-lowest": "#0e0e0e",
+            "on-surface-variant": "#c4c7c8",
+            "surface-container": "#201f1f",
+            "signal-purple": "#BF5AF2",
+            "hairline-border": "#242424",
+            "error-container": "#93000a",
+            "background": "#141313",
+            "on-primary-fixed": "#1a1c1c",
+            "primary": "#ffffff",
+            "on-tertiary": "#2f3131",
+            "recessed-carbon": "#0A0A0A",
+            "inverse-surface": "#e5e2e1",
+            "surface-container-high": "#2a2a2a",
+            "primary-fixed-dim": "#c6c6c7",
+            "secondary-fixed-dim": "#c9c6c5",
+            "on-background": "#e5e2e1",
+            "instrument-surface": "#0E0E0E",
+            "secondary": "#c9c6c5",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "on-tertiary-fixed-variant": "#454747",
+            "signal-red": "#FF453A",
+            "tertiary-container": "#e2e2e2",
+            "surface-variant": "#353434",
+            "inverse-on-surface": "#313030",
+            "surface-container-highest": "#353434",
+            "surface-bright": "#3a3939",
+            "on-secondary-container": "#bab8b7",
+            "on-surface": "#e5e2e1",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "signal-blue": "#2997FF",
+            "inverse-primary": "#5d5f5f",
+            "surface": "#141313",
+            "brushed-brass": "#F7E2C0",
+            "on-secondary": "#313030",
+            "card-overlay": "#141414",
+            "tertiary-fixed": "#e2e2e2",
+            "tertiary": "#ffffff",
+            "outline": "#8e9192",
+            "on-primary-fixed-variant": "#454747",
+            "graphite-text": "#949499",
+            "primary-fixed": "#e2e2e2",
+            "on-error": "#690005",
+            "chalk-text": "#F4F4F5",
+            "surface-container-low": "#1c1b1b",
+            "secondary-container": "#4a4949",
+            "primary-container": "#e2e2e2",
+            "on-primary-container": "#636565",
+            "on-secondary-fixed-variant": "#474646",
+            "surface-tint": "#c6c6c7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-lg": "1.5rem",
+            "margin": "2rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "headline-xl": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["13px", { "lineHeight": "16px", "letterSpacing": "-0.015em", "fontWeight": "400" }],
+            "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @keyframes blink-cursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .cursor-blink {
+      animation: blink-cursor 1s step-end infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .signal-grid {
+      background-image: linear-gradient(to right, rgba(36, 36, 36, 0.35) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(36, 36, 36, 0.35) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-obsidian-canvas text-chalk-text font-body-md antialiased selection:bg-primary selection:text-obsidian-canvas">
+<!-- Sticky Top Navigation Bar -->
+<header class="sticky top-0 w-full z-50 h-16 bg-obsidian-canvas dark:bg-obsidian-canvas border-b border-hairline-border dark:border-hairline-border">
+<div class="max-w-[1150px] mx-auto flex justify-between items-center w-full px-4 h-16">
+<a class="flex items-center gap-2 text-headline-sm font-headline-sm font-medium text-chalk-text dark:text-chalk-text tracking-tight active:scale-[0.98] transition-colors duration-150" href="#">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="terminal">terminal</span>
+<span class="font-label-md text-label-md text-chalk-text">core_pulse<span class="cursor-blink text-primary">_</span></span>
+</a>
+<div class="flex items-center gap-2">
+<button aria-label="Toggle theme" class="w-11 h-11 flex items-center justify-center rounded-lg border border-hairline-border bg-instrument-surface text-steel-text hover:bg-instrument-surface hover:text-primary active:scale-[0.98] transition-colors duration-150" id="theme-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="contrast">contrast</span>
+</button>
+<button aria-expanded="false" aria-label="Open navigation menu" class="w-11 h-11 flex items-center justify-center rounded-lg border border-hairline-border bg-instrument-surface text-steel-text hover:bg-instrument-surface hover:text-primary active:scale-[0.98] transition-colors duration-150" id="menu-toggle-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Mobile Navigation Drawer -->
+<nav class="hidden fixed inset-x-0 top-16 z-40 bg-recessed-carbon border-b border-hairline-border px-4 py-4" id="mobile-nav-drawer">
+<div class="max-w-[1150px] mx-auto grid grid-cols-2 gap-2">
+<a class="nav-drawer-link flex items-center justify-between px-3 min-h-[44px] rounded-lg border border-hairline-border bg-instrument-surface font-label-md text-label-md text-steel-text hover:text-primary" href="#about">
+<span>~/about</span>
+<span class="text-graphite-text">01</span>
+</a>
+<a class="nav-drawer-link flex items-center justify-between px-3 min-h-[44px] rounded-lg border border-hairline-border bg-instrument-surface font-label-md text-label-md text-steel-text hover:text-primary" href="#skills">
+<span>~/skills</span>
+<span class="text-graphite-text">02</span>
+</a>
+<a class="nav-drawer-link flex items-center justify-between px-3 min-h-[44px] rounded-lg border border-hairline-border bg-instrument-surface font-label-md text-label-md text-steel-text hover:text-primary" href="#work">
+<span>~/work</span>
+<span class="text-graphite-text">03</span>
+</a>
+<a class="nav-drawer-link flex items-center justify-between px-3 min-h-[44px] rounded-lg border border-hairline-border bg-instrument-surface font-label-md text-label-md text-steel-text hover:text-primary" href="#projects">
+<span>~/projects</span>
+<span class="text-graphite-text">04</span>
+</a>
+<a class="nav-drawer-link flex items-center justify-between px-3 min-h-[44px] rounded-lg border border-hairline-border bg-instrument-surface font-label-md text-label-md text-steel-text hover:text-primary" href="#worklog">
+<span>~/worklog</span>
+<span class="text-graphite-text">05</span>
+</a>
+<a class="nav-drawer-link flex items-center justify-between px-3 min-h-[44px] rounded-lg border border-hairline-border bg-instrument-surface font-label-md text-label-md text-steel-text hover:text-primary" href="#contact">
+<span>~/contact</span>
+<span class="text-graphite-text">06</span>
+</a>
+</div>
+</nav>
+<main class="w-full">
+<!-- 2. Hero Section -->
+<section class="relative overflow-hidden border-b border-hairline-border bg-obsidian-canvas">
+<div class="absolute inset-0 signal-grid opacity-40 pointer-events-none"></div>
+<div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-obsidian-canvas to-transparent pointer-events-none"></div>
+<div class="relative max-w-[1150px] mx-auto px-4 pt-10 pb-12 flex flex-col gap-6">
+<!-- Status Badge -->
+<div class="inline-flex items-center self-start gap-2 px-2.5 py-1.5 rounded-lg bg-instrument-surface border border-hairline-border">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-sm text-label-sm text-chalk-text">available for opportunities</span>
+</div>
+<!-- Display Headline -->
+<h1 class="font-headline-lg text-headline-lg text-chalk-text tracking-tight">
+          I'm Ethan. I build security software &amp; self-hosted systems.
+        </h1>
+<!-- Role Typewriter Line -->
+<div class="flex items-center gap-2 font-label-md text-label-md text-steel-text">
+<span class="text-graphite-text">&gt;</span>
+<span id="typewriter-role">Security Software Engineer</span>
+<span class="cursor-blink text-primary">_</span>
+</div>
+<!-- Intro Paragraph -->
+<p class="font-body-md text-body-md text-steel-text max-w-xl">
+          Designing defensive security tooling, hardened Linux infrastructure, and deterministic self-hosted VPS lab services with an emphasis on observability and zero-bloat reliability.
+        </p>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-3 pt-1">
+<a class="min-h-[44px] px-5 rounded-lg bg-primary text-obsidian-canvas font-label-md text-label-md font-medium flex items-center justify-center gap-2 hover:bg-primary-fixed active:scale-[0.98] transition-colors duration-150" href="#projects">
+<span>view projects</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="arrow_downward">arrow_downward</span>
+</a>
+<a class="min-h-[44px] px-5 rounded-lg bg-transparent border border-hairline-border text-chalk-text font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-instrument-surface hover:border-outline-variant active:scale-[0.98] transition-colors duration-150" href="#contact">
+<span class="material-symbols-outlined text-[16px]" data-icon="download">download</span>
+<span>download resume</span>
+</a>
+</div>
+<!-- Compact Social Links -->
+<div class="flex items-center gap-4 pt-2">
+<a class="min-h-[44px] inline-flex items-center gap-1.5 font-label-md text-label-md text-graphite-text hover:text-primary transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span>github</span>
+<span class="text-xs">↗</span>
+</a>
+<span class="text-hairline-border">/</span>
+<a class="min-h-[44px] inline-flex items-center gap-1.5 font-label-md text-label-md text-graphite-text hover:text-primary transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<span>linkedin</span>
+<span class="text-xs">↗</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 3. About Section (~/about) -->
+<section class="border-b border-hairline-border bg-obsidian-canvas" id="about">
+<div class="max-w-[1150px] mx-auto px-4 py-12 flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-graphite-text">~/about</span>
+<h2 class="font-headline-md text-headline-md text-chalk-text">
+            我是 Ethan。白天寫資安軟體，下班顧一台自己的 VPS。
+          </h2>
+</div>
+<div class="flex flex-col gap-4 font-body-md text-body-md text-steel-text">
+<p>
+            Focused on endpoint security engineering, network protocol analysis, and building resilient backend services. I prefer simple, inspectable architectures over opaque abstractions.
+          </p>
+<p>
+            Outside of work, I maintain a personal self-hosted lab—running mail servers, private LLM proxies, note-taking systems, and automated telemetry monitors on hardened Debian nodes.
+          </p>
+</div>
+<!-- Full-width Framed Grayscale Portrait Photo -->
+<div class="w-full rounded-xl border border-hairline-border bg-instrument-surface overflow-hidden p-2">
+<div class="relative w-full aspect-[4/3] rounded-lg overflow-hidden bg-recessed-carbon">
+<img class="w-full h-full object-cover grayscale contrast-110" data-alt="A calm, high-contrast monochrome dark-room portrait of a Taiwanese software engineer in his late twenties wearing minimalist dark-rimmed glasses and a black technical jacket, seated beside a dimly lit server rack with subtle status LEDs. Shot on 35mm black-and-white film with crisp shadows, deep obsidian blacks, and soft directional key lighting, evoking an instrument-grade engineering aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX2GgP7f3L0qlR_VguyTJfODSrGPfzFAQB1OTmkgQI_DoKYM2MB8GlaSWF9AhFjEAaRlJV9ypeFz7JKSxAu6QZq_te7Iaf4_LiZDnbVZnatbzJcvdTT0BLzNr_TjtXFGg3J3Vxm19fd_5v30hxmskwLAOA-nuiH6AC1Hzq58IG0aU1Y4tdX6y_hfIOtrZhtwbKs3D8kG24rhcjBdkhvvztLPt0Kyf-eopahsg8jn21gvqsxEDBvnPPHSKN-LMiKA"/>
+</div>
+<div class="flex items-center justify-between px-2 pt-2.5 pb-1 font-label-sm text-label-sm text-graphite-text">
+<span>fig_01 // ethan_lab_node</span>
+<span>taipei, tw</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Skills & Infrastructure Cards (~/skills) -->
+<section class="border-b border-hairline-border bg-obsidian-canvas" id="skills">
+<div class="max-w-[1150px] mx-auto px-4 py-12 flex flex-col gap-6">
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-graphite-text">~/skills</span>
+<h2 class="font-headline-md text-headline-md text-chalk-text">Skills &amp; Infrastructure</h2>
+</div>
+<!-- Self-Hosted Services Card -->
+<div class="rounded-xl border border-hairline-border bg-instrument-surface overflow-hidden">
+<div class="px-4 py-3 border-b border-hairline-border flex items-center justify-between bg-recessed-carbon">
+<span class="font-label-md text-label-md text-chalk-text">self-hosted services</span>
+<span class="font-label-sm text-label-sm text-graphite-text">5 active</span>
+</div>
+<div class="divide-y divide-hairline-border">
+<a class="flex items-start justify-between gap-3 px-4 py-3.5 min-h-[44px] hover:bg-card-overlay transition-colors" href="#projects">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-md text-label-md text-chalk-text">mail</span>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">Hardened Postfix + Dovecot + Rspamd stack with DKIM/DMARC.</p>
+</div>
+<span class="font-label-md text-label-md text-graphite-text shrink-0 pt-0.5">↗</span>
+</a>
+<a class="flex items-start justify-between gap-3 px-4 py-3.5 min-h-[44px] hover:bg-card-overlay transition-colors" href="#projects">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-md text-label-md text-chalk-text">llm-proxy</span>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">Unified API gateway with token accounting and rate limiting.</p>
+</div>
+<span class="font-label-md text-label-md text-graphite-text shrink-0 pt-0.5">↗</span>
+</a>
+<a class="flex items-start justify-between gap-3 px-4 py-3.5 min-h-[44px] hover:bg-card-overlay transition-colors" href="#projects">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-md text-label-md text-chalk-text">notes</span>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">Local-first markdown knowledge base synced via Git hooks.</p>
+</div>
+<span class="font-label-md text-label-md text-graphite-text shrink-0 pt-0.5">↗</span>
+</a>
+<a class="flex items-start justify-between gap-3 px-4 py-3.5 min-h-[44px] hover:bg-card-overlay transition-colors" href="#projects">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-md text-label-md text-chalk-text">osaka</span>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">Lightweight travel itinerary &amp; transit schedule web app.</p>
+</div>
+<span class="font-label-md text-label-md text-graphite-text shrink-0 pt-0.5">↗</span>
+</a>
+<a class="flex items-start justify-between gap-3 px-4 py-3.5 min-h-[44px] hover:bg-card-overlay transition-colors" href="#projects">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-md text-label-md text-chalk-text">www</span>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">Edge-cached portfolio &amp; telemetry hub on Nginx + Cloudflare.</p>
+</div>
+<span class="font-label-md text-label-md text-graphite-text shrink-0 pt-0.5">↗</span>
+</a>
+</div>
+</div>
+<!-- Open-Source Agent Skills Card -->
+<div class="rounded-xl border border-hairline-border bg-instrument-surface overflow-hidden">
+<div class="px-4 py-3 border-b border-hairline-border flex items-center justify-between bg-recessed-carbon">
+<span class="font-label-md text-label-md text-chalk-text">open-source agent skills</span>
+<span class="font-label-sm text-label-sm text-graphite-text">4 modules</span>
+</div>
+<div class="divide-y divide-hairline-border">
+<div class="flex items-center justify-between gap-3 px-4 py-3 min-h-[44px]">
+<span class="font-label-md text-label-md text-chalk-text">note-maintain</span>
+<span class="font-label-sm text-label-sm text-graphite-text">vault linter</span>
+</div>
+<div class="flex items-center justify-between gap-3 px-4 py-3 min-h-[44px]">
+<span class="font-label-md text-label-md text-chalk-text">ui-fix-verify</span>
+<span class="font-label-sm text-label-sm text-graphite-text">dom audit</span>
+</div>
+<div class="flex items-center justify-between gap-3 px-4 py-3 min-h-[44px]">
+<span class="font-label-md text-label-md text-chalk-text">cloudflare-use</span>
+<span class="font-label-sm text-label-sm text-graphite-text">dns &amp; workers</span>
+</div>
+<div class="flex items-center justify-between gap-3 px-4 py-3 min-h-[44px]">
+<span class="font-label-md text-label-md text-chalk-text">server-security-audit</span>
+<span class="font-label-sm text-label-sm text-graphite-text">ssh &amp; ufw</span>
+</div>
+</div>
+</div>
+<!-- Terminal & Telemetry Card -->
+<a class="rounded-xl border border-hairline-border bg-instrument-surface p-4 flex items-center justify-between min-h-[44px] hover:bg-card-overlay hover:border-outline-variant transition-colors" href="/telemetry">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-signal-green text-[20px]" data-icon="monitoring">monitoring</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-chalk-text">terminal &amp; telemetry</span>
+<span class="font-body-sm text-body-sm text-graphite-text">Live node metrics, uptime &amp; latency logs</span>
+</div>
+</div>
+<span class="font-label-md text-label-md text-steel-text">↗</span>
+</a>
+</div>
+</section>
+<!-- 5. Career Timeline (~/work) -->
+<section class="border-b border-hairline-border bg-obsidian-canvas" id="work">
+<div class="max-w-[1150px] mx-auto px-4 py-12 flex flex-col gap-6">
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-graphite-text">~/work</span>
+<h2 class="font-headline-md text-headline-md text-chalk-text">Career Timeline</h2>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Timeline Item 1 -->
+<div class="rounded-xl border border-hairline-border border-l-2 border-l-primary bg-instrument-surface p-4 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-signal-green">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+                Now
+              </span>
+<span class="font-label-sm text-label-sm text-graphite-text">2023/11 – Present</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-chalk-text">Ministry of National Defense</h3>
+<p class="font-label-md text-label-md text-steel-text">Security Software Engineer</p>
+<p class="font-body-sm text-body-sm text-graphite-text">
+              Developing defensive security software, internal telemetry tooling, and hardened network services.
+            </p>
+</div>
+<!-- Timeline Item 2 -->
+<div class="rounded-xl border border-hairline-border border-l-2 border-l-outline-variant bg-instrument-surface p-4 flex flex-col gap-2">
+<div class="flex items-center justify-between gap-2">
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">
+                2023
+              </span>
+<span class="font-label-sm text-label-sm text-graphite-text">2020/9 – 2023/1</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-chalk-text">National Chung Hsing University</h3>
+<p class="font-label-md text-label-md text-steel-text">M.S. Computer Science &amp; Engineering</p>
+<p class="font-body-sm text-body-sm text-graphite-text">
+              IEEE Access thesis on RNN × SPARQL semantic query optimization and knowledge graph reasoning.
+            </p>
+</div>
+</div>
+<!-- Total Experience Summary Row -->
+<div class="rounded-xl border border-hairline-border bg-recessed-carbon px-4 py-3 flex items-center justify-between">
+<span class="font-label-md text-label-md text-steel-text">total_experience</span>
+<span class="font-label-md text-label-md text-chalk-text">2+ yrs engineering // M.S. CS</span>
+</div>
+</div>
+</section>
+<!-- 6. Featured Projects (~/projects) -->
+<section class="border-b border-hairline-border bg-obsidian-canvas" id="projects">
+<div class="max-w-[1150px] mx-auto px-4 py-12 flex flex-col gap-6">
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-graphite-text">~/projects</span>
+<h2 class="font-headline-md text-headline-md text-chalk-text">Featured Projects</h2>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Project 1: RNN x SPARQL Research -->
+<article class="rounded-xl border border-hairline-border bg-instrument-surface p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text">
+                ◈
+              </div>
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-recessed-carbon border border-hairline-border">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-blue"></span>
+<span class="font-label-sm text-label-sm text-steel-text">published</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-chalk-text">RNN × SPARQL Research</h3>
+<p class="font-label-sm text-label-sm text-graphite-text">IEEE Access // Knowledge Graph Querying</p>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">
+              Sequence-based neural translation pipeline converting natural language questions into executable SPARQL queries.
+            </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">python</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">pytorch</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">sparql</span>
+</div>
+<!-- Interactive Expander -->
+<div class="border-t border-hairline-border pt-2">
+<button aria-expanded="false" class="project-expander-btn w-full min-h-[44px] flex items-center justify-between font-label-md text-label-md text-chalk-text hover:text-primary" type="button">
+<span class="flex items-center gap-2">
+<span class="expander-caret text-steel-text transition-transform duration-150">❯</span>
+<span>inspect ~/problem &amp; ~/result</span>
+</span>
+</button>
+<div class="project-expander-panel hidden pt-2 pb-1 flex flex-col gap-2 font-body-sm text-body-sm text-steel-text">
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/problem:</span> Manual SPARQL authoring requires deep ontology familiarity.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/solution:</span> Trained an attention-guided RNN encoder-decoder with entity linking.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/result:</span> Published in IEEE Access with measurable F1 gains on benchmark datasets.</div>
+</div>
+</div>
+<div class="flex gap-2 pt-1">
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text hover:border-outline-variant" href="#">source ↗</a>
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-transparent flex items-center justify-center font-label-md text-label-md text-steel-text hover:text-primary" href="#">paper ↗</a>
+</div>
+</article>
+<!-- Project 2: Self-Hosted Mail Stack -->
+<article class="rounded-xl border border-hairline-border bg-instrument-surface p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text">
+                ▣
+              </div>
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-recessed-carbon border border-hairline-border">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-sm text-label-sm text-steel-text">operational</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-chalk-text">Self-Hosted Mail Stack</h3>
+<p class="font-label-sm text-label-sm text-graphite-text">VPS Infrastructure // Production</p>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">
+              Zero-dependency personal mail server with automated TLS rotation, strict SPF/DKIM/DMARC, and spam filtering.
+            </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">postfix</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">dovecot</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">rspamd</span>
+</div>
+<div class="border-t border-hairline-border pt-2">
+<button aria-expanded="false" class="project-expander-btn w-full min-h-[44px] flex items-center justify-between font-label-md text-label-md text-chalk-text hover:text-primary" type="button">
+<span class="flex items-center gap-2">
+<span class="expander-caret text-steel-text transition-transform duration-150">❯</span>
+<span>inspect ~/problem &amp; ~/result</span>
+</span>
+</button>
+<div class="project-expander-panel hidden pt-2 pb-1 flex flex-col gap-2 font-body-sm text-body-sm text-steel-text">
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/problem:</span> Third-party mail providers compromise data sovereignty.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/solution:</span> Containerized mail stack with automated DNS &amp; Certbot hooks.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/result:</span> 10/10 mail-tester score and 99.98% uptime over 18 months.</div>
+</div>
+</div>
+<div class="flex gap-2 pt-1">
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text hover:border-outline-variant" href="#">source ↗</a>
+</div>
+</article>
+<!-- Project 3: my-note-web -->
+<article class="rounded-xl border border-hairline-border bg-instrument-surface p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text">
+                ▤
+              </div>
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-recessed-carbon border border-hairline-border">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-sm text-label-sm text-steel-text">live</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-chalk-text">my-note-web</h3>
+<p class="font-label-sm text-label-sm text-graphite-text">Digital Garden // Knowledge Base</p>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">
+              Fast static-generated markdown publishing engine with backlinks, full-text search, and dark-room typography.
+            </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">typescript</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">astro</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">markdown</span>
+</div>
+<div class="border-t border-hairline-border pt-2">
+<button aria-expanded="false" class="project-expander-btn w-full min-h-[44px] flex items-center justify-between font-label-md text-label-md text-chalk-text hover:text-primary" type="button">
+<span class="flex items-center gap-2">
+<span class="expander-caret text-steel-text transition-transform duration-150">❯</span>
+<span>inspect ~/problem &amp; ~/result</span>
+</span>
+</button>
+<div class="project-expander-panel hidden pt-2 pb-1 flex flex-col gap-2 font-body-sm text-body-sm text-steel-text">
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/problem:</span> Needed zero-latency publishing from local Obsidian vaults.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/solution:</span> Custom AST parser + incremental static build pipeline.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/result:</span> Sub-100ms page loads and automated Git-push deployments.</div>
+</div>
+</div>
+<div class="flex gap-2 pt-1">
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text hover:border-outline-variant" href="#">source ↗</a>
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-transparent flex items-center justify-center font-label-md text-label-md text-steel-text hover:text-primary" href="#">live demo ↗</a>
+</div>
+</article>
+<!-- Project 4: Osaka-web -->
+<article class="rounded-xl border border-hairline-border bg-instrument-surface p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text">
+                ◎
+              </div>
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-recessed-carbon border border-hairline-border">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-amber"></span>
+<span class="font-label-sm text-label-sm text-steel-text">archived</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-chalk-text">Osaka-web</h3>
+<p class="font-label-sm text-label-sm text-graphite-text">Mobile-First Travel Utility</p>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">
+              Offline-capable Kansai transit &amp; itinerary companion built for rapid thumb-zone lookup on the move.
+            </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">react</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">pwa</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">tailwind</span>
+</div>
+<div class="border-t border-hairline-border pt-2">
+<button aria-expanded="false" class="project-expander-btn w-full min-h-[44px] flex items-center justify-between font-label-md text-label-md text-chalk-text hover:text-primary" type="button">
+<span class="flex items-center gap-2">
+<span class="expander-caret text-steel-text transition-transform duration-150">❯</span>
+<span>inspect ~/problem &amp; ~/result</span>
+</span>
+</button>
+<div class="project-expander-panel hidden pt-2 pb-1 flex flex-col gap-2 font-body-sm text-body-sm text-steel-text">
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/problem:</span> Spreadsheets are painful to read on crowded trains.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/solution:</span> Service-worker cached timeline with station-level checklists.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/result:</span> Zero-roaming offline access across 7 days in Kansai.</div>
+</div>
+</div>
+<div class="flex gap-2 pt-1">
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text hover:border-outline-variant" href="#">source ↗</a>
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-transparent flex items-center justify-center font-label-md text-label-md text-steel-text hover:text-primary" href="#">live demo ↗</a>
+</div>
+</article>
+<!-- Project 5: CORE PULSE -->
+<article class="rounded-xl border border-hairline-border bg-instrument-surface p-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="w-8 h-8 rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text">
+                ⌘
+              </div>
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-recessed-carbon border border-hairline-border">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+<span class="font-label-sm text-label-sm text-steel-text">active</span>
+</div>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-chalk-text">CORE PULSE</h3>
+<p class="font-label-sm text-label-sm text-graphite-text">Personal Brand &amp; Telemetry Hub</p>
+</div>
+<p class="font-body-sm text-body-sm text-steel-text">
+              Instrument-grade developer portfolio and live infrastructure status board engineered for clarity and speed.
+            </p>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">html5</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">tailwind</span>
+<span class="px-2 py-0.5 rounded bg-recessed-carbon border border-hairline-border font-label-sm text-label-sm text-steel-text">cloudflare</span>
+</div>
+<div class="border-t border-hairline-border pt-2">
+<button aria-expanded="false" class="project-expander-btn w-full min-h-[44px] flex items-center justify-between font-label-md text-label-md text-chalk-text hover:text-primary" type="button">
+<span class="flex items-center gap-2">
+<span class="expander-caret text-steel-text transition-transform duration-150">❯</span>
+<span>inspect ~/problem &amp; ~/result</span>
+</span>
+</button>
+<div class="project-expander-panel hidden pt-2 pb-1 flex flex-col gap-2 font-body-sm text-body-sm text-steel-text">
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/problem:</span> Generic portfolios hide real engineering work behind fluff.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/solution:</span> Hardware-panel layout with live VPS telemetry and worklogs.</div>
+<div><span class="font-label-sm text-label-sm text-graphite-text">~/result:</span> 0.9s LCP and 100/100 Lighthouse performance score.</div>
+</div>
+</div>
+<div class="flex gap-2 pt-1">
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-recessed-carbon flex items-center justify-center font-label-md text-label-md text-chalk-text hover:border-outline-variant" href="#">source ↗</a>
+<a class="flex-1 min-h-[44px] rounded-lg border border-hairline-border bg-transparent flex items-center justify-center font-label-md text-label-md text-steel-text hover:text-primary" href="#">live demo ↗</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 7. Monthly Project Board (~/worklog) -->
+<section class="border-b border-hairline-border bg-recessed-carbon" id="worklog">
+<div class="max-w-[1150px] mx-auto px-4 py-12 flex flex-col gap-6">
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-graphite-text">~/worklog</span>
+<h2 class="font-headline-md text-headline-md text-chalk-text">專案進度看板</h2>
+</div>
+<!-- Horizontally Scrollable Single-Select Filter Strip -->
+<div aria-label="Filter worklog by project" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" role="tablist">
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-primary bg-primary text-obsidian-canvas font-label-sm text-label-sm font-medium" data-filter="all" type="button">all</button>
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text font-label-sm text-label-sm hover:text-primary" data-filter="core-pulse" type="button">core-pulse</button>
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text font-label-sm text-label-sm hover:text-primary" data-filter="toeic-flow" type="button">toeic-flow</button>
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text font-label-sm text-label-sm hover:text-primary" data-filter="osaka-web" type="button">osaka-web</button>
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text font-label-sm text-label-sm hover:text-primary" data-filter="my-note" type="button">my-note</button>
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text font-label-sm text-label-sm hover:text-primary" data-filter="vps" type="button">vps</button>
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text font-label-sm text-label-sm hover:text-primary" data-filter="agent-skills" type="button">agent-skills</button>
+<button class="worklog-filter-btn shrink-0 min-h-[36px] px-3 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text font-label-sm text-label-sm hover:text-primary" data-filter="watchdesk" type="button">watchdesk</button>
+</div>
+<!-- Latest 3 Months -->
+<div class="flex flex-col gap-6">
+<!-- Month 1: 2026-12 -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label-sm text-label-sm text-graphite-text">2026-12</span>
+<div class="flex flex-col gap-2">
+<div class="worklog-item rounded-lg border border-hairline-border border-l-2 border-l-signal-green bg-instrument-surface px-3.5 py-3 flex flex-col gap-1" data-project="core-pulse">
+<span class="font-label-sm text-label-sm text-signal-green">core-pulse</span>
+<p class="font-body-sm text-body-sm text-chalk-text">Shipped mobile-first instrument layout &amp; telemetry bar.</p>
+</div>
+<div class="worklog-item rounded-lg border border-hairline-border border-l-2 border-l-signal-blue bg-instrument-surface px-3.5 py-3 flex flex-col gap-1" data-project="vps">
+<span class="font-label-sm text-label-sm text-signal-blue">vps</span>
+<p class="font-body-sm text-body-sm text-chalk-text">Rotated WireGuard keys and hardened SSH fail2ban rules.</p>
+</div>
+</div>
+</div>
+<!-- Month 2: 2026-11 -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label-sm text-label-sm text-graphite-text">2026-11</span>
+<div class="flex flex-col gap-2">
+<div class="worklog-item rounded-lg border border-hairline-border border-l-2 border-l-signal-purple bg-instrument-surface px-3.5 py-3 flex flex-col gap-1" data-project="agent-skills">
+<span class="font-label-sm text-label-sm text-signal-purple">agent-skills</span>
+<p class="font-body-sm text-body-sm text-chalk-text">Published server-security-audit and cloudflare-use modules.</p>
+</div>
+<div class="worklog-item rounded-lg border border-hairline-border border-l-2 border-l-signal-amber bg-instrument-surface px-3.5 py-3 flex flex-col gap-1" data-project="my-note">
+<span class="font-label-sm text-label-sm text-signal-amber">my-note</span>
+<p class="font-body-sm text-body-sm text-chalk-text">Added incremental markdown indexing for faster search.</p>
+</div>
+</div>
+</div>
+<!-- Month 3: 2026-10 -->
+<div class="flex flex-col gap-2.5">
+<span class="font-label-sm text-label-sm text-graphite-text">2026-10</span>
+<div class="flex flex-col gap-2">
+<div class="worklog-item rounded-lg border border-hairline-border border-l-2 border-l-primary bg-instrument-surface px-3.5 py-3 flex flex-col gap-1" data-project="watchdesk">
+<span class="font-label-sm text-label-sm text-chalk-text">watchdesk</span>
+<p class="font-body-sm text-body-sm text-chalk-text">Built lightweight uptime probe with Telegram alert hooks.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Collapsible Archive Accordion -->
+<div class="rounded-xl border border-hairline-border bg-instrument-surface overflow-hidden">
+<button aria-expanded="false" class="w-full min-h-[44px] px-4 flex items-center justify-between font-label-md text-label-md text-steel-text hover:text-primary" id="archive-toggle-btn" type="button">
+<span class="flex items-center gap-2">
+<span class="transition-transform duration-150" id="archive-caret">❯</span>
+<span>archive (2026-07 – 2026-09)</span>
+</span>
+<span class="font-label-sm text-label-sm text-graphite-text">2 entries</span>
+</button>
+<div class="hidden border-t border-hairline-border divide-y divide-hairline-border" id="archive-panel">
+<div class="worklog-item px-4 py-3 flex flex-col gap-1" data-project="toeic-flow">
+<span class="font-label-sm text-label-sm text-steel-text">toeic-flow // 2026-09</span>
+<p class="font-body-sm text-body-sm text-graphite-text">Completed spaced-repetition vocabulary drill prototype.</p>
+</div>
+<div class="worklog-item px-4 py-3 flex flex-col gap-1" data-project="osaka-web">
+<span class="font-label-sm text-label-sm text-steel-text">osaka-web // 2026-08</span>
+<p class="font-body-sm text-body-sm text-graphite-text">Archived post-trip offline transit guide.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 8. Footer (~/contact) -->
+<footer class="bg-recessed-carbon dark:bg-recessed-carbon border-t border-hairline-border dark:border-hairline-border w-full" id="contact">
+<div class="max-w-[1150px] mx-auto flex flex-col gap-6 w-full px-4 py-8">
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-graphite-text">~/contact</span>
+<span class="text-label-md font-label-md text-chalk-text dark:text-chalk-text">core_pulse</span>
+<p class="font-body-sm text-body-sm text-steel-text">
+          Security software engineering &amp; self-hosted infrastructure. Open for technical discussions and opportunities.
+        </p>
+</div>
+<!-- Signature Warm Brushed Brass CTA -->
+<a class="w-full min-h-[44px] rounded-lg bg-brushed-brass text-obsidian-canvas font-label-md text-label-md font-medium flex items-center justify-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all duration-150" href="mailto:ethan@corepulse.dev">
+<span class="material-symbols-outlined text-[18px]" data-icon="mail">mail</span>
+<span>send me an email</span>
+</a>
+<!-- Compact 2-Column ~/nav Sitemap Grid -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-graphite-text">~/nav</span>
+<div class="grid grid-cols-2 gap-2">
+<a class="min-h-[44px] px-3 rounded-lg border border-hairline-border bg-instrument-surface flex items-center font-label-sm text-label-sm text-graphite-text hover:text-primary transition-colors duration-150" href="#about">~/about</a>
+<a class="min-h-[44px] px-3 rounded-lg border border-hairline-border bg-instrument-surface flex items-center font-label-sm text-label-sm text-graphite-text hover:text-primary transition-colors duration-150" href="#projects">~/projects</a>
+<a class="min-h-[44px] px-3 rounded-lg border border-hairline-border bg-instrument-surface flex items-center font-label-sm text-label-sm text-graphite-text hover:text-primary transition-colors duration-150" href="/telemetry">~/telemetry</a>
+<a class="min-h-[44px] px-3 rounded-lg border border-hairline-border bg-instrument-surface flex items-center font-label-sm text-label-sm text-graphite-text hover:text-primary transition-colors duration-150" href="#worklog">~/worklog</a>
+</div>
+</div>
+<!-- Full-width ~/connect Key-Value Rows -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-graphite-text">~/connect</span>
+<div class="rounded-xl border border-hairline-border bg-instrument-surface divide-y divide-hairline-border overflow-hidden">
+<a class="min-h-[44px] px-4 flex items-center justify-between hover:bg-card-overlay transition-colors" href="https://github.com" rel="noopener noreferrer" target="_blank">
+<span class="font-label-md text-label-md text-steel-text">github</span>
+<span class="font-label-sm text-label-sm text-chalk-text">@ethan-pulse ↗</span>
+</a>
+<a class="min-h-[44px] px-4 flex items-center justify-between hover:bg-card-overlay transition-colors" href="https://linkedin.com" rel="noopener noreferrer" target="_blank">
+<span class="font-label-md text-label-md text-steel-text">linkedin</span>
+<span class="font-label-sm text-label-sm text-chalk-text">in/ethan-sec ↗</span>
+</a>
+<a class="min-h-[44px] px-4 flex items-center justify-between hover:bg-card-overlay transition-colors" href="mailto:ethan@corepulse.dev">
+<span class="font-label-md text-label-md text-steel-text">email</span>
+<span class="font-label-sm text-label-sm text-chalk-text">ethan@corepulse.dev ↗</span>
+</a>
+</div>
+</div>
+<!-- Bottom Telemetry Bar -->
+<div class="border-t border-hairline-border pt-4 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-graphite-text">© 2025 CORE PULSE // ETHAN</span>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-label-sm text-label-sm text-graphite-text">
+<span>build 2026-12-15</span>
+<span>lcp 0.9s</span>
+<span class="inline-flex items-center gap-1.5 text-steel-text">
+<span class="w-1.5 h-1.5 rounded-full bg-signal-green"></span>
+            edge api operational
+          </span>
+</div>
+</div>
+</div>
+</footer>
+<!-- Corner Scroll-Progress / Back-to-Top Gauge Button -->
+<button aria-label="Back to top" class="fixed bottom-4 right-4 z-40 w-11 h-11 rounded-lg border border-hairline-border bg-instrument-surface text-steel-text hover:text-primary hover:border-outline-variant flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-150" id="back-to-top-btn" type="button">
+<span class="material-symbols-outlined text-[20px]" data-icon="arrow_upward">arrow_upward</span>
+</button>
+<script>
+    // Mobile Menu Drawer Toggle
+    const menuToggleBtn = document.getElementById('menu-toggle-btn');
+    const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+    const drawerLinks = document.querySelectorAll('.nav-drawer-link');
+
+    menuToggleBtn.addEventListener('click', () => {
+      const isHidden = mobileNavDrawer.classList.contains('hidden');
+      mobileNavDrawer.classList.toggle('hidden');
+      menuToggleBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    drawerLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNavDrawer.classList.add('hidden');
+        menuToggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Featured Project Expander Carets
+    document.querySelectorAll('.project-expander-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const caret = btn.querySelector('.expander-caret');
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!isExpanded));
+        panel.classList.toggle('hidden');
+        caret.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(90deg)';
+      });
+    });
+
+    // Worklog Single-Select Filter Strip
+    const filterBtns = document.querySelectorAll('.worklog-filter-btn');
+    const worklogItems = document.querySelectorAll('.worklog-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        filterBtns.forEach(b => {
+          b.classList.remove('border-primary', 'bg-primary', 'text-obsidian-canvas', 'font-medium');
+          b.classList.add('border-hairline-border', 'bg-instrument-surface', 'text-steel-text');
+        });
+        btn.classList.remove('border-hairline-border', 'bg-instrument-surface', 'text-steel-text');
+        btn.classList.add('border-primary', 'bg-primary', 'text-obsidian-canvas', 'font-medium');
+
+        worklogItems.forEach(item => {
+          if (selected === 'all' || item.getAttribute('data-project') === selected) {
+            item.classList.remove('hidden');
+          } else {
+            item.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Archive Accordion Toggle
+    const archiveToggleBtn = document.getElementById('archive-toggle-btn');
+    const archivePanel = document.getElementById('archive-panel');
+    const archiveCaret = document.getElementById('archive-caret');
+
+    archiveToggleBtn.addEventListener('click', () => {
+      const isExpanded = archiveToggleBtn.getAttribute('aria-expanded') === 'true';
+      archiveToggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+      archivePanel.classList.toggle('hidden');
+      archiveCaret.style.transform = isExpanded ? 'rotate(0deg)' : 'rotate(90deg)';
+    });
+
+    // Back-to-Top Button Visibility
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 320) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body></html>
