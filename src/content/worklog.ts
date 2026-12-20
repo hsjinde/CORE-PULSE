@@ -87,9 +87,9 @@ export interface WorkLogMonth {
 export const WORKLOG: WorkLogMonth[] = [
   {
     id: '2026-12',
-    period: '11.30 – 12.13',
+    period: '11.30 – 12.20',
     headline:
-      'CORE PULSE 先做一輪 UI 與無障礙修正，第二週減掉前端的重依賴、/ask 改成 Markdown 排版；TOEIC Flow 的每日文法複習上線，Bubble-Beam 攻略站換了新的深色色板。',
+      'CORE PULSE 先做一輪 UI 與無障礙修正，第二週減掉前端的重依賴、/ask 改成 Markdown 排版，第三週首頁照新的設計系統重排；TOEIC Flow 的每日文法複習上線、全站介面跟著改版，Bubble-Beam 攻略站換了新的深色色板。',
     items: [
       {
         project: 'core-pulse',
@@ -112,13 +112,24 @@ export const WORKLOG: WorkLogMonth[] = [
           '/ask 的回答改用 Markdown 排版，出錯時會顯示原因並可直接重試；後端限流改成單一原子 upsert，SSE 串流補上逾時。',
       },
       {
+        project: 'core-pulse',
+        summary:
+          '12/15 首頁依 Stitch Terminal Editorial 設計系統重構排版與儀器元件，設計系統文件與雙平台首頁產物一併收進 repo；審查抓到的專案卡展開撐高同列、窄卡標頭截斷順序等版面問題修完後合併。',
+      },
+      {
         project: 'toeic-flow',
         summary:
           '每日 5 題文法 SRS 排程化，12/07 合併進主線；單字回合改成高頻字優先出題，部署流程也加上先套用 D1 migrations 的步驟。',
       },
       {
+        project: 'toeic-flow',
+        summary:
+          '12/16 全站介面依 Stitch 設計系統重構並補齊響應式版面，新增 DESIGN.md；先寫測試重現改版後的 10 個審查問題，再修好錯題本誤刪隱藏勾選、翻卡鍵盤操作等，合併進主線。',
+      },
+      {
         project: 'bubble-beam',
-        summary: '排行榜照每週節奏例行更新六輪（11/30、12/02、12/03、12/05、12/08、12/10）。',
+        summary:
+          '排行榜照每週節奏例行更新九輪（11/30、12/02、12/03、12/05、12/08、12/10、12/15、12/17、12/19）；12/15 也更新了賽事行事曆頁。',
       },
       {
         project: 'bubble-beam',
