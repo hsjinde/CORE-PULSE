@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { WORKLOG, PROJECT_META, type WorkLogMonth } from '@/content/worklog'
+import { WORKLOG, PROJECT_META, BOARD_MONTHS, type WorkLogMonth } from '@/content/worklog'
 
 /**
  * 專案進度看板的「可公開」契約。
@@ -102,8 +102,9 @@ describe('標點', () => {
 })
 
 describe('專案識別色', () => {
-  it('每個專案都對應到一個 --project-* 變數,不寫死色碼', () => {
+  it('每個專案都對應到一個 --project-* 變數(或已退役),不寫死色碼', () => {
     for (const [key, meta] of Object.entries(PROJECT_META)) {
+      if (meta.color === null) continue
       expect(meta.color, `${key} 應該用 var(--project-N) 而不是寫死色碼`).toMatch(
         /^var\(--project-[1-8]\)$/,
       )
@@ -124,8 +125,26 @@ describe('專案識別色', () => {
   })
 
   it('同一個 slot 不會被兩個專案共用', () => {
-    const slots = Object.values(PROJECT_META).map((m) => m.color)
+    const slots = Object.values(PROJECT_META)
+      .map((m) => m.color)
+      .filter((c) => c !== null)
     expect(new Set(slots).size, `識別色重複:${slots.join(', ')}`).toBe(slots.length)
+  })
+})
+
+describe('退役專案', () => {
+  /* ramp 滿了,新專案只能靠舊專案退役(color: null)讓出 slot。退役專案的舊紀錄可以
+     留在 archive,但如果它又有新進度寫進看板的三個月,卡片會靜默地變成灰色 ——
+     這時該決定的是「要不要復役、換掉誰」,不是讓它灰著上站。 */
+  it('退役專案不出現在看板的最新幾個月裡', () => {
+    for (const month of WORKLOG.slice(0, BOARD_MONTHS)) {
+      for (const item of month.items) {
+        expect(
+          PROJECT_META[item.project]?.color,
+          `${month.id} 的 ${item.project} 已退役,沒有識別色,不能放在看板上`,
+        ).not.toBeNull()
+      }
+    }
   })
 })
 

@@ -20,7 +20,8 @@ export function EntryCard({ item, index = 0 }: { item: WorkLogItem; index?: numb
   return (
     <m.li
       className="worklog-card"
-      style={{ '--project-color': meta.color } as CSSProperties}
+      // 退役專案(color: null)不掛 --project-color,CSS 會退回髮絲線色
+      style={meta.color ? ({ '--project-color': meta.color } as CSSProperties) : undefined}
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
