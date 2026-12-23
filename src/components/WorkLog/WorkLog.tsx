@@ -1,16 +1,13 @@
 import { useState, type CSSProperties } from 'react'
 import { m } from 'framer-motion'
 import { ScrollText } from 'lucide-react'
-import { WORKLOG, PROJECT_META, PROJECT_ORDER, type WorkLogMonth } from '@/content/worklog'
+import { WORKLOG, PROJECT_META, LEGEND_PROJECTS, BOARD_MONTHS, type WorkLogMonth } from '@/content/worklog'
 import MonthColumn from './MonthColumn'
 import ArchiveList from './ArchiveList'
 
 /* 進場動線統一走 DESIGN.md 的標準值:opacity 0 / y 28 → 0,ease-out-quint。
    framer 的 reducedMotion="user"(掛在 App.tsx)會自己把 y 位移吃掉。 */
 const EASE = [0.22, 1, 0.36, 1] as const
-
-/** 看板同時放幾個月。超過的收進 archive —— 月份會一直累積,版面不能跟著長。 */
-const BOARD_MONTHS = 3
 
 /**
  * 只留下某個專案的項目。整個月都沒有該專案就回傳 null,那一欄整欄不畫 ——
@@ -141,7 +138,7 @@ export default function WorkLog() {
           className="worklog-legend"
           aria-label="依專案篩選"
         >
-          {PROJECT_ORDER.map((key) => (
+          {LEGEND_PROJECTS.map((key) => (
             <li key={key}>
               <button
                 type="button"
@@ -152,7 +149,7 @@ export default function WorkLog() {
                 <span
                   aria-hidden="true"
                   className="worklog-dot"
-                  style={{ background: PROJECT_META[key].color }}
+                  style={{ background: PROJECT_META[key].color ?? undefined }}
                 />
                 {key}
               </button>

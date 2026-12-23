@@ -1694,7 +1694,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 }
 
 /* 卡片內的色點沿用同一個 --project-color,元件那邊不再逐一掛 inline 色 */
-.worklog-card .worklog-dot { background: var(--project-color); }
+.worklog-card .worklog-dot { background: var(--project-color, var(--border)); }
 
 /* hover 只換邊框色。不位移、不放大、不發光。 */
 .worklog-card:hover {

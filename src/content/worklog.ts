@@ -31,16 +31,22 @@
  *
  * 色彩在這裡是**冗餘提示**:專案名永遠寫在色條旁邊,所以就算兩個色相在小色條上
  * 不好分,識別也不會壞掉。
+ *
+ * ramp 滿了之後,新專案要上看板就得有舊專案**退役**:`color: null`,讓出 slot。
+ * 退役專案的舊紀錄照留(只會在 archive 裡),卡片退回髮絲線色、不出現在圖例。
+ * worklog.test.ts 會擋「退役專案出現在看板的三個月裡」,免得新進度靜默地變灰。
+ * 2026-12 agent-skills 退役,紫色(slot 7)交給 learn-go。
  */
-export const PROJECT_META: Record<string, { color: string }> = {
+export const PROJECT_META: Record<string, { color: string | null }> = {
   'core-pulse':   { color: 'var(--project-1)' }, // blue
   'toeic-flow':   { color: 'var(--project-2)' }, // orange
   'osaka-web':    { color: 'var(--project-3)' }, // aqua
   'bubble-beam':  { color: 'var(--project-4)' }, // yellow
   'my-note':      { color: 'var(--project-5)' }, // magenta
   'vps':          { color: 'var(--project-6)' }, // green
-  'agent-skills': { color: 'var(--project-7)' }, // violet
+  'learn-go':     { color: 'var(--project-7)' }, // violet(2026-12 接手 agent-skills)
   'watchdesk':    { color: 'var(--project-8)' }, // red
+  'agent-skills': { color: null },               // 退役,舊紀錄只在 archive
 }
 
 /**
@@ -51,6 +57,12 @@ export const PROJECT_META: Record<string, { color: string }> = {
  * 顏色跟著專案本身,不跟著它排第幾。
  */
 export const PROJECT_ORDER = Object.keys(PROJECT_META)
+
+/** 圖例只列還有識別色的專案 —— 退役專案不會出現在看板上,列了也篩不出東西。 */
+export const LEGEND_PROJECTS = PROJECT_ORDER.filter((key) => PROJECT_META[key].color !== null)
+
+/** 看板同時放幾個月。超過的收進 archive —— 月份會一直累積,版面不能跟著長。 */
+export const BOARD_MONTHS = 3
 
 export interface WorkLogItem {
   /** 專案識別字,用 repo / 網域的名字,不要用中文長句。必須是 PROJECT_META 的 key。 */
@@ -87,9 +99,9 @@ export interface WorkLogMonth {
 export const WORKLOG: WorkLogMonth[] = [
   {
     id: '2026-12',
-    period: '11.30 – 12.13',
+    period: '11.30 – 12.20',
     headline:
-      'CORE PULSE 先做一輪 UI 與無障礙修正，第二週減掉前端的重依賴、/ask 改成 Markdown 排版；TOEIC Flow 的每日文法複習上線，Bubble-Beam 攻略站換了新的深色色板。',
+      'CORE PULSE 先做一輪 UI 與無障礙修正，第二週減掉前端的重依賴、/ask 改成 Markdown 排版，第三週首頁照新的設計系統重排；TOEIC Flow 的每日文法複習上線、全站介面跟著改版，Bubble-Beam 攻略站換了新的深色色板，Go 自學排好了後面八課。',
     items: [
       {
         project: 'core-pulse',
@@ -112,13 +124,24 @@ export const WORKLOG: WorkLogMonth[] = [
           '/ask 的回答改用 Markdown 排版，出錯時會顯示原因並可直接重試；後端限流改成單一原子 upsert，SSE 串流補上逾時。',
       },
       {
+        project: 'core-pulse',
+        summary:
+          '12/15 首頁依 Stitch Terminal Editorial 設計系統重構排版與儀器元件，設計系統文件與雙平台首頁產物一併收進 repo；審查抓到的專案卡展開撐高同列、窄卡標頭截斷順序等版面問題修完後合併。',
+      },
+      {
         project: 'toeic-flow',
         summary:
           '每日 5 題文法 SRS 排程化，12/07 合併進主線；單字回合改成高頻字優先出題，部署流程也加上先套用 D1 migrations 的步驟。',
       },
       {
+        project: 'toeic-flow',
+        summary:
+          '12/16 全站介面依 Stitch 設計系統重構並補齊響應式版面，新增 DESIGN.md；先寫測試重現改版後的 10 個審查問題，再修好錯題本誤刪隱藏勾選、翻卡鍵盤操作等，合併進主線。',
+      },
+      {
         project: 'bubble-beam',
-        summary: '排行榜照每週節奏例行更新六輪（11/30、12/02、12/03、12/05、12/08、12/10）。',
+        summary:
+          '排行榜照每週節奏例行更新九輪（11/30、12/02、12/03、12/05、12/08、12/10、12/15、12/17、12/19）；12/15 也更新了賽事行事曆頁。',
       },
       {
         project: 'bubble-beam',
@@ -129,13 +152,18 @@ export const WORKLOG: WorkLogMonth[] = [
         project: 'my-note',
         summary: '12/10 跑完每月 wiki lint 並合併，健康檢查回到每月一次的節奏。',
       },
+      {
+        project: 'learn-go',
+        summary:
+          '12/10 一次產生第 4 到 11 課的範例與練習骨架，README 加上進度表；12/17 完成第 3 課 slice／map／range 的練習題，進度表標為完成並補上學習紀錄。',
+      },
     ],
   },
   {
     id: '2026-11',
     period: '11.01 – 11.29',
     headline:
-      '整個月的進度都在 Bubble-Beam：C1 環境一路劇烈變動，排行榜跑了九輪；中間修掉採用率混進錯誤牌表的問題，也救回被 YouTube 改版弄壞的影片腳本。',
+      '大部分進度在 Bubble-Beam：C1 環境一路劇烈變動，排行榜跑了九輪；中間修掉採用率混進錯誤牌表的問題，也救回被 YouTube 改版弄壞的影片腳本。另外開了 Go 自學專案，寫完前兩課。',
     items: [
       {
         project: 'bubble-beam',
@@ -161,6 +189,11 @@ export const WORKLOG: WorkLogMonth[] = [
         project: 'bubble-beam',
         summary:
           'YouTube 頻道頁十一月改版後，抓影片的腳本會安靜地把每支影片判成 0 觀看、9999 天，完全不報錯。改讀新欄位、認得 thousand／million／billion，實跑 6 個頻道 179 支，176 支跟原始頁面對得上，剩下 3 支是會員限定影片，本來就拿不到觀看數。Pokopia 建築靈感影片月初也重新整理成 32 支。',
+      },
+      {
+        project: 'learn-go',
+        summary:
+          '11/13 開了 Go 自學 repo，先寫好教學計畫，再完成第 1 課基礎與練習題；11/16 到 11/18 做完第 2 課 if／for／switch 的範例與練習，並開出第 3 課的骨架。',
       },
     ],
   },

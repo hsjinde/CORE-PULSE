@@ -151,7 +151,7 @@ project is always the same color. `--project-4` does not mean "in progress" the 
 | `--project-4` | yellow | `#c98500` | `#eda100` | bubble-beam |
 | `--project-5` | magenta | `#d55181` | `#e87ba4` | my-note |
 | `--project-6` | green | `#008300` | `#008300` | vps |
-| `--project-7` | violet | `#9085e9` | `#4a3aa7` | agent-skills |
+| `--project-7` | violet | `#9085e9` | `#4a3aa7` | learn-go（2026-12 起，原 agent-skills） |
 | `--project-8` | red | `#e66767` | `#e34948` | watchdesk |
 
 Three rules make the exception safe:
@@ -178,6 +178,13 @@ different values (`--project-8` `#e66767` / `#e34948` vs `--accent-red` `#ff453a
 ever appears as a `#worklog` card's left stripe and dot, never on a status, an alert, or a
 destructive control. Nothing outside the board reads red as identity, so "red means error"
 still holds everywhere else. A ninth project does not get a ninth slot — see rule 3.
+
+**Retiring a project frees its slot.** When a new project needs a color, an old one is retired
+instead: `PROJECT_META` sets its `color` to `null`. Its past entries stay in the archive with the
+hairline `--border` stripe and dot, and it drops out of the legend. `worklog.test.ts` fails if a
+retired project shows up in the board's `BOARD_MONTHS` window — that is a call to un-retire it
+and pick whom to swap, not to let it ship grey. In 2026-12 **agent-skills** (one entry, 2026-07)
+was retired and slot 7 went to **learn-go**; the slot keeps its hue, so CVD order is unchanged.
 
 ### Brass — the Footer's warm accent
 
