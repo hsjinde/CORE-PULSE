@@ -11,7 +11,7 @@ sensitivity: public
 - 問題：知識圖譜要用 SPARQL 才查得動，多數人不會寫。論文讓使用者直接用英文問句查 DBpedia
 - 方法：把問句轉查詢當成多標籤分類，每一種 RDF triple 是一個標籤。用 Python（TensorFlow／Keras）訓練 LSTM／Bi-LSTM 分類器，輸入 GloVe、BERT 與詞性嵌入，比較 Binary Relevance（BR）與 Classifier Chains；再提出 Ensemble BR，用另一個模型學標籤之間的關聯
 - 分工：第一階段的實體標註（Entity Type Tagger）是和研究所同屆一起做的；第二階段由我完成，包含多標籤模型的訓練，以及用預測結果產生 SPARQL、查詢並篩選答案
-- 結果：Ensemble BR 在 QALD-7／8／9 與 LC-QuAD 的查詢結構預測準確率是 82.6%／93.94%／76.82%／76.1%。LC-QuAD 上比單獨用 BR 的 64.1% 高 12 個百分點，比前作 LP 的 75.5% 高 0.6 個百分點
+- 結果：Ensemble BR 在 QALD-7／8／9 與 LC-QuAD 的查詢結構預測準確率是 82.6%／93.94%／76.82%／76.1%（各取 GloVe 與 BERT 中較高的結果）。LC-QuAD 上比單獨用 BR 的 64.1% 高 12 個百分點，比前作 LP 的 75.5% 高 0.6 個百分點
 - 和 RAG 的關係：兩者都要先弄懂問題、找到對的資料，再組出答案。當時查的是知識圖譜，現在查的是文件
 - 論文：https://ieeexplore.ieee.org/document/10230082
 
@@ -19,8 +19,8 @@ sensitivity: public
 
 - 放在自架郵件主機上的唯讀巡檢工具，由 systemd timer 每五分鐘跑一次，和上一次的結果比較；它是命令列工具，不是網站
 - 起因：fail2ban 顯示正常，實際上漏算了大部分登入失敗，看狀態或儀表板查不出來
-- 做法：用三種獨立的方式計算登入失敗，數字對不起來就示警。規則先觸發才呼叫 LLM 寫摘要；LLM 的每一句都要附依據，沒有依據的會刪掉，因果推論只標成假設
-- 隱私：IP、信箱和主機名稱在送給 LLM 或 Discord 前會換成代號，再由另一支獨立的檢查確認沒有外洩
+- 做法：用三種獨立的方式計算登入失敗，數字對不起來就示警。規則先觸發才呼叫 LLM 寫摘要；LLM 摘要裡的每一項判斷都要附依據，沒有依據的會刪掉，因果推論只標成假設
+- 隱私：IP、信箱和主機名稱在送給 LLM 或 Discord 前會換成代號，再由另一支獨立的檢查確認沒有殘留的 IP、信箱和路徑
 - 技術：Python、SQLite、OpenAI 相容 API、systemd、GitHub Actions；Docker Compose 只用在整合測試
 - 結果：用當時的日誌重播，212 筆登入失敗中有 210 筆是原本的規則看不到的，工具能抓出這個落差
 - 程式碼：https://github.com/hsjinde/watchdesk
@@ -29,14 +29,14 @@ sensitivity: public
 
 - 把我的 Obsidian 筆記庫變成公開網站（note.19980803.xyz），單一 Cloudflare Worker（Hono）同時服務 React SPA 與 API
 - GitHub webhook 增量同步至 KV 並重建索引；線上編輯透過 GitHub Contents API 自動 commit 回 vault
-- AI 問答是用關鍵字檢索的 RAG：比對標題、標籤和摘要，挑出最多四篇筆記，交給 Workers AI 只根據這些內容回答；目前沒有用 embedding 或向量檢索
+- AI 問答是用關鍵字檢索的 RAG：比對標題、標籤和摘要，挑出最多四篇筆記，交給 Workers AI 只根據這些內容回答；目前沒有用 embedding 或向量檢索；問答需要登入，只有我自己使用
 - 私有目錄以白名單隔離，不會出現在公開頁面與 API
 
 ## TOEIC Flow — 多益每日練習
 
 - 把自己整理的多益筆記做成每天約十五分鐘的練習，手機和電腦的進度會同步
 - build 時把 Markdown 解析成靜態題庫；作答紀錄先存瀏覽器，再同步到 Cloudflare D1（SQLite）；複習時間用間隔重複（SRS）安排
-- 29 章教材筆記轉成 1035 題，並有查重工具擋掉重複題目
+- 69 章文法筆記，共 1035 題文法題，並有查重工具擋掉重複題目
 - 程式碼：https://github.com/hsjinde/TOEIC-Flow
 
 ## Discord AI 助理

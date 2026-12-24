@@ -145,6 +145,7 @@ export default function Hero() {
         >
           {[
             { icon: Code2,        label: 'github ↗',   href: 'https://github.com/hsjinde' },
+            { icon: ArrowDown,    label: 'resume (en)', href: '/resume-en.pdf' },
             { icon: ExternalLink, label: 'linkedin ↗', href: 'https://www.linkedin.com/in/%E6%99%89%E5%BE%B7-%E6%9E%97-99421a237/' },
           ].map(({ icon: Icon, label, href }, idx) => (
             /* 分隔線與連結都是 .hero-social-row 的直接子項,間距統一由那裡的 gap 給 */

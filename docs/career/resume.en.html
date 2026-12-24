@@ -62,8 +62,8 @@ data processing, and LLM applications, and I am currently learning Go. With a se
   <div class="item-head"><b>watchdesk: mail server monitoring tool (open source)</b><span class="meta">github.com/hsjinde/watchdesk</span></div>
   <ul>
     <li>Built after fail2ban reported a healthy status while missing most failed logins</li>
-    <li>Compares three independent counts of failed logins; calls an LLM only after a rule fires, and drops any generated statement without evidence</li>
-    <li>Replaces IPs, mailboxes, and hostnames with pseudonyms before data leaves the host, then runs a separate leak check</li>
+    <li>Compares three independent counts of failed logins; calls an LLM only after a rule fires, and drops generated claims that cite no evidence</li>
+    <li>Replaces IPs, mailboxes, and hostnames with pseudonyms before data leaves the host, then separately checks for leftover IPs, mailboxes, and paths</li>
     <li>Replaying the incident log exposed 210 of 212 failed logins missed by the original filter. Python, SQLite, systemd, GitHub Actions</li>
   </ul>
 </div>
@@ -77,7 +77,7 @@ data processing, and LLM applications, and I am currently learning Go. With a se
 <div class="item">
   <div class="item-head"><b>TOEIC Flow: daily practice app (open source)</b><span class="meta">github.com/hsjinde/TOEIC-Flow</span></div>
   <ul>
-    <li>Parses 29 chapters of study notes into 1,035 questions, schedules spaced repetition, and syncs progress with Cloudflare D1 (SQLite)</li>
+    <li>Turns 69 chapters of grammar notes into 1,035 grammar questions, schedules spaced repetition, and syncs progress with Cloudflare D1 (SQLite)</li>
   </ul>
 </div>
 <div class="item">

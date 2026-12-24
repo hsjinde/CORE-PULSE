@@ -54,7 +54,7 @@ export default function Research() {
               Enhancing SPARQL Query Performance With Recurrent Neural Networks
             </h3>
             <p className="text-body" style={{ fontSize: '0.875rem', marginBottom: 28 }}>
-              由碩士論文《多標籤文檔分類應用於問答系統之研究》發展而來，中興大學資訊管理學系，2020/9 – 2023/1。
+              由碩士論文《多標籤文檔分類用於自然語言問答系統之研究》發展而來，中興大學資訊管理學系，2020/9 – 2023/1。
             </p>
 
             <dl className="research-notes">
@@ -76,7 +76,7 @@ export default function Research() {
               ))}
             </div>
             <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 24 }}>
-              Ensemble BR 在四個公開資料集的查詢結構預測準確率，整組標籤全對才算對。
+              Ensemble BR 在四個公開資料集的查詢結構預測準確率，整組標籤全對才算對；各取 GloVe 與 BERT 中較高的結果。
             </p>
 
             <div className="flex items-center gap-4 flex-wrap">

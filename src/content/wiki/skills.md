@@ -9,7 +9,7 @@ sensitivity: public
 
 - **Python** 是主力語言，研究、資料處理和 LLM 應用都用它
 - **詞嵌入與模型訓練**：研究所用 TensorFlow／Keras、GloVe、BERT 訓練多標籤分類模型
-- **LLM 應用**：watchdesk 用 LLM 寫異常摘要，並用程式檢查每一句有沒有依據；這個網站的 /ask 是 SSE 串流的 LLM 對話
+- **LLM 應用**：watchdesk 用 LLM 寫異常摘要，並用程式檢查摘要裡的每一項判斷有沒有依據；這個網站的 /ask 是 SSE 串流的 LLM 對話
 - **RAG**：my-note-web 的筆記問答用關鍵字檢索加 Workers AI。向量檢索還在學，沒有上線的作品
 - **prompt 設計**：系統提示、回答範圍限制、要求模型附依據
 

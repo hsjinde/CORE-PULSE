@@ -1035,7 +1035,6 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
 }
 .bento-col-3  { grid-column: span 3; }
 .bento-col-4  { grid-column: span 4; }
-.bento-col-5  { grid-column: span 5; }
 .bento-col-6  { grid-column: span 6; }
 .bento-col-8  { grid-column: span 8; }
 
@@ -1499,7 +1498,6 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   .bento-grid { grid-template-columns: repeat(6, 1fr); }
   .bento-col-3,
   .bento-col-4,
-  .bento-col-5,
   .bento-col-6,
   .bento-col-8 { grid-column: span 6; }
 
@@ -1534,7 +1532,6 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   }
   .bento-col-3,
   .bento-col-4,
-  .bento-col-5,
   .bento-col-6,
   .bento-col-8 { grid-column: span 1; }
 

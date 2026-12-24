@@ -61,8 +61,8 @@
   <div class="item-head"><b>watchdesk — 郵件主機巡檢工具（開源）</b><span class="meta">github.com/hsjinde/watchdesk</span></div>
   <ul>
     <li>問題：fail2ban 顯示正常，卻漏算大部分登入失敗，儀表板查不出來</li>
-    <li>用三種獨立方式計算登入失敗並互相比對；規則觸發後才呼叫 LLM 寫摘要，沒有依據的句子由程式刪除</li>
-    <li>IP、信箱、主機名稱在送出前換成代號，並由獨立的檢查確認沒有外洩</li>
+    <li>用三種獨立方式計算登入失敗並互相比對；規則觸發後才呼叫 LLM 寫摘要，沒有依據的判斷由程式刪除</li>
+    <li>IP、信箱、主機名稱在送出前換成代號，並由獨立的檢查確認沒有殘留的 IP、信箱和路徑</li>
     <li>以當時的日誌重播，抓出 212 筆登入失敗中有 210 筆未被原規則計入；Python、SQLite、systemd、GitHub Actions</li>
   </ul>
 </div>
@@ -76,7 +76,7 @@
 <div class="item">
   <div class="item-head"><b>TOEIC Flow — 多益每日練習（開源）</b><span class="meta">github.com/hsjinde/TOEIC-Flow</span></div>
   <ul>
-    <li>將 29 章教材筆記解析成 1035 題，以間隔重複安排複習，用 Cloudflare D1（SQLite）同步跨裝置進度</li>
+    <li>將 69 章文法筆記整理成 1035 題文法題，以間隔重複安排複習，用 Cloudflare D1（SQLite）同步跨裝置進度</li>
   </ul>
 </div>
 <div class="item">

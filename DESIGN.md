@@ -65,18 +65,21 @@ background can span the entire viewport width without a visible boundary. Sectio
 
 1. **Hero** — name/role intro, availability badge, CTAs.
 2. **About** (`About`) — bio statement + real portrait photo (`about-portrait-img`).
-3. **Skills & Infrastructure** (`BentoGrid`) — the detailed Bento grid; 2026-07 revamp leads
-   with the self-hosted services card (SERVICES list) and open-source agent tools.
-4. **Career Timeline** (`WorkTimeline`) — full-width hairline table: year on the left, employer
-   and dates on the right, `total experience` readout bar at the bottom (real data).
-5. **Projects** — two-column instrument cards (2+2+1; the last card spans both columns, single
-   column ≤768px). The header strip carries glyph + index, `~/projects/<slug>` and the status;
+3. **Research** (`Research`) — one card for the IEEE Access paper: problem, method, own part,
+   relevance, and the four absolute accuracy figures (no "+N%", the baselines differ).
+4. **Projects** — two-column instrument cards (1+2+1: the flagship first card spans both
+   columns and starts unfolded, a lone last card also spans both; single column ≤768px), followed by
+   a compact `more-projects` list. The header strip carries glyph + index, `~/projects/<slug>` and the status;
    when the card is narrow it drops the `~/projects/` prefix first, then the glyph, so the slug is
    the last thing to truncate (container queries on `.project-term-header`). `~/result` is always
    visible; `~/problem` and `~/solution` sit behind the `❯` toggle. Cards in a row are equal height
    while all are folded; once any card is open the grid switches to `align-items: start`.
-6. **Project board** (`WorkLog`, `#worklog`) — each month is its own hairline panel.
-7. **Footer**.
+5. **Skills** (`BentoGrid`) — terminal card, four skill groups (items still being learned say so in
+   the label), AI tools / open-source agent skills, and the self-hosted services list.
+6. **Career Timeline** (`WorkTimeline`) — full-width hairline table: year on the left, employer
+   and dates on the right, `total experience` readout bar at the bottom (real data).
+7. **Project board** (`WorkLog`, `#worklog`) — each month is its own hairline panel.
+8. **Footer**.
 
 The former `FeaturedSlider` (auto-advancing placeholder slides) was never mounted and has been
 deleted along with its CSS and tokens (`--slide-scrim-*`, `--placeholder-glow/-glyph`,
@@ -85,7 +88,7 @@ deleted along with its CSS and tokens (`--slide-scrim-*`, `--placeholder-glow/-g
 
 `SignalField` is mounted **once**, in `Home.tsx`, as a viewport-sized `position: fixed` layer
 (`z-index: 0`, first in tree order) — not per section. The sections it shows through (Hero,
-About, Bento, Timeline, Projects, Footer) carry no background of their own; the body's
+About, Research, Projects, Bento, Timeline, Footer) carry no background of their own; the body's
 `--bg-primary` is the ground. `WorkLog` keeps its opaque `--bg-secondary` and so still covers
 the field inside the 1150px column; only the gutters beside it show the field.
 

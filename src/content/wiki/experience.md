@@ -11,7 +11,7 @@ sensitivity: public
 
 ## 國立中興大學 資訊管理學系 碩士（2020/9 – 2023/1）
 
-研究方向是自然語言處理與知識圖譜問答。碩士論文是《多標籤文檔分類應用於問答系統之研究》，後續成果與指導教授等人合著，發表於 **IEEE Access**（Vol. 11, 2023, pp. 92209–92224, DOI: 10.1109/ACCESS.2023.3308691）：《Enhancing SPARQL Query Performance With Recurrent Neural Networks》。作者依序是 Yi-Hui Chen、Eric Jui-Lin Lu、Jin-De Lin，我是第三作者。
+研究方向是自然語言處理與知識圖譜問答。碩士論文是《多標籤文檔分類用於自然語言問答系統之研究》，後續成果與指導教授等人合著，發表於 **IEEE Access**（Vol. 11, 2023, pp. 92209–92224, DOI: 10.1109/ACCESS.2023.3308691）：《Enhancing SPARQL Query Performance With Recurrent Neural Networks》。作者依序是 Yi-Hui Chen、Eric Jui-Lin Lu、Jin-De Lin，我是第三作者。
 
 研究內容、分工和結果見「我的代表專案」。
 
