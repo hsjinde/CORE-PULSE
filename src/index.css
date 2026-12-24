@@ -1054,6 +1054,24 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   z-index: 1;
 }
 
+/* ─── Research ───────────────────────────────────────────────── */
+.research-card { padding: clamp(20px, 4vw, 40px); }
+.research-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px 40px;
+  margin-bottom: 32px;
+}
+.research-notes dt { margin-bottom: 8px; }
+.research-notes dd { font-size: 0.875rem; }
+.research-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
 /* ─── Bento 讀數清單:整列即點擊目標 ─────────────────────────────
    self-hosted 服務與 agent skills 的清單。原本只有 18–20px 的名稱可點;
    改成整列(名稱＋說明)都是 <a>,手機上說明換行後一列本來就 >44px,
@@ -1101,7 +1119,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 }
 .bento-text-link:hover { color: var(--text-primary); }
 
-/* security 卡右下的 /telemetry 入口 —— 套用 .btn-outline 雙主題 token 的緊湊尺寸 */
+/* self-hosted 卡右下的 /telemetry 入口 —— 套用 .btn-outline 雙主題 token 的緊湊尺寸 */
 .bento-scope-link {
   padding: 8px 12px;
   font-size: 0.75rem;
@@ -1968,7 +1986,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
     margin: -13px 0;
   }
 
-  /* security 卡右下的 /telemetry 入口,py-2 + 11px 字只有 35px */
+  /* self-hosted 卡右下的 /telemetry 入口,py-2 + 11px 字只有 35px */
   .bento-scope-link { min-height: 44px; }
 
   /* 看板圖例篩選晶片在觸控裝置上補齊 44px 高度 */

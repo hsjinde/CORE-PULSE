@@ -6,7 +6,7 @@ brand
 
 ## Users
 
-- 招募方 / Hiring managers、資深工程同儕:快速判斷「這個人是不是真的懂 SRE 與 AI 系統」。
+- 招募方 / Hiring managers、資深工程同儕:快速判斷「這個人能不能做 NLP / LLM 應用開發」。
 - 技術讀者:透過 Blog 與 Telemetry 展示頁了解作者的工程思路。
 - 站主本人(Ethan):直接維護網站內容與文章資料。
 
@@ -14,7 +14,7 @@ brand
 
 ## Product Purpose
 
-CORE PULSE 是 SRE / AI Systems 開發者的個人品牌網站。設計本身就是作品:
+CORE PULSE 是 NLP 研究出身、用 Python 做 LLM 應用的開發者個人網站。設計本身就是作品:
 網站要「示範」作者的工程品味 —— 精準、可靠、對細節有紀律。
 成功 = 訪客會問「這是怎麼做的?」而不是「這是哪個模板?」
 

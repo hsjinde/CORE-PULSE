@@ -45,17 +45,10 @@ export default function About() {
                 fontFamily: 'var(--font-heading)',
               }}
             >
-              我是 Ethan。白天寫資安軟體，
-              下班顧一台自己的 VPS。
+              我是 Ethan，碩士做自然語言處理，現在用 Python 做 LLM 應用。
             </m.h2>
-            <m.p variants={item} className="text-body" style={{ maxWidth: 560, marginBottom: 16 }}>
-              本業是資安軟體開發，日常就是 CVE 研究跟防毒引擎。下班的時間大多花在自架服務上：
-              郵件系統、LLM 代理、AI 助理、筆記站，全部 Docker 化跑在 VPS 上，用 Cloudflare
-              串起來，push 上去就自動部署。平常收信、查筆記用的就是這套。
-            </m.p>
             <m.p variants={item} className="text-body" style={{ maxWidth: 560 }}>
-              研究所做的是 NLP，碩論用 RNN 把自然語言轉成 SPARQL 查詢。至於為什麼什麼都自己架，
-              原因很簡單：文件沒寫的坑，架下去才會知道。
+              研究所在中興大學資管所，研究怎麼把一般問句轉成知識圖譜的查詢語法。現在也在學 Go。我有資安背景，資料送進 LLM 前會先想好哪些要遮蔽。
             </m.p>
           </div>
 

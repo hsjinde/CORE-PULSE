@@ -11,7 +11,7 @@
 
 <br />
 
-> **Security Software Engineer / Self-Hosted Infra Builder** 的個人品牌網站。
+> **NLP 研究出身、用 Python 做 LLM 應用** 的個人網站。
 > Terminal Editorial 視覺系統 × Cloudflare 邊緣 Serverless × 全頁 LLM 問答。
 
 設計本身就是作品：這個站要示範作者的工程品味——精準、可靠、對細節有紀律。
@@ -35,11 +35,12 @@
 
 | 區塊 | 內容 |
 |------|------|
-| **Hero** | 四種角色的打字機輪播、捲動視差、`SignalField` canvas 背景 |
+| **Hero** | 三種角色的打字機輪播、捲動視差、`SignalField` canvas 背景 |
 | **About** | 自述段落 + 真實人像照 |
-| **Skills & Infrastructure**（Bento） | 互動終端機卡、自架服務清單、IEEE Access 研究、資安、CI/CD、開源 Claude Code Skills、Core Stack |
-| **Career Timeline** | 垂直排列的真實工作經歷 |
-| **Projects** | 五張專案卡（RNN × SPARQL、Self-Hosted Mail Stack、my-note-web、Osaka-web、CORE PULSE 本站） |
+| **Research** | IEEE Access 論文：問題、方法、分工、四個資料集的準確率 |
+| **Projects** | 四張專案卡（watchdesk、my-note-web、TOEIC Flow、Discord AI 助理）加上精簡的更多作品清單 |
+| **Skills**（Bento） | 互動終端機卡、四組技能、AI 工具與開源 Claude Code Skills、自架服務清單 |
+| **Career Timeline** | 工作與學歷，各一行 |
 | **專案進度看板** | 逐月的出貨帳本，一欄一個月，資料是版控在 repo 裡的 [worklog.ts](src/content/worklog.ts) |
 | **Footer** | mailto 主行動鈕、站內導覽、key-value 聯絡清單，加上三個真實讀數（build / lcp / edge api） |
 

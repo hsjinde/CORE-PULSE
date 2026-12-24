@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>林晉德 Ethan Lin — Resume</title>
+<style>
+  @page { size: A4; margin: 11mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 9pt; line-height: 1.38; color: #2b2b2b;
+    max-width: 178mm; margin: 0 auto; padding: 24px 8px;
+  }
+  h1 { font-size: 20pt; font-weight: 700; letter-spacing: .5px; }
+  h1 .en { font-size: 12pt; font-weight: 600; color: #555; margin-left: 6px; }
+  .role { font-size: 10.5pt; color: #444; margin-top: 2px; }
+  .contact { font-size: 8.5pt; color: #777; margin-top: 4px; }
+  .contact a { color: #777; text-decoration: none; }
+  .summary { margin: 10px 0 4px; color: #333; }
+  h2 {
+    font-size: 10.5pt; font-weight: 700; color: #1a1a1a;
+    border-bottom: 1px solid #d9d9d9; padding-bottom: 3px;
+    margin: 10px 0 5px;
+  }
+  .item { margin-bottom: 6px; }
+  .item-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .item-head b { font-size: 10pt; }
+  .item-head .meta { font-size: 8.5pt; color: #888; white-space: nowrap; margin-left: 12px; }
+  ul { margin: 3px 0 0 16px; }
+  li { margin-bottom: 2px; }
+  .cite { font-size: 9pt; color: #333; margin-bottom: 3px; }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ethan Lin<span class="en">Jin-De Lin</span></h1>
+  <div class="role">NLP and LLM Application Developer</div>
+  <div class="contact">ethan19980803@gmail.com · github.com/hsjinde · 19980803.xyz</div>
+</header>
+
+<p class="summary">
+Master's research in natural language processing and co-author of an IEEE Access paper. I work mainly in Python, for model training,
+data processing, and LLM applications, and I am currently learning Go. With a security background, I consider data redaction and prompt injection when building LLM features.
+</p>
+
+<h2>Research &amp; Publication</h2>
+<div class="item">
+  <p class="cite">Y.-H. Chen, E. J.-L. Lu, and <b>J.-D. Lin</b>, “Enhancing SPARQL Query Performance With Recurrent Neural Networks”, <i>IEEE Access</i>, vol. 11, pp. 92209–92224, 2023. DOI: 10.1109/ACCESS.2023.3308691</p>
+  <ul>
+    <li>Translates English questions into SPARQL so that people who do not know the query language can search DBpedia</li>
+    <li>Framed the task as multi-label classification; trained LSTM/Bi-LSTM models in Python (TensorFlow/Keras) on GloVe, BERT, and POS embeddings, with Ensemble BR to learn correlations between labels</li>
+    <li>My part: multi-label model training, SPARQL generation, querying, and answer filtering. Entity tagging, the first stage, was done with fellow graduate students</li>
+    <li>Ensemble BR accuracy: 82.6% / 93.94% / 76.82% on QALD-7/8/9 and 76.1% on LC-QuAD</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="item">
+  <div class="item-head"><b>watchdesk: mail server monitoring tool (open source)</b><span class="meta">github.com/hsjinde/watchdesk</span></div>
+  <ul>
+    <li>Built after fail2ban reported a healthy status while missing most failed logins</li>
+    <li>Compares three independent counts of failed logins; calls an LLM only after a rule fires, and drops any generated statement without evidence</li>
+    <li>Replaces IPs, mailboxes, and hostnames with pseudonyms before data leaves the host, then runs a separate leak check</li>
+    <li>Replaying the incident log exposed 210 of 212 failed logins missed by the original filter. Python, SQLite, systemd, GitHub Actions</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><b>my-note-web: notes site with AI Q&amp;A (open source)</b><span class="meta">note.19980803.xyz</span></div>
+  <ul>
+    <li>Syncs Obsidian notes to Cloudflare KV through GitHub webhooks and commits web edits back to the vault</li>
+    <li>Q&amp;A uses RAG with keyword retrieval: selects up to four notes, and Workers AI answers only from them</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><b>TOEIC Flow: daily practice app (open source)</b><span class="meta">github.com/hsjinde/TOEIC-Flow</span></div>
+  <ul>
+    <li>Parses 29 chapters of study notes into 1,035 questions, schedules spaced repetition, and syncs progress with Cloudflare D1 (SQLite)</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><b>Discord AI assistant</b><span class="meta">self-hosted on a VPS</span></div>
+  <ul>
+    <li>Deployed and configured the open-source Hermes Agent; wrote daily sync scripts and configuration backups that keep secrets out of the repo</li>
+  </ul>
+</div>
+<div class="item">
+  <div class="item-head"><b>Self-hosted mail system (open source)</b><span class="meta">github.com/hsjinde/mail-server</span></div>
+  <ul>
+    <li>Runs Postfix, Dovecot, OpenDKIM, and a Django admin interface with Docker Compose; in daily use</li>
+  </ul>
+</div>
+
+<h2>AI Tools</h2>
+<ul>
+  <li>Daily use of Claude Code, multi-agent workflows, and MCP connectors; author of 4 open-source Claude Code skills (skills.sh/hsjinde)</li>
+</ul>
+
+<h2>Skills</h2>
+<ul>
+  <li><b>NLP &amp; LLM</b>: Python, RAG, embeddings, prompt design, TensorFlow/Keras, vector search (learning)</li>
+  <li><b>Backend &amp; Data</b>: Python, Go (learning), C (basic), SQL, SQLite, Docker, Linux</li>
+  <li><b>Frontend</b>: React &nbsp; <b>Other</b>: AI security, security fundamentals</li>
+</ul>
+
+<h2>Experience &amp; Education</h2>
+<div class="item-head"><b>Ministry of National Defense, Taiwan: Security Software Engineer</b><span class="meta">Nov 2023 – Present</span></div>
+<div class="item-head"><b>National Chung Hsing University: M.S., Management Information Systems</b><span class="meta">Sep 2020 – Jan 2023</span></div>
+
+</body>
+</html>

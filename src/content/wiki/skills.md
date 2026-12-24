@@ -1,36 +1,39 @@
 ---
 title: 我的技術棧
 category: skills
-tags: [security, backend, cloudflare, docker, ai]
+tags: [nlp, llm, rag, python, go, docker]
 sensitivity: public
 ---
 
-我的技術棧分成三塊：本業（資安）、自架基礎設施（side project，但都是實際在跑的服務）、以及研究所打下的 AI 底子。
+## NLP 與 LLM
 
-## 資安（本業）
+- **Python** 是主力語言，研究、資料處理和 LLM 應用都用它
+- **詞嵌入與模型訓練**：研究所用 TensorFlow／Keras、GloVe、BERT 訓練多標籤分類模型
+- **LLM 應用**：watchdesk 用 LLM 寫異常摘要，並用程式檢查每一句有沒有依據；這個網站的 /ask 是 SSE 串流的 LLM 對話
+- **RAG**：my-note-web 的筆記問答用關鍵字檢索加 Workers AI。向量檢索還在學，沒有上線的作品
+- **prompt 設計**：系統提示、回答範圍限制、要求模型附依據
 
-- CVE 弱點研究、防毒相關軟體開發（工作內容，細節不公開）
-- Python / C / Java
+## 後端與資料
 
-## 自架基礎設施（實際在跑）
-
-- **Docker**：VPS 上常駐八個容器——Postfix、Dovecot、OpenDKIM 組成完整郵件系統（ethan@19980803.xyz 真的收得到信、每天在用），加上 Django、nginx、certbot 與 LLM proxy
-- **Cloudflare**：Pages / Pages Functions / D1 / R2 / Tunnel / Zero Trust，這個網站的整套後端都跑在 Cloudflare 邊緣上
-- **GitHub Actions**：push 到 main 自動 type-check、build、部署
-- **RackNerd VPS**：我的實驗機房
+- **Python**、**SQL**、**SQLite**（watchdesk 的歷史紀錄、Cloudflare D1）
+- **Go**：學習中，目前在練基礎語法，還沒有用 Go 完成的作品
+- **C**：基礎程度。C++ 沒有實務經驗
+- **Docker**、**Linux**（本機用 WSL2，另外維運一台 VPS）、GitHub Actions
 
 ## 前端
 
-- React 19 / TypeScript / Vite（這個網站就是作品）
+- **React**，自己的作品需要介面時使用
 
-## AI / 資料
+## 其他
 
-- 部署維運開源專案 **CLIProxyAPI** 統一管理 LLM API（代理本身是開源專案；/ask 頁面的 SSE 串流、限流、prompt guardrails 則是我自己實作的）
-- **RAG 應用**：my-note-web 的筆記問答就是一套 RAG——以 Obsidian 筆記為知識庫做檢索、用 Cloudflare Workers AI 生成回答
-- **Agentic 工具開發**：寫過四個開源 Claude Code skills——server-security-audit（Docker 伺服器唯讀安全掃描）、cloudflare-use（D1 / R2 直連 REST 操作）、ui-fix-verify（UI 修改強制截圖驗證）、note-maintain（Obsidian 筆記庫自動化維護），都是自己每天在用的工具，全部上架 skills.sh
-- OpenClaw / Hermes AI 助理，串 Discord 使用
-- 研究所時期：PyTorch、RNN、多標籤學習（BR / CC / Ensemble BR），成果發表於 IEEE Access
+- **AI 安全**：資料送進 LLM 前先遮蔽敏感資訊；/ask 會過濾角色切換標記、限流，並限制回答範圍
+- **資安基礎**
 
-## 老實說，正在補的
+## AI 工具
 
-Kubernetes、Prometheus / Grafana、正式的 on-call 輪值——這些我還沒有實務經驗，這點我不會假裝。但它們已經在補課清單上：下一步是在 VPS 上架 K3s，並用 Prometheus / Grafana 監控自家郵件系統。SRE 是我正在靠自架服務一步步累積手感的方向。
+- 日常用 Claude Code 開發，會把工作分給多個 agent，也使用 MCP 連接器接 GitHub、Cloudflare 等服務
+- 寫過四個開源 Claude Code skills：server-security-audit、cloudflare-use、ui-fix-verify、note-maintain，都上架 skills.sh
+
+## 正在補的
+
+Go、向量資料庫與向量檢索、GPU 加速。這些我還沒有完整作品，被問到會照實說。

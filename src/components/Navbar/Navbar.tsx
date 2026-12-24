@@ -8,9 +8,10 @@ const MOBILE_DRAWER_ID = 'mobile-nav-drawer'
 
 const navLinks: { href: string; label: string; external?: boolean; route?: boolean }[] = [
   { href: '#about',    label: 'About'    },
+  { href: '#research', label: 'Research' },
+  { href: '#projects', label: 'Projects' },
   { href: '#skills',   label: 'Skills'   },
   { href: '#work',     label: 'Work'     },
-  { href: '#projects', label: 'Projects' },
   { href: '#worklog',  label: 'Worklog'  },
   { href: '#contact',  label: 'Contact'  },
   { href: '/ask',      label: 'Ask', route: true },
@@ -223,11 +224,14 @@ export default function Navbar() {
         {/* ── GitHub CTA + 主題切換 ─────────────────── */}
         <div className="hidden md:flex" style={{ alignItems: 'center', gap: 12 }}>
           <ThemeToggle />
-          <a href="https://github.com/hsjinde" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ padding: '9px 14px' }}>
-            <Code2 size={14} />
-            github
-            <span aria-hidden="true" style={{ color: 'var(--text-tertiary)' }}>↗</span>
-          </a>
+          {/* 平板寬度放不下八個連結加這顆按鈕;Hero 與 footer 都還有 GitHub 連結 */}
+          <span className="hidden lg:block">
+            <a href="https://github.com/hsjinde" target="_blank" rel="noopener noreferrer" className="btn-outline" style={{ padding: '9px 14px' }}>
+              <Code2 size={14} />
+              github
+              <span aria-hidden="true" style={{ color: 'var(--text-tertiary)' }}>↗</span>
+            </a>
+          </span>
         </div>
 
         {/* ── Mobile：主題切換 + 漢堡 ───────────────── */}

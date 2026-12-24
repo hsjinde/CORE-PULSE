@@ -1,6 +1,6 @@
 /* ─── 終端機腳本（真實對應技能）──────────────────────────────── */
 export const TERMINAL_SCRIPT: { cmd: string; output: string[] }[] = [
-  { cmd: 'whoami', output: ['ethan — security software engineer'] },
+  { cmd: 'whoami', output: ['ethan — nlp research, llm apps in python'] },
   {
     cmd: 'ls ~/self-hosted',
     output: ['mail/  llm-proxy/  notes/  osaka/', 'status: all live'],

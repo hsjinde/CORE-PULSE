@@ -2,8 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { m, useInView } from 'framer-motion'
 import {
-  Server, Shield, Cpu, Activity, Globe, Code2,
-  GitBranch, Bot, Flag,
+  Server, Shield, Cpu, Database, Code2, Bot,
 } from 'lucide-react'
 import TerminalCard from './TerminalCard'
 import { NOTES_URL } from '@/lib/notes'
@@ -55,7 +54,7 @@ const SERVICES: {
   { name: 'llm-proxy', desc: 'CLIProxyAPI 統一管理各家模型 API，/ask 的大腦' },
   { name: 'notes',     desc: 'Obsidian 筆記庫上網，兼 AI 知識庫',                 href: NOTES_URL },
   { name: 'osaka',     desc: '旅遊儀表板，收藏用 D1 跨裝置同步',                  href: 'https://osaka.19980803.xyz/' },
-  { name: 'www',       desc: '本站：React 19 + Pages Functions + D1 / R2' },
+  { name: 'www',       desc: '本站：React 19 + Pages Functions + D1' },
 ]
 
 /* 卡片標頭圖示一律跟著文字角色走,不各自上色 */
@@ -69,11 +68,71 @@ const AGENT_SKILLS: { name: string; desc: string; href: string }[] = [
   { name: 'server-security-audit', desc: 'Docker 伺服器可重複執行的唯讀安全巡檢', href: 'https://github.com/hsjinde/server-security-audit-skills' },
 ]
 
-/* ─── Core Stack ─────────────────────────────────────────────── */
-const STACK = [
-  'Python', 'TypeScript', 'C / Java', 'React 19', 'Django · SQLite', 'Docker',
-  'GitHub Actions', 'GitLab CI', 'Cloudflare', 'PyTorch · TensorFlow', 'LLM · RAG',
+/* ─── 技能分組 ───────────────────────────────────────────────── */
+/* 還在學的一律在名稱後面寫「學習中」,不要只靠順序或顏色暗示程度 */
+const SKILL_GROUPS: {
+  id: string
+  title: string
+  icon: typeof Cpu
+  col: string
+  desc: string
+  items: string[]
+}[] = [
+  {
+    id: 'nlp-llm',
+    title: 'NLP 與 LLM',
+    icon: Cpu,
+    col: 'bento-col-8',
+    desc: '論文的模型用 TensorFlow／Keras 訓練，輸入是 GloVe 和 BERT 詞嵌入。現在的 LLM 應用包括 watchdesk 的異常摘要和 my-note-web 的筆記問答，問答目前用關鍵字檢索。',
+    items: ['Python', 'RAG', 'embedding', 'prompt 設計', 'LLM API 整合', 'TensorFlow / Keras', '向量檢索（學習中）'],
+  },
+  {
+    id: 'backend-data',
+    title: '後端與資料',
+    icon: Database,
+    col: 'bento-col-6',
+    desc: 'Python 是主力語言。Go 正在學，目前在練基礎語法。',
+    items: ['Python', 'Go（學習中）', 'C（基礎）', 'SQL', 'SQLite', 'Docker', 'Linux（WSL2）'],
+  },
+  {
+    id: 'frontend',
+    title: '前端',
+    icon: Code2,
+    col: 'bento-col-3',
+    desc: '自己的作品需要介面時使用。',
+    items: ['React'],
+  },
+  {
+    id: 'security',
+    title: '其他',
+    icon: Shield,
+    col: 'bento-col-3',
+    desc: '送進 LLM 前遮蔽敏感資料，過濾角色切換標記。',
+    items: ['AI 安全', '資安基礎'],
+  },
 ]
+
+function SkillCard({ group, delay }: { group: (typeof SKILL_GROUPS)[number]; delay: number }) {
+  const Icon = group.icon
+  return (
+    <BentoCard delay={delay} className="h-full">
+      <div className="bento-card-head">
+        <div className="flex items-center gap-2">
+          <Icon size={16} style={CARD_ICON} />
+          <span className="path-label">{group.id}</span>
+        </div>
+      </div>
+      <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8 }}>{group.title}</h3>
+      <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 16 }}>{group.desc}</p>
+      {/* 技術名稱不是類別,不上色(見 .skill-badge 的註解) */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {group.items.map((label) => (
+          <span key={label} className="skill-badge skill-badge--lg">{label}</span>
+        ))}
+      </div>
+    </BentoCard>
+  )
+}
 
 /* ─── Main Component ─────────────────────────────────────────── */
 export default function BentoGrid() {
@@ -119,7 +178,7 @@ export default function BentoGrid() {
           style={{ marginBottom: 64 }}
         >
           <p className="path-label" style={{ marginBottom: 16 }}>skills</p>
-          <h2 className="text-headline">Skills &amp; Infrastructure</h2>
+          <h2 className="text-headline">Skills</h2>
           <m.span
             className="headline-accent align-left"
             initial={{ scaleX: 0 }}
@@ -137,8 +196,51 @@ export default function BentoGrid() {
             </BentoCard>
           </div>
 
-          {/* ── Card 2: Self-Hosted Infrastructure — 主角 (8 cols) ── */}
-          <div className="bento-col-8">
+          {/* ── 技能分組 ── */}
+          {SKILL_GROUPS.map((group, i) => (
+            <div key={group.id} className={group.col}>
+              <SkillCard group={group} delay={0.1 + i * 0.05} />
+            </div>
+          ))}
+
+          {/* ── AI 工具 ── */}
+          <div className="bento-col-6">
+            <BentoCard delay={0.3} className="h-full">
+              <div className="bento-card-head">
+                <div className="flex items-center gap-2">
+                  <Bot size={16} style={CARD_ICON} />
+                  <span className="path-label">agent tools</span>
+                </div>
+                <span className="text-label">{AGENT_SKILLS.length} modules</span>
+              </div>
+              <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
+                開源 Claude Code Skills × 4
+              </h3>
+              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 16 }}>
+                平常用 Claude Code 開發，會把工作分給多個 agent，也用 MCP 連接器接 GitHub、Cloudflare 等服務。重複的流程整理成四個開源 skill。
+              </p>
+              <div className="bento-rows">
+                {AGENT_SKILLS.map(({ name, desc, href }) => (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="bento-row">
+                    <span className="bento-row-name" style={{ color: 'var(--text-primary)' }}>
+                      {name} ↗
+                    </span>
+                    <span className="bento-row-desc">{desc}</span>
+                  </a>
+                ))}
+              </div>
+              <a
+                href="https://www.skills.sh/hsjinde"
+                target="_blank" rel="noopener noreferrer"
+                className="bento-text-link"
+              >
+                skills.sh/hsjinde ↗
+              </a>
+            </BentoCard>
+          </div>
+
+          {/* ── 自架服務 ── */}
+          <div className="bento-col-6">
             <BentoCard delay={0.1} className="h-full">
               <div className="bento-card-head">
                 <div className="flex items-center gap-2">
@@ -185,263 +287,9 @@ export default function BentoGrid() {
                   )
                 })}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {['Pages', 'Functions', 'D1', 'R2', 'Tunnel', 'Zero Trust'].map((cf) => (
-                  <span
-                    key={cf}
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: '0.6875rem',
-                      color: 'var(--text-tertiary)',
-                      border: '1px solid var(--chip-border)',
-                      borderRadius: 'var(--radius-xs)',
-                      padding: '4px 8px',
-                    }}
-                  >
-                    CF {cf}
-                  </span>
-                ))}
-              </div>
-            </BentoCard>
-          </div>
-
-          {/* ── Card 3: Research — IEEE Access (5 cols) ── */}
-          <div className="bento-col-5">
-            <BentoCard delay={0.15} className="h-full" style={{ minHeight: 210 }}>
-              <div className="bento-card-head">
-                <div className="flex items-center gap-2">
-                  <Cpu size={16} style={CARD_ICON} />
-                  <span className="path-label">research</span>
-                </div>
-                <span className="text-label">IEEE Access · 2023</span>
-              </div>
-              <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
-                IEEE Access 2023 · RNN × SPARQL
-              </h3>
-              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 16 }}>
-                碩論解的問題：不會寫 SPARQL 的人也能查知識圖譜。把查詢生成轉化為多標籤分類，再以 Ensemble BR 學習 RDF triple 間的關聯，複雜問句也能精準生成查詢。
-              </p>
-              {/* 四個 benchmark 原本四種顏色,像彩虹卻不代表什麼。改成一個重點:
-                  LC-QuAD 是複雜問句占 72% 的那組、提升最多,用主文字色;其餘退一階。 */}
-              <div className="bento-metrics-row" style={{ marginBottom: 16 }}>
-                {[
-                  { metric: 'QALD-7',  value: '+4.34%', lead: false },
-                  { metric: 'QALD-8',  value: '+3.03%', lead: false },
-                  { metric: 'QALD-9',  value: '+4.87%', lead: false },
-                  { metric: 'LC-QuAD', value: '+12%',   lead: true  },
-                ].map(({ metric, value, lead }) => (
-                  <div key={metric}>
-                    <p className="text-label" style={{ marginBottom: 4 }}>{metric}</p>
-                    <p
-                      style={{
-                        color: lead ? 'var(--text-primary)' : 'var(--text-secondary)',
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '1.25rem',
-                        fontWeight: lead ? 600 : 500,
-                        fontVariantNumeric: 'tabular-nums',
-                      }}
-                    >
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-              <div className="flex items-center gap-4">
-                <a
-                  href="https://ieeexplore.ieee.org/document/10230082"
-                  target="_blank" rel="noopener noreferrer"
-                  className="btn-ghost"
-                  style={{
-                    padding: '8px 16px',
-                    fontSize: '0.8125rem',
-                    cursor: 'pointer',
-                    textDecoration: 'none',
-                  }}
-                >
-                  Read Paper ↗
-                </a>
-                <a
-                  href="https://github.com/hsjinde/Traing-phase-Enhancing-SPARQL-Query-Performance-With-Recurrent-Neural-Networks"
-                  target="_blank" rel="noopener noreferrer"
-                  className="bento-text-link"
-                >
-                  Train ↗
-                </a>
-                <a
-                  href="https://github.com/hsjinde/Query-phase-Enhancing-SPARQL-Query-Performance-With-Recurrent-Neural-Networks"
-                  target="_blank" rel="noopener noreferrer"
-                  className="bento-text-link"
-                >
-                  Query ↗
-                </a>
-              </div>
-            </BentoCard>
-          </div>
-
-          {/* ── Card 4: Security（量化但隱諱）(4 cols) ── */}
-          <div className="bento-col-4">
-            <BentoCard delay={0.2} className="h-full relative overflow-hidden">
-              {/* Static CRT scanline texture only — a flat terminal identity with no animated
-                  shader shimmering behind the readout, so the security list stays crisp. */}
-              <div
-                className="scanlines absolute inset-0 z-0 pointer-events-none"
-                style={{ opacity: 'calc(0.06 * var(--texture-strength))' }}
-              />
-
-              <div className="relative z-10 flex flex-col justify-between h-full">
-                <div>
-                  <div className="flex items-center gap-2" style={{ marginBottom: 20 }}>
-                    <Shield size={16} style={CARD_ICON} />
-                    <h3 className="path-label">security</h3>
-                  </div>
-                  {/* 原本四列各配一色的圖示框＋彩色小標(CVE 還用了錯誤紅),這裡沒有任何
-                      一列是狀態,所以全回灰階:圖示 tertiary、數值是安靜的 mono 文字。 */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                    {[
-                      { icon: Shield,   label: 'CVE 復現研究',  status: '6+'   },
-                      { icon: Activity, label: '防毒引擎開發',  status: '本業' },
-                      { icon: Flag,     label: 'CTF 參賽',      status: '2025' },
-                      { icon: Globe,    label: 'Zero Trust 防護', status: '全站' },
-                    ].map(({ icon: Icon, label, status }) => (
-                      <div key={label} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                          <div
-                            style={{
-                              width: 28,
-                              height: 28,
-                              borderRadius: 'var(--radius-xs)',
-                              border: '1px solid var(--border)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              flexShrink: 0,
-                            }}
-                          >
-                            <Icon size={14} style={CARD_ICON} />
-                          </div>
-                          <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}>{label}</span>
-                        </div>
-                        <span
-                          style={{
-                            fontSize: '0.75rem',
-                            color: 'var(--text-primary)',
-                            fontWeight: 500,
-                            fontFamily: 'var(--font-mono)',
-                            fontVariantNumeric: 'tabular-nums',
-                          }}
-                        >
-                          {status}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-                <div style={{ marginTop: 20, display: 'flex', justifyContent: 'flex-end' }}>
-                  <Link
-                    to="/telemetry"
-                    className="btn-outline bento-scope-link"
-                  >
-                    telemetry scope →
-                  </Link>
-                </div>
-              </div>
-            </BentoCard>
-          </div>
-
-          {/* ── Card 5: CI/CD — 真實 pipeline (3 cols) ── */}
-          <div className="bento-col-3">
-            <BentoCard delay={0.25} className="h-full">
-              <div className="bento-card-head" style={{ marginBottom: 20 }}>
-                <div className="flex items-center gap-2">
-                  <GitBranch size={16} style={CARD_ICON} />
-                  <h3 className="path-label">ci-cd</h3>
-                </div>
-                <span className="text-label">auto</span>
-              </div>
-              {/* ✓ 是「通過」,綠色有意義所以留著;拿掉的是圓形色塊(50% 圓角已退役)。
-                  manual steps 的 0 是數量不是狀態,用主文字色。 */}
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-                {[
-                  { step: 'git push',          mark: '✓', pass: true  },
-                  { step: 'type-check',        mark: '✓', pass: true  },
-                  { step: 'build',             mark: '✓', pass: true  },
-                  { step: 'deploy · CF Pages', mark: '✓', pass: true  },
-                  { step: 'manual steps',      mark: '0', pass: false },
-                ].map(({ step, mark, pass }) => (
-                  <div key={step} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: '0.8125rem', color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}>{step}</span>
-                    <span
-                      style={{
-                        fontSize: '0.8125rem',
-                        fontWeight: 500,
-                        color: pass ? 'var(--accent-green)' : 'var(--text-primary)',
-                        flexShrink: 0,
-                        fontFamily: 'var(--font-mono)',
-                        fontVariantNumeric: 'tabular-nums',
-                      }}
-                    >
-                      {mark}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </BentoCard>
-          </div>
-
-          {/* ── Card 6: 開源 Claude Code Skills (6 cols) ── */}
-          <div className="bento-col-6">
-            <BentoCard delay={0.3} className="h-full">
-              <div className="bento-card-head">
-                <div className="flex items-center gap-2">
-                  <Bot size={16} style={CARD_ICON} />
-                  <span className="path-label">agent tools</span>
-                </div>
-                <span className="text-label">{AGENT_SKILLS.length} modules</span>
-              </div>
-              <h3 className="text-title" style={{ color: 'var(--text-primary)', marginBottom: 8, fontFamily: 'var(--font-heading)' }}>
-                開源 Claude Code Skills × 4
-              </h3>
-              <p className="text-body" style={{ fontSize: '0.8125rem', marginBottom: 16 }}>
-                寫給 AI agent 用的工具，四個都開源、上架 skills.sh。當初都是自己工作流程上卡住才動手寫的，現在每天都還在跑。
-              </p>
-              <div className="bento-rows">
-                {AGENT_SKILLS.map(({ name, desc, href }) => (
-                  <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="bento-row">
-                    <span className="bento-row-name" style={{ color: 'var(--text-primary)' }}>
-                      {name} ↗
-                    </span>
-                    <span className="bento-row-desc">{desc}</span>
-                  </a>
-                ))}
-              </div>
-              <a
-                href="https://www.skills.sh/hsjinde"
-                target="_blank" rel="noopener noreferrer"
-                className="bento-text-link"
-              >
-                skills.sh/hsjinde ↗
-              </a>
-            </BentoCard>
-          </div>
-
-          {/* ── Card 7: Core Stack (6 cols) ── */}
-          <div className="bento-col-6">
-            <BentoCard delay={0.35} className="h-full">
-              <div className="bento-card-head" style={{ marginBottom: 20 }}>
-                <div className="flex items-center gap-2">
-                  <Code2 size={16} style={CARD_ICON} />
-                  <h3 className="path-label">stack</h3>
-                </div>
-                <span className="text-label">{STACK.length} entries</span>
-              </div>
-              {/* 技術名稱不是類別,不上色(見 .skill-badge 的註解) */}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {STACK.map((label) => (
-                  <span key={label} className="skill-badge skill-badge--lg">
-                    {label}
-                  </span>
-                ))}
-              </div>
+              <Link to="/telemetry" className="btn-outline bento-scope-link">
+                telemetry scope →
+              </Link>
             </BentoCard>
           </div>
         </div>

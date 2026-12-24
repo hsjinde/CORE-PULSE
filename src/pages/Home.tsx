@@ -4,6 +4,7 @@ import { registerLenis } from '@/lib/lenisController'
 import Navbar from '@/components/Navbar/Navbar'
 import Hero from '@/components/Hero/Hero'
 import About from '@/components/About/About'
+import Research from '@/components/Research/Research'
 import BentoGrid from '@/components/Bento/BentoGrid'
 import WorkTimeline from '@/components/WorkTimeline/WorkTimeline'
 import Projects from '@/components/Projects/Projects'
@@ -86,9 +87,10 @@ export default function Home() {
         <main id="main-content" tabIndex={-1} className="skip-target">
           <Hero />
           <About />
+          <Research />
+          <Projects />
           <BentoGrid />
           <WorkTimeline />
-          <Projects />
           <WorkLog />
         </main>
         <Footer />
