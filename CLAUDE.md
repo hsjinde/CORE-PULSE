@@ -147,13 +147,13 @@ endpoint) — not part of the app build. For inspecting D1 / R2, use the `cloudf
 GitHub Actions ([.github/workflows/deploy.yml](.github/workflows/deploy.yml)) runs on push
 to `main` **and** on PRs targeting `main`. The `lint-test-build` job runs
 `npx tsc --noEmit` → `npm run lint` → `npm test` → `npm run build`, and uploads `dist/`
-as an artifact — that is the whole check set for PRs.
+as an artifact.
 
-On push to `main` only, two more jobs run off that artifact: `e2e` (Playwright against
-`wrangler pages dev dist` on :8788) and `deploy` (`wrangler@3 pages deploy dist/`).
-`deploy` needs only `lint-test-build`, **not** `e2e` — the e2e job is new and deliberately
-has no power to block a release yet; promote it into `deploy`'s `needs` once it has proven
-stable. Domains: `core-pulse.pages.dev` and `19980803.xyz` (apex).
+The `e2e` job (Playwright against `wrangler pages dev dist` on :8788) runs off that
+artifact on **both** PRs and pushes to `main`. On push to `main` only, `deploy`
+(`wrangler@3 pages deploy dist/`) runs after both `lint-test-build` and `e2e` succeed
+(`needs: [lint-test-build, e2e]`), so an E2E failure blocks deployment.
+Domains: `core-pulse.pages.dev` and `19980803.xyz` (apex).
 
 ## Conventions
 
