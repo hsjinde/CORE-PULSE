@@ -294,17 +294,16 @@ npx vitest run tests/content/worklog.test.ts
 針對 `main` 的 PR 上執行。
 
 ```
-                        ┌── PR 到 main：到這裡為止
-                        │
-lint-test-build ────────┤   tsc --noEmit → npm run lint → npm test → npm run build
-   （上傳 dist/ artifact）│
-                        │
-        push 到 main ────┼──> e2e     （Playwright vs wrangler pages dev :8788）
-                        └──> deploy  （wrangler@3 pages deploy dist/）
+lint-test-build ──> e2e ──(僅 push 到 main)──> deploy
+  tsc --noEmit        Playwright vs               wrangler@3 pages deploy dist/
+  npm run lint        wrangler pages dev :8788
+  npm test
+  npm run build
+  （上傳 dist/ artifact）
 ```
 
-`deploy` 只 `needs: lint-test-build`，**不等 e2e**——e2e job 還在觀察期，刻意不給它擋住
-上線的權力；等它穩定之後再併進 `deploy` 的 `needs`。
+PR 到 `main` 會跑完 `lint-test-build` 與 `e2e`（`deploy` 略過）；`push` 到 `main` 時，
+`deploy` 同時 `needs: [lint-test-build, e2e]`，兩個 job 都通過才會上線。
 
 ### 環境變數與 Secrets
 
