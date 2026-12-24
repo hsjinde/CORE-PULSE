@@ -4,7 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-CORE PULSE is a personal brand website for an SRE / AI Systems developer. It is a
+CORE PULSE is a personal brand website for a developer with an NLP research background who
+builds LLM applications in Python. It is a
 React 19 + Vite 5 + TypeScript SPA served as static assets, with a serverless
 backend implemented as **Cloudflare Pages Functions** (`functions/api/`). The only
 server-side feature left is the LLM-backed `/ask` chat page, which proxies to an

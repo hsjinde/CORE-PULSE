@@ -4,8 +4,7 @@ import { ArrowDown, Code2, ExternalLink, Terminal } from 'lucide-react'
 import RoleTypewriter from './RoleTypewriter'
 
 const roles = [
-  'Security Software Engineer',
-  'Self-Hosted Infra Builder',
+  'LLM Application Developer',
   'IEEE-Published NLP Researcher',
   'AI Agent Toolsmith',
 ] as const
@@ -74,11 +73,11 @@ export default function Hero() {
           className="text-display mb-6"
           style={{ textWrap: 'balance' }}
         >
-          {/* {' '} 不能省:JSX 會吃掉行尾空白,<br> 在手機隱藏時兩字會黏成 "buildsecurity",
+          {/* {' '} 不能省:JSX 會吃掉行尾空白,<br> 在手機隱藏時兩字會黏成 "buildLLM",
               桌面版的 accessible name 也一樣是黏的。 */}
           I'm Ethan. I build{' '}
           <br className="hidden md:inline" />
-          security software &amp; self-hosted systems.
+          LLM apps in Python.
         </m.h1>
 
         {/* Typewriter — 加上 ~/role > 終端前綴，與全站路徑文法一致 */}
@@ -112,8 +111,7 @@ export default function Hero() {
           className="text-body mx-auto"
           style={{ maxWidth: 540, marginBottom: 48, textAlign: 'center' }}
         >
-          白天在國防部寫資安軟體；下班後把一台 VPS 當實驗室——
-          郵件系統、LLM 代理、筆記站全部自己架、自己維運，每一個都是日常真的在用的服務。
+          NLP 研究出身，用 Python 做 LLM 應用，正在學 Go。
         </m.p>
 
         {/* CTA Buttons */}
@@ -147,6 +145,7 @@ export default function Hero() {
         >
           {[
             { icon: Code2,        label: 'github ↗',   href: 'https://github.com/hsjinde' },
+            { icon: ArrowDown,    label: 'resume (en)', href: '/resume-en.pdf' },
             { icon: ExternalLink, label: 'linkedin ↗', href: 'https://www.linkedin.com/in/%E6%99%89%E5%BE%B7-%E6%9E%97-99421a237/' },
           ].map(({ icon: Icon, label, href }, idx) => (
             /* 分隔線與連結都是 .hero-social-row 的直接子項,間距統一由那裡的 gap 給 */
@@ -158,8 +157,8 @@ export default function Hero() {
               )}
               <a
                 href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hero-social-link"
               >
                 <Icon size={13} />

@@ -5,8 +5,10 @@ tags: [about, intro]
 sensitivity: public
 ---
 
-我是 hsjinde（Ethan，林晉德），在國防部做資安軟體開發，主要是 CVE 弱點研究跟防毒相關的開發。單位性質特殊，工作細節不方便多談。
+我是 hsjinde（Ethan，林晉德），碩士做自然語言處理，現在主要用 Python 做 LLM 應用，也正在學 Go。
 
-下班的時間大多花在一台 VPS 上：自架郵件伺服器（Postfix + Dovecot + OpenDKIM + Django）、LLM API 代理，還有一個串進 Discord 的 AI 助理。網站這邊用 Cloudflare（Pages、Functions、D1、R2、Tunnel、Zero Trust），你現在看到的 CORE PULSE，從前端、後端、資料庫到部署管線都是我自己蓋的，/ask 背後接的也是我自架的 LLM proxy。
+研究所在中興大學資管所，研究怎麼把一般問句轉成知識圖譜的查詢語法，論文發表在 IEEE Access，我是共同作者。
 
-資安是本業，自架是興趣，AI systems、SRE、DevSecOps 是我正在用 side project 累積的方向。
+現職是國防部的資安軟體工程師，單位性質特殊，工作內容不公開。資安背景對我做 LLM 應用有幫助：資料送進模型前，我會先想好哪些要遮蔽，也會處理 prompt injection 的風險。
+
+我想做的方向是生成式 AI 的應用開發，例如 RAG、文件檢索和 AI agent。

@@ -1,7 +1,7 @@
 ---
 title: 我的工作哲學
 category: philosophy
-tags: [values, security, engineering]
+tags: [values, engineering, ai]
 sensitivity: public
 ---
 

@@ -1035,7 +1035,6 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
 }
 .bento-col-3  { grid-column: span 3; }
 .bento-col-4  { grid-column: span 4; }
-.bento-col-5  { grid-column: span 5; }
 .bento-col-6  { grid-column: span 6; }
 .bento-col-8  { grid-column: span 8; }
 
@@ -1052,6 +1051,24 @@ footer .path-label::before { color: var(--accent-brass); opacity: 1; }
   gap: 32px;
   position: relative;
   z-index: 1;
+}
+
+/* ─── Research ───────────────────────────────────────────────── */
+.research-card { padding: clamp(20px, 4vw, 40px); }
+.research-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px 40px;
+  margin-bottom: 32px;
+}
+.research-notes dt { margin-bottom: 8px; }
+.research-notes dd { font-size: 0.875rem; }
+.research-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
 }
 
 /* ─── Bento 讀數清單:整列即點擊目標 ─────────────────────────────
@@ -1101,7 +1118,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
 }
 .bento-text-link:hover { color: var(--text-primary); }
 
-/* security 卡右下的 /telemetry 入口 —— 套用 .btn-outline 雙主題 token 的緊湊尺寸 */
+/* self-hosted 卡右下的 /telemetry 入口 —— 套用 .btn-outline 雙主題 token 的緊湊尺寸 */
 .bento-scope-link {
   padding: 8px 12px;
   font-size: 0.75rem;
@@ -1481,7 +1498,6 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   .bento-grid { grid-template-columns: repeat(6, 1fr); }
   .bento-col-3,
   .bento-col-4,
-  .bento-col-5,
   .bento-col-6,
   .bento-col-8 { grid-column: span 6; }
 
@@ -1516,7 +1532,6 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   }
   .bento-col-3,
   .bento-col-4,
-  .bento-col-5,
   .bento-col-6,
   .bento-col-8 { grid-column: span 1; }
 
@@ -1549,7 +1564,8 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   }
 
   .hero-cta-row { margin-bottom: 40px; gap: 10px; }
-  .hero-social-row { gap: 16px; flex-wrap: wrap; }
+  /* row-gap 要夠大:觸控範圍比文字高,換行時上下兩排才不會重疊 */
+  .hero-social-row { gap: 28px 8px; flex-wrap: wrap; }
 }
 
 /* ─── Work Log — 分欄看板(欄 = 月份)───────────────────────────
@@ -1968,7 +1984,7 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
     margin: -13px 0;
   }
 
-  /* security 卡右下的 /telemetry 入口,py-2 + 11px 字只有 35px */
+  /* self-hosted 卡右下的 /telemetry 入口,py-2 + 11px 字只有 35px */
   .bento-scope-link { min-height: 44px; }
 
   /* 看板圖例篩選晶片在觸控裝置上補齊 44px 高度 */

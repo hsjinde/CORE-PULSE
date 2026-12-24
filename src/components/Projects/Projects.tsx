@@ -17,62 +17,38 @@ interface Project {
   slug: string
   status: string
   sourceUrl?: string
-  sourceUrls?: { label: string; url: string }[]
   demoUrl?: string
   demoLabel?: string
 }
 
 const projects: Project[] = [
   {
-    id: 'rnn-sparql-paper',
-    glyph: '[◇]',
+    id: 'watchdesk',
+    glyph: '[◉]',
     indexLabel: '01',
-    title: 'RNN × SPARQL 研究',
-    subtitle: "Master's Thesis · IEEE Access 2023",
-    description: '碩論的題目，跟指導教授一起投上 IEEE Access（Vol. 11, pp. 92209–92224, DOI: 10.1109/ACCESS.2023.3308691）。做的是把一句自然語言問題自動翻成 SPARQL，讓不會寫查詢語法的人也問得動 DBpedia 知識圖譜。訓練跟查詢兩個階段的程式碼都放在 GitHub 上。',
-    problem: '知識圖譜的資料要用 SPARQL 才查得動，但那個語法一般人不會寫。前期研究 Light-QAwizard 已經把查詢成本壓了 50%，可是它的標籤轉換讓樣本嚴重不平衡，準確率被拖下來，也不好再往上擴。',
-    solution: '我把 SPARQL 的 RDF 三元組當成標籤，整個查詢生成改寫成多標籤分類問題，用 Binary Relevance 與 Classifier Chains 搭 RNN 分類器（GloVe / BERT / POS 詞嵌入）跑。BR 假設標籤彼此獨立，這件事在 RDF 上不成立，所以另外提了 Ensemble BR：用堆疊（stacking）把多個 BR 模型的輸出餵給新模型，讓它去學 triple 之間的關聯。',
-    result: 'Ensemble BR 在 QALD-7/8/9 與 LC-QuAD 四個基準拿到 82.6% / 93.94% / 76.82% / 76.1%。最有感的是 LC-QuAD，複雜問句占 72.1%，單獨 BR 只有 64.1%，補上標籤關聯後多了 12%。End-to-End 的 Precision / Recall / F-measure 也贏過 QAMP、DTQA 等系統。',
-    tags: ['RNN', 'Multi-label Learning', 'SPARQL', 'Semantic Web', 'GloVe / BERT'],
+    title: 'watchdesk',
+    subtitle: 'Python · LLM · 郵件主機巡檢',
+    description: '放在自架郵件主機上的唯讀巡檢工具，每五分鐘跑一次，和上一次的結果比較。規則先判斷有沒有異常，有異常才呼叫 LLM 寫摘要。',
+    problem: '郵件主機的 fail2ban 顯示正常、封鎖數字也在增加，實際上卻漏算了大部分登入失敗。只看狀態或儀表板查不出來。',
+    solution: '用三種獨立的方式計算登入失敗，數字對不起來就示警。LLM 摘要裡的每一項判斷都要附依據，沒有依據或引用不存在的會刪掉，因果推論只標成假設。IP、信箱和主機名稱在送出前換成代號，再由另一支獨立的檢查確認沒有殘留的 IP、信箱和路徑。',
+    result: '用當時的日誌重播，212 筆登入失敗中，有 210 筆是原本的規則看不到的，工具能抓出這個落差。CI 會在 Python 3.10 到 3.13 跑測試，再用 Docker Compose 起容器做整合測試。',
+    tags: ['Python', 'SQLite', 'LLM API', 'systemd', 'Docker Compose（測試）', 'GitHub Actions'],
     accentColor: 'var(--accent-purple)',
-    slug: 'rnn-sparql-research',
-    status: 'ieee access · published',
-    sourceUrls: [
-      { label: 'Train', url: 'https://github.com/hsjinde/Traing-phase-Enhancing-SPARQL-Query-Performance-With-Recurrent-Neural-Networks' },
-      { label: 'Query', url: 'https://github.com/hsjinde/Query-phase-Enhancing-SPARQL-Query-Performance-With-Recurrent-Neural-Networks' },
-    ],
-    demoUrl: 'https://ieeexplore.ieee.org/document/10230082',
-    demoLabel: 'Read Paper',
-  },
-  {
-    id: 'mail-server',
-    glyph: '[▣]',
-    indexLabel: '02',
-    title: 'Self-Hosted Mail Stack',
-    subtitle: 'Postfix · Dovecot · Django',
-    description: '在自己的 VPS 上用 Docker 架了一整套郵件系統：Postfix 負責收發、Dovecot 負責收件、OpenDKIM 簽章，外面再包一層 Django 管理介面跟 nginx / certbot 自動憑證。你現在寄一封信到 ethan@19980803.xyz，就會進到這套系統裡，那是我每天在用的信箱。',
-    problem: '現成的郵件服務又方便又可靠，但整條路徑對我來說是黑盒子。一封信從 DNS、SPF / DKIM 一路走到收件匣中間發生了什麼，看文件看不出來，自己架一套、自己扛著它跑在對外的機器上最快。',
-    solution: '全套服務 Docker 化丟上對外的 VPS：Postfix 走 SMTP、Dovecot 走 IMAP/POP3、OpenDKIM 負責簽章，Django 當管理介面，certbot 自動換 TLS 憑證，前面用 nginx 反向代理。帳號跟收發狀態在 postfix-manager.19980803.xyz 上看。',
-    result: '長期穩定跑著，SPF / DKIM 都過，寄得出去、不被退信也不落垃圾桶，ethan@19980803.xyz 真的收得到信。八月的例行巡檢也是從這台抓到 fail2ban 的 postfix jail regex 只匹配得到 25 埠，submission / smtps 上的認證失敗整批被漏掉，修完拿全日誌重算過才算數。',
-    tags: ['Docker', 'Postfix', 'Dovecot', 'OpenDKIM', 'Django'],
-    accentColor: 'var(--accent-blue)',
-    slug: 'self-hosted-mail',
-    status: 'self-hosted · running',
-    sourceUrl: 'https://github.com/hsjinde/mail-server',
-    demoUrl: 'https://postfix-manager.19980803.xyz/login/',
-    demoLabel: 'Manager',
+    slug: 'watchdesk',
+    status: 'open source',
+    sourceUrl: 'https://github.com/hsjinde/watchdesk',
   },
   {
     id: 'my-note-web',
     glyph: '[▤]',
-    indexLabel: '03',
+    indexLabel: '02',
     title: 'my-note-web',
-    subtitle: 'Obsidian × Cloudflare Workers',
-    description: '把我的 Obsidian 筆記庫變成公開網站：GitHub webhook 增量同步、KV 索引、在網頁上改完自動 commit 回 repo，另外掛了一個拿筆記當知識庫的 AI 問答。整站是單一 Cloudflare Worker（Hono），React SPA 跟 API 都從它出去。',
-    problem: '筆記躺在 Obsidian 裡只有我自己看得到。想公開一部分，又得把私有區塊擋乾淨；還想在手機上直接改，順便讓 AI 拿筆記內容回答問題。',
-    solution: 'push 上 GitHub 後 webhook 觸發增量同步進 Cloudflare KV 並重建索引；線上編輯走 GitHub Contents API 自動 commit 回 vault；AI 問答用 Workers AI 只讀指定範圍的筆記作答，私有目錄靠白名單隔離，不會出現在公開頁面與 API。',
-    result: '筆記推上 GitHub 網站就自己更新，手機上改完會寫回 vault，公開跟私有嚴格分流，note.19980803.xyz 每天都在用。七月順手把整個 vault 做了一輪 lint，斷鏈、孤立頁、同名衝突、索引失準逐項清掉。',
-    tags: ['Cloudflare Workers', 'Hono', 'KV', 'Workers AI', 'React'],
+    subtitle: '筆記網站與 AI 問答',
+    description: '把 Obsidian 筆記庫變成公開網站，並且能用筆記內容回答問題。',
+    problem: '筆記只有自己的電腦看得到。想公開一部分、擋住私有內容，也想直接用問的找筆記。',
+    solution: '推上 GitHub 後由 webhook 增量同步到 Cloudflare KV。問答會先用關鍵字比對標題、標籤和摘要，挑出最多四篇筆記，再交給 Workers AI 只根據這些內容回答。目前沒有用 embedding 或向量檢索。問答需要登入，只有我自己使用。',
+    result: '已上線，筆記更新後網站會自動同步，網頁上的修改也會寫回筆記庫。私有目錄用白名單隔開。',
+    tags: ['TypeScript', 'Cloudflare Workers', 'KV', 'Workers AI', 'RAG（關鍵字檢索）'],
     accentColor: 'var(--accent-orange)',
     slug: 'my-note-web',
     status: 'live · running',
@@ -81,39 +57,42 @@ const projects: Project[] = [
     demoLabel: 'Open Notes',
   },
   {
-    id: 'osaka-web',
-    glyph: '[◈]',
-    indexLabel: '04',
-    title: 'Osaka-web',
-    subtitle: 'Obsidian × Zod × D1',
-    description: '和風紙質風格的大阪旅遊儀表板：行程、景點、美食全寫在 Obsidian 筆記裡，build 時經 Zod 驗證轉成型別安全的資料；收藏與待辦放 Cloudflare D1 跨裝置同步。這趟去大阪就是拿它導航的。',
-    problem: '行程都攤在筆記軟體裡，人在外面要查「現在去哪、附近吃什麼」翻起來很慢；要跟同行的人共享收藏狀態更麻煩。',
-    solution: 'Obsidian vault 當唯一資料來源，build 時用 Zod schema 驗證再轉成型別安全的資料；收藏 / 待辦狀態放 Cloudflare D1 跨裝置同步；vault 一 push 就觸發重建，Cloudflare Pages 與 GitHub Pages 兩邊各部署一份。後來把每日行程做成可以在網站上直接改，Worker 呼叫 GitHub API commit 回 vault，vault 跟網站就變成雙向的。',
-    result: '改筆記網站就更新，手機隨開隨查、收藏跨裝置同步，路上臨時改行程也會寫回 vault。整趟大阪行實際靠它跑完。',
-    tags: ['Obsidian', 'Zod', 'Cloudflare D1', 'React', 'GitHub Pages'],
-    accentColor: 'var(--accent-pink)',
-    slug: 'osaka-web',
-    status: 'live · running',
-    sourceUrl: 'https://github.com/hsjinde/Osaka-web',
-    demoUrl: 'https://osaka.19980803.xyz/',
-    demoLabel: 'Open Site',
+    id: 'toeic-flow',
+    glyph: '[▦]',
+    indexLabel: '03',
+    title: 'TOEIC Flow',
+    subtitle: '多益每日練習',
+    description: '把自己整理的多益筆記做成每天十五分鐘的練習，手機和電腦的進度會同步。',
+    problem: '筆記整理了很多，但沒有固定的練習流程，也不知道哪些題目該再複習。',
+    solution: 'build 時把 Markdown 筆記解析成靜態題庫。作答紀錄先存在瀏覽器，再同步到 Cloudflare D1（SQLite）；複習時間用間隔重複（SRS）安排。',
+    result: '69 章文法筆記，共 1035 題文法題，並有查重工具擋掉重複題目。',
+    tags: ['TypeScript', 'React', 'Cloudflare D1', 'SQLite', 'SRS'],
+    accentColor: 'var(--accent-blue)',
+    slug: 'toeic-flow',
+    status: 'in use',
+    sourceUrl: 'https://github.com/hsjinde/TOEIC-Flow',
   },
   {
-    id: 'core-pulse',
-    glyph: '[◎]',
-    indexLabel: '05',
-    title: 'CORE PULSE',
-    subtitle: 'Portfolio · Edge Serverless',
-    description: '你正在看的這個網站。前端 React 19 + TypeScript，後端是 Cloudflare Pages Functions，/ask 那頁接的是我自己架在 VPS 上的 LLM proxy。從前端、邊緣函式到部署管線都自己蓋，所以壞掉的時候也只能自己修。',
-    problem: '靜態的作品集說服力有限。我想要一個真的跑得起來的網站：有後端、有串流、有 AI 整合，出事的時候我看得懂 log 也修得動。',
-    solution: '前端 React 19 + Vite；後端用 Cloudflare Pages Functions 跑在邊緣，/api/chat 以 SSE 串流接自架的 LLM proxy，內建每日限流、輸入清洗與 prompt guardrails。原本的自有 blog（D1 文章表、發文 CLI、SEO middleware）八月整套拆掉，筆記交給 my-note-web，首頁改掛專案進度看板。',
-    result: '跑在 Cloudflare 邊緣，push 到 main 就自動部署。八月補了一輪品質面：修掉被 CSP 無聲擋掉的淺色模式 bootstrap、把原本根本不存在的 sitemap 跟每頁 meta 補齊、清掉四條 WCAG 違規，並把對比度契約寫成 CI 會擋的 e2e 斷言。',
-    tags: ['React 19', 'TypeScript', 'Cloudflare Pages', 'SSE', 'LLM'],
+    id: 'discord-agent',
+    glyph: '[◇]',
+    indexLabel: '04',
+    title: 'Discord AI 助理',
+    subtitle: '自架 AI agent',
+    description: '在自己的 VPS 上部署開源的 Hermes Agent，接到 Discord 使用。',
+    problem: '想在 Discord 就能叫 AI 處理雜事，也想讓筆記和行程資料每天自動同步。',
+    solution: '部署與設定由我處理，並自己寫每日同步腳本：沒有變更就不發通知，遇到衝突會停下來等人處理。設定檔每天備份，密鑰不進 repo。',
+    result: '目前仍在使用，每天自動同步筆記庫和旅遊行程兩個 repo。',
+    tags: ['Hermes Agent', 'Docker', 'Shell', 'Discord'],
     accentColor: 'var(--accent-green)',
-    slug: 'core-pulse',
-    status: 'live · deployed',
-    sourceUrl: 'https://github.com/hsjinde/CORE-PULSE',
+    slug: 'discord-agent',
+    status: 'self-hosted · running',
   },
+]
+
+const moreProjects = [
+  { name: 'mail-server', desc: '用 Docker Compose 自架的郵件系統，附 Django 管理介面，是我每天在用的信箱', href: 'https://github.com/hsjinde/mail-server' },
+  { name: 'osaka-web', desc: '大阪旅遊行程網站，內容來自 Obsidian，收藏狀態存在 D1', href: 'https://github.com/hsjinde/Osaka-web' },
+  { name: 'core-pulse', desc: '這個網站，/ask 頁可以用聊天的方式問我的經歷', href: 'https://github.com/hsjinde/CORE-PULSE' },
 ]
 
 function PSRBlock({ label, text }: { label: string; text: string }) {
@@ -147,11 +126,12 @@ function PSRBlock({ label, text }: { label: string; text: string }) {
   )
 }
 
-function ProjectCard({ project, flagship = false }: { project: Project; flagship?: boolean }) {
+function ProjectCard({ project, flagship, wide }: { project: Project; flagship: boolean; wide: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  /* 漸進揭露:result 恆顯示(成果不該要多點一下才看得到),problem/solution 點擊 ❯ 才展開 */
-  const [psrOpen, setPsrOpen] = useState(false)
+  /* 漸進揭露:result 恆顯示(成果不該要多點一下才看得到),problem/solution 點擊 ❯ 才展開。
+     主打的第一張預設展開。 */
+  const [psrOpen, setPsrOpen] = useState(flagship)
 
   return (
     /* 卡片捲動進場只淡入、不位移(理由見 BentoGrid.tsx 的 BentoCard);
@@ -161,7 +141,7 @@ function ProjectCard({ project, flagship = false }: { project: Project; flagship
       initial={{ opacity: 0 }}
       animate={inView ? { opacity: 1 } : {}}
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      className={flagship ? 'project-card-wrap project-card-wrap--wide' : 'project-card-wrap'}
+      className={wide ? 'project-card-wrap project-card-wrap--wide' : 'project-card-wrap'}
     >
       <div
         className="glass-card project-card-surface"
@@ -259,19 +239,6 @@ function ProjectCard({ project, flagship = false }: { project: Project; flagship
                 Source
               </a>
             )}
-            {project.sourceUrls?.map(({ label, url }) => (
-              <a
-                key={url}
-                href={url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost"
-                style={{ padding: '8px 16px', fontSize: '0.8125rem', cursor: 'pointer' }}
-              >
-                <Code2 size={14} />
-                {label}
-              </a>
-            ))}
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
@@ -334,7 +301,7 @@ export default function Projects() {
           style={{ marginBottom: 64 }}
         >
           <p className="path-label" style={{ marginBottom: 16 }}>projects</p>
-          <h2 className="text-headline">Research &amp; Self-Hosted Projects</h2>
+          <h2 className="text-headline">Projects</h2>
           <m.span
             className="headline-accent align-left"
             initial={{ scaleX: 0 }}
@@ -349,9 +316,23 @@ export default function Projects() {
             <ProjectCard
               key={project.id}
               project={project}
-              flagship={idx === projects.length - 1 && projects.length % 2 === 1}
+              flagship={idx === 0}
+              /* 第一張佔整列;其餘兩張一列,剩單張時也佔整列 */
+              wide={idx === 0 || (idx === projects.length - 1 && idx % 2 === 1)}
             />
           ))}
+        </div>
+
+        <div style={{ margin: '40px 0 24px' }}>
+          <h3 className="path-label" style={{ marginBottom: 12 }}>more-projects</h3>
+          <div className="bento-rows">
+            {moreProjects.map(({ name, desc, href }) => (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer" className="bento-row">
+                <span className="bento-row-name" style={{ color: 'var(--text-primary)' }}>{name} ↗</span>
+                <span className="bento-row-desc">{desc}</span>
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* View more CTA */}

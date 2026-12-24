@@ -90,9 +90,10 @@ const CONTACTS = [
 const NAV = [
   { href: '#hero',     label: 'home'     },
   { href: '#about',    label: 'about'    },
+  { href: '#research', label: 'research' },
+  { href: '#projects', label: 'projects' },
   { href: '#skills',   label: 'skills'   },
   { href: '#work',     label: 'work'     },
-  { href: '#projects', label: 'projects' },
   { href: '#worklog',  label: 'worklog'  },
 ]
 
@@ -156,8 +157,8 @@ export default function Footer() {
               </div>
 
               <p className="text-body" style={{ fontSize: '0.875rem', marginBottom: 26 }}>
-                Security Software Engineer &amp; Self-Hosted Infra Builder.<br />
-                Everything on this site runs on systems I built myself.
+                NLP 研究出身，用 Python 做 LLM 應用。<br />
+                工作機會或技術交流都歡迎來信。
               </p>
 
               {/* 唯一的主行動。原本這裡是三顆圓鈕、下面第三欄又有一顆白底

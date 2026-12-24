@@ -84,7 +84,7 @@ const HTML = `<!doctype html>
   .wordmark .cursor { color: #ffffff; } /* --accent-signature,全站唯一裝飾色 */
 
   .tagline {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
     font-weight: 400;
     font-size: 28px;
     line-height: 1.55;
@@ -115,14 +115,14 @@ const HTML = `<!doctype html>
     <div>
       <div class="wordmark">Ethan Lin<span class="cursor">_</span></div>
       <div class="tagline">
-        Security Software Engineer — CVE research by day,<br />
-        self-hosted infrastructure by night.
+        NLP 研究出身，用 Python 做 LLM 應用，<br />
+        正在學 Go。
       </div>
     </div>
 
     <div class="readout">
       <span class="host">19980803.xyz</span>
-      <span>SRE &middot; CVE &middot; LLM INFRA</span>
+      <span>NLP &middot; LLM &middot; RAG &middot; PYTHON</span>
     </div>
   </div>
 </body>

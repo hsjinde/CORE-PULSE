@@ -62,6 +62,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=3600
 
+/resume-en.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
 /robots.txt
   ! Cache-Control
   Cache-Control: public, max-age=3600

@@ -9,7 +9,7 @@ import './Ask.css';
 /** 空狀態的建議提問 —— 點擊即以該問題發問。 */
 const askSuggestions = [
   { label: '核心技術棧', query: '你的核心技術棧是什麼？' },
-  { label: '資安工作', query: '你在資安這塊做些什麼？' },
+  { label: 'NLP 研究', query: '你的碩士論文在做什麼？' },
   { label: '自架了哪些服務', query: '你的 VPS 上自架了哪些服務？' },
   { label: '怎麼聯絡你', query: '要怎麼跟你聯絡？' },
 ];
@@ -169,7 +169,7 @@ export default function Ask() {
             <div className="ask-empty">
               <p className="ask-empty-lead">
                 我是 Ethan（<span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-primary)' }}>hsjinde</span>）。
-                想知道什麼直接問：技術棧、專案、資安工作、聯絡方式都可以。
+                想知道什麼直接問：研究、作品、技術棧、聯絡方式都可以。
               </p>
               <div className="ask-chips">
                 {askSuggestions.map((s) => (
