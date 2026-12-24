@@ -1,0 +1,517 @@
+/* ═══ /projects/keylogger-server — C++17 專案技術介紹頁 ═══════════
+   遵循 DESIGN.md Terminal Editorial 系統：
+   - 全站 token（--bg-primary / --glass-2 / --border / --text-*）
+   - 程式碼與終端機區塊為 Forced-dark island（#0c0c10 底 + github-dark-dimmed 語法色），
+     淺色主題下維持深底亮字，避免缺少淺色 hljs 主題導致對比失控。
+   - 無 pill、無 glass blur 裝飾、圓角上限 --radius-md。 */
+
+.kls-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ─── Sticky Header ───────────────────────────── */
+.kls-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--nav-bg);
+  backdrop-filter: var(--blur-xl);
+  -webkit-backdrop-filter: var(--blur-xl);
+  border-bottom: 1px solid var(--border);
+}
+
+.kls-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 10px clamp(16px, 4vw, 24px);
+  min-height: 60px;
+}
+
+.kls-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.kls-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  min-height: 40px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-out-quint), border-color 0.2s var(--ease-out-quint);
+}
+
+.kls-back-link:hover {
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.kls-crumb {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kls-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.kls-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  background: var(--glass-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  white-space: nowrap;
+}
+
+.kls-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out-quint), color 0.2s var(--ease-out-quint);
+}
+
+.kls-theme-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+/* ─── Main Column ─────────────────────────────── */
+.kls-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: clamp(36px, 6vw, 64px) clamp(16px, 4vw, 24px) 96px;
+}
+
+.kls-hero {
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 48px;
+}
+
+.kls-title {
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 14px 0 12px;
+}
+
+.kls-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent-teal);
+  margin-bottom: 20px;
+}
+
+.kls-lead {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+  max-width: 740px;
+  margin-bottom: 24px;
+}
+
+/* ─── Spec Readout Strip ──────────────────────── */
+.kls-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.kls-spec-item {
+  padding: 12px 14px;
+  background: var(--glass-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+
+.kls-spec-key {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+}
+
+.kls-spec-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.kls-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--quote-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.kls-disclaimer-icon {
+  color: var(--accent-orange);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ─── Sections ────────────────────────────────── */
+.kls-section {
+  margin-bottom: 56px;
+}
+
+.kls-section-head {
+  margin-bottom: 24px;
+}
+
+.kls-h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 2.8vw, 1.875rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-top: 10px;
+}
+
+/* ─── Architecture Two-Column Cards ───────────── */
+.kls-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.kls-panel {
+  padding: 20px 22px;
+  background: var(--glass-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.kls-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.kls-panel-title {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.kls-panel-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+
+.kls-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kls-list li {
+  position: relative;
+  padding-left: 16px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.kls-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  font-family: var(--font-mono);
+  color: var(--accent-teal);
+}
+
+.kls-inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.1em 0.38em;
+  color: var(--accent-teal);
+  background: var(--code-inline-bg);
+  border: 1px solid var(--code-inline-border);
+  border-radius: var(--radius-xs);
+}
+
+/* ─── Protocol Table ──────────────────────────── */
+.kls-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--glass-2);
+}
+
+.kls-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.kls-table th,
+.kls-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.kls-table tr:last-child td {
+  border-bottom: none;
+}
+
+.kls-table th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  background: var(--table-head-bg);
+  white-space: nowrap;
+}
+
+.kls-table td {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.kls-table tr:nth-child(even) td {
+  background: var(--table-zebra);
+}
+
+.kls-table-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.kls-table-dir {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-teal);
+  white-space: nowrap;
+}
+
+/* ─── Key Code Blocks (Forced-Dark Islands) ───── */
+.kls-code-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.kls-code-card {
+  background: var(--glass-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.kls-code-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 14px 20px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border);
+}
+
+.kls-code-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.kls-code-idx {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-teal);
+  flex-shrink: 0;
+}
+
+.kls-code-title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.kls-code-file {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-tertiary);
+}
+
+.kls-code-desc {
+  padding: 14px 20px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Forced-dark island —— 淺色主題也不翻色,確保語法色對比穩定 ≥6.3:1 */
+.kls-pre {
+  margin: 0;
+  padding: 18px 20px;
+  overflow-x: auto;
+  background: #0c0c10;
+  color: #e9e9ec;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.kls-pre code {
+  display: block;
+  font-family: inherit;
+  white-space: pre;
+  color: inherit;
+  background: transparent;
+}
+
+/* Terminal preview block inside architecture section */
+.kls-term-box {
+  background: #0c0c10;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.kls-term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 16px;
+  background: #141419;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #a1a1aa;
+}
+
+/* github-dark-dimmed syntax tokens —— 在 #0c0c10 上全部 ≥6.3:1 */
+.kls-pre .hljs-comment,
+.kls-pre .hljs-quote { color: #8b949e; font-style: italic; }
+.kls-pre .hljs-keyword,
+.kls-pre .hljs-selector-tag,
+.kls-pre .hljs-type,
+.kls-pre .hljs-built_in { color: #f47067; }
+.kls-pre .hljs-string,
+.kls-pre .hljs-meta .hljs-string { color: #96d0ff; }
+.kls-pre .hljs-title,
+.kls-pre .hljs-title.class_,
+.kls-pre .hljs-title.function_ { color: #dcbdfb; }
+.kls-pre .hljs-number,
+.kls-pre .hljs-literal,
+.kls-pre .hljs-variable,
+.kls-pre .hljs-property { color: #6cb6ff; }
+.kls-pre .hljs-params,
+.kls-pre .hljs-symbol { color: #f69d50; }
+.kls-pre .hljs-meta,
+.kls-pre .hljs-meta .hljs-keyword { color: #8ddb8c; }
+
+/* ─── Bottom Action Bar ───────────────────────── */
+.kls-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── Responsive ──────────────────────────────── */
+@media (max-width: 768px) {
+  .kls-crumb,
+  .kls-status-pill {
+    display: none;
+  }
+
+  .kls-spec-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kls-arch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kls-pre {
+    padding: 14px 16px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .kls-back-link {
+    min-height: 44px;
+  }
+}

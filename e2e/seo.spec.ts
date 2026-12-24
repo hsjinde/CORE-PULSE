@@ -65,7 +65,7 @@ test('/sitemap.xml 是合法 XML,且涵蓋 App.tsx 的每一條路由', async ({
 
   const xml = await res.text()
   expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true)
-  for (const path of ['/', '/telemetry', '/ask']) {
+  for (const path of ['/', '/telemetry', '/ask', '/projects/keylogger-server']) {
     expect(xml).toContain(`<loc>https://19980803.xyz${path}</loc>`)
   }
 })

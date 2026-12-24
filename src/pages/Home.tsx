@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 import { registerLenis } from '@/lib/lenisController'
 import Navbar from '@/components/Navbar/Navbar'
@@ -13,6 +14,9 @@ import Footer from '@/components/Footer/Footer'
 import SignalField from '@/components/Hero/SignalField'
 
 export default function Home() {
+  const { hash } = useLocation()
+  const lenisRef = useRef<Lenis | null>(null)
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -24,6 +28,7 @@ export default function Home() {
       touchMultiplier: 2,
     })
 
+    lenisRef.current = lenis
     registerLenis(lenis)
 
     /* rAF handle 要留著 —— 原本 cleanup 只呼叫 lenis.destroy(),遞迴的 raf 沒被取消,
@@ -41,8 +46,20 @@ export default function Home() {
       cancelAnimationFrame(handle)
       registerLenis(null)
       lenis.destroy()
+      lenisRef.current = null
     }
   }, [])
+
+  /* 一定要排在建立 Lenis 的 effect 之後:effect 依宣告順序執行,這裡才拿得到實例 */
+  useEffect(() => {
+    if (!hash) return
+    const lenis = lenisRef.current
+    const target = document.getElementById(hash.slice(1))
+    if (!target || typeof lenis?.scrollTo !== 'function') return
+
+    const handle = requestAnimationFrame(() => lenis.scrollTo(target, { immediate: true }))
+    return () => cancelAnimationFrame(handle)
+  }, [hash])
 
   return (
     <>

@@ -17,7 +17,7 @@ sensitivity: public
 
 - **Python**、**SQL**、**SQLite**（watchdesk 的歷史紀錄、Cloudflare D1）
 - **Go**：學習中，目前在練基礎語法，還沒有用 Go 完成的作品
-- **C**：基礎程度。C++ 沒有實務經驗
+- **C / C++17**：曾使用 ISO C++17、Winsock2 與 Win32 API 開發 Windows 一對多 Client-Server 研究專案 KeyLogger-Server（含自訂二進位封包協定、多執行緒與 GDI 截圖，詳見 `/projects/keylogger-server`）
 - **Docker**、**Linux**（本機用 WSL2，另外維運一台 VPS）、GitHub Actions
 
 ## 前端
