@@ -157,8 +157,8 @@ export default function Hero() {
               )}
               <a
                 href={href}
-                target={href.startsWith('http') ? '_blank' : undefined}
-                rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hero-social-link"
               >
                 <Icon size={13} />

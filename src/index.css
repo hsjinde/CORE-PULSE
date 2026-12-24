@@ -1564,7 +1564,8 @@ a.bento-row:hover .bento-row-desc { color: var(--text-primary); }
   }
 
   .hero-cta-row { margin-bottom: 40px; gap: 10px; }
-  .hero-social-row { gap: 16px; flex-wrap: wrap; }
+  /* row-gap 要夠大:觸控範圍比文字高,換行時上下兩排才不會重疊 */
+  .hero-social-row { gap: 28px 8px; flex-wrap: wrap; }
 }
 
 /* ─── Work Log — 分欄看板(欄 = 月份)───────────────────────────
