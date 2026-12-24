@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { m, useInView } from 'framer-motion'
-import { ExternalLink, Code2, ArrowUpRight } from 'lucide-react'
+import { ExternalLink, Code2, ArrowUpRight, Lock, FileCode2 } from 'lucide-react'
 
 interface Project {
   id: string
@@ -19,6 +20,9 @@ interface Project {
   sourceUrl?: string
   demoUrl?: string
   demoLabel?: string
+  detailPath?: string
+  detailLabel?: string
+  privateRepo?: boolean
 }
 
 const projects: Project[] = [
@@ -86,6 +90,24 @@ const projects: Project[] = [
     accentColor: 'var(--accent-green)',
     slug: 'discord-agent',
     status: 'self-hosted · running',
+  },
+  {
+    id: 'keylogger-server',
+    glyph: '[⌘]',
+    indexLabel: '05',
+    title: 'KeyLogger-Server',
+    subtitle: 'Windows C++17 · Winsock2 · Multi-Threading',
+    description: '以 ISO C++17 與 Winsock2 打造的 Windows 一對多 Client-Server 通訊與遠端監控研究專案。實作自訂二進位封包協定、多執行緒並行連線管理、Win32 GDI 螢幕截圖分塊傳輸與斷線自動重連；因原始倉庫設為 Private，另以專頁展示架構與關鍵程式碼。',
+    problem: '需要深入理解 Windows 底層 TCP Socket 通訊、多執行緒連線狀態管理，以及大型二進位檔案（如 BMP 截圖）在自訂封包協定下的分段傳輸與重組，單靠高階框架無法觸及 Winsock2 與 Win32 API 細節。',
+    solution: '基於 PNet 封裝 Winsock2 TCP Socket 與具位元組序轉換（htons / htonl）的 Packet 序列化層；Server 端分離主控選單與 AcceptConnections / HandleClient 執行緒並依 IP 歸檔日誌與 BMP 檔案；Client 端結合 std::thread、std::mutex、Win32 GDI 截圖、5000-byte Base64 分塊傳輸與 5 秒斷線重連機制。',
+    result: '完成可同時管理多台 Windows 客戶端的 C++17 雙端系統，支援 7 項互動式指令（連線清單、日誌檢視、檔案下發、遠端目錄查詢與開啟、截圖回傳與伺服器關閉），驗證對 C++ 系統程式設計、Socket 網路與並發同步的實戰能力。',
+    tags: ['C++17', 'Winsock2', 'Win32 API', 'Multi-threading', 'TCP Protocol'],
+    accentColor: 'var(--accent-teal)',
+    slug: 'keylogger-server',
+    status: 'c++17 · private repo',
+    detailPath: '/projects/keylogger-server',
+    detailLabel: 'Inspect Code',
+    privateRepo: true,
   },
 ]
 
@@ -238,6 +260,30 @@ function ProjectCard({ project, flagship, wide }: { project: Project; flagship: 
                 <Code2 size={14} />
                 Source
               </a>
+            )}
+            {project.privateRepo && (
+              <span
+                className="skill-badge"
+                style={{
+                  padding: '8px 14px',
+                  fontSize: '0.8125rem',
+                  fontFamily: 'var(--font-mono)',
+                  color: 'var(--text-tertiary)',
+                }}
+              >
+                <Lock size={13} aria-hidden="true" />
+                Private Repo
+              </span>
+            )}
+            {project.detailPath && (
+              <Link
+                to={project.detailPath}
+                className="btn-category"
+                style={{ background: project.accentColor, padding: '8px 16px', fontSize: '0.8125rem' }}
+              >
+                <FileCode2 size={14} aria-hidden="true" />
+                {project.detailLabel || 'Inspect Code'}
+              </Link>
             )}
             {project.demoUrl && (
               <a

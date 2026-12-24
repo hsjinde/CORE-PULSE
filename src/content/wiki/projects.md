@@ -80,3 +80,11 @@ sensitivity: public
 - **AI**：/ask 頁面是 SSE 串流的 LLM 對話，後端接我自架的 CLIProxyAPI，含每日限流、輸入清洗與 prompt guardrails
 - **維運**：GitHub Actions CI/CD，push 到 main 自動部署；tsc / eslint / vitest 過了才 build，另有 Playwright e2e 守 SEO、無障礙對比度與淺色模式
 - **網址**：https://19980803.xyz
+
+## KeyLogger-Server — Windows C++17 一對多通訊與監控研究專案
+
+- 使用 **ISO C++17**、**Winsock2** 與 **Win32 API**（Visual Studio）實作的一對多 Windows Client-Server 通訊架構（研究與教育用途）
+- 自訂二進位封包協定（`PacketType` + `htons`/`htonl` 網路位元組序 + 串流運算子重載與邊界檢查）
+- Server 端分離互動式控制選單與 `AcceptConnections` / `HandleClient` 多執行緒管理，依來源 IP 歸檔紀錄與 BMP 截圖
+- Client 端實作斷線 5 秒自動重連、`std::mutex` 保護共用日誌讀寫、Win32 GDI 螢幕截圖與 5000-byte Base64 分塊傳輸
+- 因 GitHub 倉庫設為 Private，於本站 `/projects/keylogger-server` 頁面展示系統架構、封包協定與關鍵程式碼作為 C++ 開發經驗佐證

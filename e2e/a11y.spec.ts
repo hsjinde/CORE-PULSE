@@ -84,6 +84,7 @@ const ROUTES = [
   { name: '首頁', path: '/', ready: 'h1' },
   { name: 'Telemetry', path: '/telemetry', ready: 'main, [role="meter"]' },
   { name: 'Ask', path: '/ask', ready: 'textarea, input[type="text"]' },
+  { name: 'KeyLogger-Server', path: '/projects/keylogger-server', ready: 'h1' },
 ] as const
 
 const THEMES = ['dark', 'light'] as const

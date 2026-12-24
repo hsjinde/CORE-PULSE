@@ -90,6 +90,7 @@ async function gotoWithTheme(
 const FOCUS_ROUTES = [
   { path: '/', ready: 'h1' },
   { path: '/ask', ready: 'textarea' },
+  { path: '/projects/keylogger-server', ready: 'h1' },
 ] as const
 
 for (const theme of ['dark', 'light'] as const) {

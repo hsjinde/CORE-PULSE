@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Lenis from 'lenis'
 import { registerLenis } from '@/lib/lenisController'
 import Navbar from '@/components/Navbar/Navbar'
@@ -13,6 +14,8 @@ import Footer from '@/components/Footer/Footer'
 import SignalField from '@/components/Hero/SignalField'
 
 export default function Home() {
+  const { hash } = useLocation()
+
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.2,
@@ -37,12 +40,19 @@ export default function Home() {
 
     handle = requestAnimationFrame(raf)
 
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target && typeof lenis.scrollTo === 'function') {
+        requestAnimationFrame(() => lenis.scrollTo(target, { immediate: true }))
+      }
+    }
+
     return () => {
       cancelAnimationFrame(handle)
       registerLenis(null)
       lenis.destroy()
     }
-  }, [])
+  }, [hash])
 
   return (
     <>
