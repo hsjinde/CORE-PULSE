@@ -99,9 +99,9 @@ export interface WorkLogMonth {
 export const WORKLOG: WorkLogMonth[] = [
   {
     id: '2026-12',
-    period: '11.30 – 12.20',
+    period: '11.30 – 12.27',
     headline:
-      'CORE PULSE 先做一輪 UI 與無障礙修正，第二週減掉前端的重依賴、/ask 改成 Markdown 排版，第三週首頁照新的設計系統重排；TOEIC Flow 的每日文法複習上線、全站介面跟著改版，Bubble-Beam 攻略站換了新的深色色板，Go 自學排好了後面八課。',
+      'CORE PULSE 先做一輪 UI 與無障礙修正，第二週減掉前端的重依賴、/ask 改成 Markdown 排版，第三週首頁照新的設計系統重排，第四週網站與履歷改以 NLP 與 LLM 應用開發為主軸；TOEIC Flow 的每日文法複習上線、全站介面跟著改版，Bubble-Beam 攻略站換了新的深色色板，Go 自學前 11 課的講義也寫齊了。',
     items: [
       {
         project: 'core-pulse',
@@ -129,6 +129,16 @@ export const WORKLOG: WorkLogMonth[] = [
           '12/15 首頁依 Stitch Terminal Editorial 設計系統重構排版與儀器元件，設計系統文件與雙平台首頁產物一併收進 repo；審查抓到的專案卡展開撐高同列、窄卡標頭截斷順序等版面問題修完後合併。',
       },
       {
+        project: 'core-pulse',
+        summary:
+          '12/24 網站與履歷改為 NLP 與 LLM 應用開發定位，首頁新增 Research 區塊，履歷中英文各一頁；另外新增 KeyLogger-Server 專案卡與 C++17 技術介紹頁。',
+      },
+      {
+        project: 'core-pulse',
+        summary:
+          '12/24 E2E 測試納入部署閘門，沒過就不會上線；首頁的平滑捲動與錨點捲動拆開管理，離開頁面時會取消還沒執行的捲動。',
+      },
+      {
         project: 'toeic-flow',
         summary:
           '每日 5 題文法 SRS 排程化，12/07 合併進主線；單字回合改成高頻字優先出題，部署流程也加上先套用 D1 migrations 的步驟。',
@@ -139,14 +149,19 @@ export const WORKLOG: WorkLogMonth[] = [
           '12/16 全站介面依 Stitch 設計系統重構並補齊響應式版面，新增 DESIGN.md；先寫測試重現改版後的 10 個審查問題，再修好錯題本誤刪隱藏勾選、翻卡鍵盤操作等，合併進主線。',
       },
       {
-        project: 'bubble-beam',
+        project: 'toeic-flow',
         summary:
-          '排行榜照每週節奏例行更新九輪（11/30、12/02、12/03、12/05、12/08、12/10、12/15、12/17、12/19）；12/15 也更新了賽事行事曆頁。',
+          '12/23 新增每日進度彙總 API，iPhone 小工具可以顯示最近 7 天的練習狀況；12/24 修正錯題本，單字答錯不再混進來，查不到題目的紀錄也不列出。',
       },
       {
         project: 'bubble-beam',
         summary:
-          '12/08 更新 Pokopia 影片頁；12/09 攻略站三頁做了一輪 polish，深色模式換上「夜潛」色板。',
+          '排行榜照每週節奏例行更新十二輪（11/30、12/02、12/03、12/05、12/08、12/10、12/15、12/17、12/19、12/22、12/24、12/26）；12/15 也更新了賽事行事曆頁。',
+      },
+      {
+        project: 'bubble-beam',
+        summary:
+          '12/08 與 12/22 更新 Pokopia 影片頁；12/09 攻略站三頁做了一輪 polish，深色模式換上「夜潛」色板；12/24 更新相依套件，並加上精簡的 GitHub Actions CI。',
       },
       {
         project: 'my-note',
@@ -155,7 +170,7 @@ export const WORKLOG: WorkLogMonth[] = [
       {
         project: 'learn-go',
         summary:
-          '12/10 一次產生第 4 到 11 課的範例與練習骨架，README 加上進度表；12/17 完成第 3 課 slice／map／range 的練習題，進度表標為完成並補上學習紀錄。',
+          '12/10 一次產生第 4 到 11 課的範例與練習骨架，README 加上進度表；12/17 完成第 3 課 slice／map／range 的練習題，進度表標為完成並補上學習紀錄；12/23 補齊第 1 到 11 課的講義，練習只給思路、不附解答。',
       },
     ],
   },
