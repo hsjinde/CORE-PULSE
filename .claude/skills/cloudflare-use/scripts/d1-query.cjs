@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * d1-query.js
+ * d1-query.cjs
  *
  * Run a SQL query against Cloudflare D1 and print results as proper UTF-8 JSON.
  *
  * Usage:
- *   node d1-query.js "<SQL query>"
- *   node d1-query.js "<SQL query>" --db=core-pulse-blog
+ *   node d1-query.cjs "<SQL query>"
+ *   node d1-query.cjs "<SQL query>" --db=core-pulse-blog
  *
  * This script solves the PowerShell 5.1 console encoding problem:
  *   PowerShell 5.1 console defaults to system codepage (cp950/cp932), not UTF-8.
@@ -30,12 +30,12 @@ function fatal(msg) {
 // Parse args
 const args = process.argv.slice(2);
 if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
-  console.log('Usage: node d1-query.js "<SQL query>" [--db=<database-name>]');
+  console.log('Usage: node d1-query.cjs "<SQL query>" [--db=<database-name>]');
   console.log('Default database: core-pulse-blog');
   console.log('');
   console.log('Examples:');
-  console.log('  node d1-query.js "SELECT id, title FROM posts;"');
-  console.log("  node d1-query.js \"SELECT * FROM posts WHERE id = 'hello-d1';\"");
+  console.log('  node d1-query.cjs "SELECT * FROM chat_rate_limits LIMIT 5;"');
+  console.log("  node d1-query.cjs \"SELECT SUM(count) AS msgs FROM chat_rate_limits WHERE date = '2026-12-30';\"");
   process.exit(0);
 }
 

@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 /**
- * d1-execute-file.js
+ * d1-execute-file.cjs
  *
  * Execute a .sql file against Cloudflare D1 with BOM-free UTF-8 encoding.
  *
  * Usage:
- *   node d1-execute-file.js <sql-file-path>
- *   node d1-execute-file.js <sql-file-path> --db=core-pulse-blog
+ *   node d1-execute-file.cjs <sql-file-path>
+ *   node d1-execute-file.cjs <sql-file-path> --db=core-pulse-blog
  *
  * This script solves the PowerShell 5.1 BOM problem:
  *   PowerShell `Set-Content -Encoding UTF8` adds a BOM (EF BB BF) to files,
  *   which corrupts Chinese characters when wrangler reads the SQL file.
- *   Node.js `fs.readFileSync('utf8')` / `execSync` handle UTF-8 without BOM.
+ *   Node.js `readFileSync('utf8')` keeps that BOM as U+FEFF, so it is stripped explicitly.
  *
  * The script:
- *   1. Reads the .sql file as UTF-8 (no BOM).
+ *   1. Reads the .sql file as UTF-8 and strips a leading BOM.
  *   2. Reads CLOUDFLARE_API_TOKEN from .env in the current workspace.
  *   3. Detects Node version to pick wrangler@3 (Node < 22) or wrangler (Node >= 22).
  *   4. Executes the SQL file via `wrangler d1 execute --file --remote`.
@@ -33,7 +33,7 @@ function fatal(msg) {
 // Parse args
 const args = process.argv.slice(2);
 if (args.length === 0 || args[0] === '--help' || args[0] === '-h') {
-  console.log('Usage: node d1-execute-file.js <sql-file-path> [--db=<database-name>]');
+  console.log('Usage: node d1-execute-file.cjs <sql-file-path> [--db=<database-name>]');
   console.log("Default database: core-pulse-blog");
   process.exit(0);
 }
@@ -63,8 +63,8 @@ if (!token) {
 const nodeVersion = parseInt(process.versions.node.split('.')[0], 10);
 const wranglerCmd = nodeVersion >= 22 ? 'wrangler' : 'wrangler@3';
 
-// Read the SQL file as UTF-8 (no BOM, Node.js default)
-const sqlContent = fs.readFileSync(sqlFile, 'utf8');
+// readFileSync keeps a BOM as U+FEFF; strip it
+const sqlContent = fs.readFileSync(sqlFile, 'utf8').replace(/^\uFEFF/, '');
 
 // Write to a temp file (ensuring no BOM) for wrangler to read
 const tmpSqlPath = path.join(require('os').tmpdir(), `d1-exec-${Date.now()}.sql`);
