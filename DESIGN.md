@@ -47,13 +47,13 @@ so setting the attribute alone does nothing; the selector must re-declare.
 
 ### Forced-dark islands
 
-Two surfaces stay dark regardless of theme:
+Two kinds of surface stay dark regardless of theme:
 
 - **`/telemetry`** — `data-theme="dark"` on its `<main>`. The phosphor green is `1.9:1` on white;
   the oscilloscope metaphor requires a black panel, the same way a real instrument does.
-- **`.prose pre` (code blocks)** — a terminal inset on paper. `rehype-highlight` ships no light
-  hljs theme here, so inverting would leave syntax colors unmanaged. Everything inside that block
-  hardcodes light foregrounds and must **not** use `--text-*` tokens (`--text-primary` is `#000`
+- **Code blocks** (`.ask-prose pre` on `/ask`, `.kls-pre` on `/projects/keylogger-server`) — a
+  terminal inset on paper. The hljs token colors are written for a dark ground only, so inverting
+  would leave syntax colors unmanaged. Everything inside those blocks hardcodes light foregrounds and must **not** use `--text-*` tokens (`--text-primary` is `#000`
   in light mode and would vanish).
 
 ## Page Composition (Home)
@@ -124,27 +124,27 @@ Light values are ratios against `#ffffff`. Same hue, same meaning — only value
 
 | Token | Dark | Light | Meaning | Where it appears |
 |---|---|---|---|---|
-| `--accent-blue` | `#2997ff` | `#0b5fc7` (6.0:1) | Primary action / links / architecture | Blog eyebrow icon, BentoGrid Core Stack, "Django Mail Server" project |
-| `--accent-green` | `#30d158` | `#14702c` (6.2:1) | Status normal / success / health | Hero availability badge, `.status-dot`, CI/CD checkmarks, Security header icon |
-| `--accent-purple` | `#bf5af2` | `#7326a8` (8.2:1) | AI / deep technical | BentoGrid "AI Agent Infrastructure", "RNN SPARQL Optimizer" project |
-| `--accent-orange` | `#ff9f0a` | `#925000` (6.2:1) | Tutorial / in-progress / CI-CD | CI/CD icon, Blog "個人學習" category |
-| `--accent-red` | `#ff453a` | `#b3261e` (6.5:1) | Error / destructive | Form errors, delete actions, chat error state |
-| `--accent-teal` | `#5ac8fa` | `#0b6478` (6.8:1) | Inline code | `.prose code` |
-| `--accent-pink` | `#ff375f` | `#b3123f` (6.8:1) | No assigned semantic | One Projects card's existing identity colour |
+| `--accent-blue` | `#2997ff` | `#0b5fc7` (6.0:1) | Primary action / links / architecture | `/ask` user bubble, project board eyebrow icon, "TOEIC Flow" project |
+| `--accent-green` | `#30d158` | `#14702c` (6.2:1) | Status normal / success / health | `.status-dot`, live services in BentoGrid, current job in the timeline, terminal card prompt, Footer readouts, "Discord AI 助理" project |
+| `--accent-purple` | `#bf5af2` | `#7326a8` (8.2:1) | AI / deep technical | "watchdesk" project |
+| `--accent-orange` | `#ff9f0a` | `#925000` (6.2:1) | In progress / caution | Footer `lcp` over budget, KeyLogger page disclaimer icon, "my-note-web" project |
+| `--accent-red` | `#ff453a` | `#b3261e` (6.5:1) | Error / destructive | `/ask` error state and armed clear button, Footer `edge api` down |
+| `--accent-teal` | `#5ac8fa` | `#0b6478` (6.8:1) | Inline code / code detail | `.ask-prose code`, KeyLogger page, "KeyLogger-Server" project |
+| `--accent-pink` | `#ff375f` | `#b3123f` (6.8:1) | No assigned semantic | Unused; the token is still defined |
 
 Because these are `var()` and no longer raw hex, **tint/border derivations must use
 `color-mix(in srgb, …)`** — the old `` `${color}12` `` hex-alpha concatenation produces invalid
 CSS against a `var()` and silently drops the declaration.
 
-Rule: a category keeps the same color everywhere it appears (e.g. Blog's "個人學習" is always
-orange). Never assign color for pure visual variety on non-categorical elements.
+Rule: a category keeps the same color everywhere it appears (e.g. an error is
+always red). Never assign color for pure visual variety on non-categorical elements.
 
 ### Project identity ramp — the documented exception to "color is a signal"
 
 `--project-1` … `--project-8` belong to the `#worklog` project board alone. They are the one
 place in the system where **hue carries no meaning**: it is an identity tag, so that the same
 project is always the same color. `--project-4` does not mean "in progress" the way
-`--accent-orange` does; it means "toeic-flow".
+`--accent-orange` does; it means "bubble-beam".
 
 | Slot | Hue | Dark | Light | Assigned to |
 |---|---|---|---|---|
@@ -208,7 +208,7 @@ appear — only on positions carrying no state:
 | `build` date in the readout row | Anything outside `<footer>` |
 | `.footer-rule` gradient | |
 
-The `~/` prefix is scoped with `footer .path-label::before`, so the ten section labels above stay
+The `~/` prefix is scoped with `footer .path-label::before`, so the section labels above stay
 `--text-tertiary`. That contrast is the point: the color shift *is* the signal that the page has
 ended, which is why brass must not leak upward into the sections.
 
@@ -231,29 +231,23 @@ letter-spacing `-0.015em`. CJK headings fall back to system sans automatically; 
 headings (Hero) safely use mono directly.
 
 **Path-label convention**: every major section gets a `.path-label` above its heading —
-lowercase English section id rendered as `~/skills`, `~/projects`, `~/notes`, `~/security`,
-`~/ci-cd`, `~/research`, `~/stats`. Replaces the uppercase-tracked eyebrow pattern.
+lowercase English section name rendered as `~/about`, `~/research`, `~/projects`, `~/skills`,
+`~/work`, `~/worklog`. Replaces the uppercase-tracked eyebrow pattern.
 
-**Caret convention**: `❯` marks *the current position*, and only that — `.psr-toggle` (the caret
-rotates 90° when open) and the BlogPost TOC's active entry. The TOC previously used a 2px
-`border-left` accent stripe; side-stripes are banned, and the caret says the same thing in the
-site's own grammar. The caret's slot is reserved at all times (`padding-left: 24px`,
-`::before` at `opacity: 0`) and only its opacity animates, so changing sections never shifts
-the text sideways. On mobile the TOC reflows into a chip row where the whole frame highlights,
-so the caret is suppressed there (`content: none`).
+**Caret convention**: `❯` belongs to `.psr-toggle`, where it rotates 90° when the card is open. To
+mark a current position, use the same caret rather than a `border-left` accent stripe: outside the
+project board's identity stripe and `/ask` blockquotes, side-stripes are banned.
 
 ## Radius
 
-`--radius-xs` 4px → `--radius-2xl` 14px. **No pill shapes anywhere** — the Blog filter-tab legacy
-exception is retired, and so is the last `border-radius: 50%` control, the Footer's three 38px
-social circles. They were replaced by `.footer-kv` rows rather than squared off: icon-only circles
+`--radius-xs` 4px → `--radius-2xl` 14px. **No pill shapes anywhere**, and no
+`border-radius: 50%` controls. The last ones were the Footer's three 38px social circles, replaced by `.footer-kv` rows rather than squared off: icon-only circles
 also hid *which* account each one pointed at, so the fix was to show the handle, not to change the
-corner. The seven `border-radius: 980px` sites in the Blog / BlogPost family (filter
-tabs, empty-state reset, category badges, back button, tags, mobile TOC chips) are now
-`var(--radius-xs)`, so `/blog/:id` reads as the same instrument panel as the rest of the site.
+corner.
 
-Every radius in `index.css` is a token. The only literals left are three `2px` hairline details
-(scrollbar thumb and friends) that sit *below* `--radius-xs` and are deliberately not tokens.
+Every box radius in `index.css` is a token. The only literals left are `1px`–`2px` hairline details
+(scrollbar thumb and friends) that sit *below* `--radius-xs`, and `50%` on small non-interactive
+dots such as `.status-dot`.
 
 ## Cards
 
@@ -262,14 +256,15 @@ Every radius in `index.css` is a token. The only literals left are three `2px` h
 brightens background to `--glass-3` and border to `--border-hover` — no blur, no colored glow,
 no translateY lift, no gradient border tricks.
 
-`backdrop-filter` survives only on the Navbar sticky header and the Mascot chat panel, both
-capped at `--blur-xl` (14px), down from the original 40–60px.
+`backdrop-filter` survives only on chrome that floats over scrolling content: the Navbar and the
+KeyLogger page header (`--blur-xl`, 14px, the ceiling) and `.scroll-readout` (6px).
 
 ## Buttons
 
 - `.btn-solid` / `.btn-primary`: white fill, near-black text, mono font, right-angle radius.
   Hover inverts to transparent + white border.
-- `.btn-outline` / `.btn-ghost`: transparent, hairline border, mono font.
+- `.btn-outline` / `.btn-ghost`: opaque `--bg-tertiary` fill (so `SignalField` does not show
+  through), hairline border, mono font.
 - Semantic exception: a button representing a category (e.g. a Project's "Live Demo" link) uses
   that category's accent color as its fill with `--accent-signature-on` text (**not** hardcoded
   white — the two ramps invert in lockstep, so that token is ≥5.7:1 in both themes). Hover is
@@ -324,8 +319,8 @@ phone the description wraps under the name, so a row is 44–58px on its own; th
 section grew 49px at 375px. With a mouse the rows stay 36px; `pointer: coarse` adds
 `min-height: 44px` (with `align-content: center`) only for wide touch screens where the row fits
 on one line. Rows without a link (`llm-proxy`, `www`) are `div.bento-row` with identical layout.
-The card's remaining bare links (`Train ↗` / `Query ↗` / `skills.sh ↗`) are `.bento-text-link`
-and use the `.hero-social-link` padding/negative-margin trick (13px → 44px); the `/telemetry`
+The remaining bare links (`skills.sh ↗`), like `Train ↗` / `Query ↗` in Research, are
+`.bento-text-link` and use the `.hero-social-link` padding/negative-margin trick (13px → 44px); the `/telemetry`
 entry is `.bento-scope-link` with a coarse `min-height`.
 
 ## Back to top
@@ -368,12 +363,11 @@ inking a chart on light paper.
 ### Decorative dark textures are dark-only
 
 `--texture-strength` (`1` dark / `0` light) scales every decorative `rgba(0,0,0,…)` overlay —
-`.noise-overlay` and the Hero and BentoGrid `.scanlines`. Consumers
-multiply their own base value: `opacity: calc(0.3 * var(--texture-strength))`.
+the Hero's `.noise-overlay` and `.scanlines`. Consumers multiply their own base value: `opacity: calc(0.3 * var(--texture-strength))`.
 
 It must stay `0` in light. These overlays *darken*, which on `#050505` is a near no-op (5 → 4.8,
 invisible) but on `#ffffff` is a real change — and because each one is clipped to its own
-element (the Hero `<section>`, a single Bento card), the result is a visibly grey rectangle
+element (the Hero `<section>`), the result is a visibly grey rectangle
 sitting on a white page, with a hard seam where the next section begins. Dialing them down
 doesn't help: the eye reads *edges* far more readily than absolute lightness, so even 1–2%
 shows the boundary. Light mode's texture is the `SignalField` instead — full-bleed `100vw`,
@@ -412,8 +406,6 @@ different purpose, and they should not move together. Light is `transparent` for
 
 ## Known gaps / follow-ups
 
-- `Blog.tsx` (list view) is restyled but not routed anywhere — `App.tsx` only has `/blog/:id`,
-  and `Home.tsx` doesn't render `<Blog />`. Pre-existing, unrelated to this retheme.
 - Fonts still load from the Google Fonts CDN (now via `<link>` + preconnect in `index.html`, no
   longer a render-blocking `@import`); local vendoring remains optional and not done.
 - `--tracking-ultra` / `--tracking-wider2` tokens are unused leftovers from the old eyebrow
