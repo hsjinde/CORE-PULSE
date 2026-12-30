@@ -75,3 +75,7 @@ test-results/
 
 # impeccable skill 工作目錄（critique 快照與 live-server 暫存）
 .impeccable/
+
+# 個人求職資料（只留本機；repo 是公開的）
+skills_questionnaire.txt
+docs/career/履歷優化-*.md
