@@ -50,10 +50,6 @@
   ! Cache-Control
   Cache-Control: public, max-age=3600
 
-/icons.svg
-  ! Cache-Control
-  Cache-Control: public, max-age=3600
-
 /og-default.png
   ! Cache-Control
   Cache-Control: public, max-age=3600

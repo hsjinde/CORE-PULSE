@@ -7,7 +7,5 @@
 -- 本檔不會自動執行。要套用時由維護者手動:
 --   npx wrangler d1 migrations apply core-pulse-blog --local
 --   npx wrangler d1 migrations apply core-pulse-blog --remote
--- 注意:scripts/apply-chat-schema.sql(既有的手動建表腳本)仍含 CREATE INDEX,
--- 之後若再對同一個 DB 執行它,索引會被重建,需再跑一次本 migration。
 
 DROP INDEX IF EXISTS idx_chat_rl_last_ts;
